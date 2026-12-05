@@ -25,5 +25,14 @@
     "url": "",
     "description": "Static passenger carriages, locomotives and freight rolling stock.",
     "category": "World building"
+  },
+  {
+    "id": "ADES",
+    "name": "Amarok Dynamic Events System",
+    "status": "Early development",
+    "version": "",
+    "url": "",
+    "description": "Expanded military, civilian and environmental encounters for DayZ.",
+    "category": "World events"
   }
 ]
