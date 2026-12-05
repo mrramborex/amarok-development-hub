@@ -45,3 +45,8 @@ html[data-theme=steel]{--accent:#d3d7dd;--bg:#101214;--panel:#1c1f23;--raised:#2
 .footer-bottom a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(max-width:380px){.shell{width:calc(100% - 24px)}.brand-wordmark{font-size:.88rem;padding-inline:6px}.brand small{font-size:.5rem}.logo{width:52px}.menu-toggle{padding:8px 10px}.header-inner{gap:6px}.hero-panel,.project-body,.resource{padding:16px}}
+
+/* Midnight Brass: dark Ember foundation, Field brass accents */
+html[data-theme=midnight]{--bg:#101214;--panel:#1c1f23;--raised:#24282c;--accent:#d1aa50;--text:#f1f3f5;--muted:#b6bec8;--border:#343940}
+html[data-theme=midnight] .hero{background:linear-gradient(90deg,var(--bg) 0%,transparent 100%),repeating-radial-gradient(ellipse at 85% 30%,transparent 0 24px,#8b936b18 25px 26px,transparent 27px 48px),var(--panel)}
+html[data-theme=midnight] .hero-panel{border-left-color:var(--accent)}
