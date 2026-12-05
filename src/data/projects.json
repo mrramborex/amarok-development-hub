@@ -5,6 +5,25 @@
     "status": "Released",
     "version": "1.0.0",
     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513",
-    "description": "Custom mapping assets for DayZ."
+    "description": "Custom structures and mapping assets for DayZ.",
+    "category": "World building"
+  },
+  {
+    "id": "AET",
+    "name": "Amarok Editor Tools",
+    "status": "Milestone complete",
+    "version": "",
+    "url": "",
+    "description": "Improved inspection, placement and import workflows for DayZ Editor.",
+    "category": "Developer tools"
+  },
+  {
+    "id": "ARE",
+    "name": "Amarok Railway Expansion",
+    "status": "In development",
+    "version": "",
+    "url": "",
+    "description": "Static passenger carriages, locomotives and freight rolling stock.",
+    "category": "World building"
   }
 ]
