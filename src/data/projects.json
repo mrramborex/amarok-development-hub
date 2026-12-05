@@ -7,7 +7,15 @@
     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513",
     "description": "Custom structures and mapping assets for DayZ.",
     "category": "World building",
-    "media": [],
+    "media": [
+      {
+        "path": "showcases/ama-concept.svg",
+        "alt": "Stylized concept illustration for Amarok Mapping Assets",
+        "caption": "Illustrative artwork · not an in-game screenshot",
+        "kind": "concept",
+        "source": "Original site illustration"
+      }
+    ],
     "showcase": "Custom structures and environmental mapping assets"
   },
   {
@@ -18,7 +26,15 @@
     "url": "",
     "description": "Improved inspection, placement and import workflows for DayZ Editor.",
     "category": "Developer tools",
-    "media": [],
+    "media": [
+      {
+        "path": "showcases/aet-concept.svg",
+        "alt": "Stylized concept illustration for Amarok Editor Tools",
+        "caption": "Illustrative artwork · not an in-game screenshot",
+        "kind": "concept",
+        "source": "Original site illustration"
+      }
+    ],
     "showcase": "Editor inspection, placement and import workflows"
   },
   {
@@ -29,7 +45,15 @@
     "url": "",
     "description": "Static passenger carriages, locomotives and freight rolling stock.",
     "category": "World building",
-    "media": [],
+    "media": [
+      {
+        "path": "showcases/are-concept.svg",
+        "alt": "Stylized concept illustration for Amarok Railway Expansion",
+        "caption": "Illustrative artwork · not an in-game screenshot",
+        "kind": "concept",
+        "source": "Original site illustration"
+      }
+    ],
     "showcase": "Static passenger carriages, steam locomotives and freight stock"
   },
   {
@@ -40,7 +64,15 @@
     "url": "",
     "description": "Expanded military, civilian and environmental encounters for DayZ.",
     "category": "World events",
-    "media": [],
+    "media": [
+      {
+        "path": "showcases/ades-concept.svg",
+        "alt": "Stylized concept illustration for Amarok Dynamic Events System",
+        "caption": "Illustrative artwork · not an in-game screenshot",
+        "kind": "concept",
+        "source": "Original site illustration"
+      }
+    ],
     "showcase": "Military, civilian and environmental event development"
   }
 ]
