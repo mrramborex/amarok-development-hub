@@ -1,0 +1,94 @@
+{
+  "AMA": [
+    {
+      "path": "showcases/authentic/ama-01.webp",
+      "caption": "DayZ industrial structures — environment reference",
+      "alt": "DayZ industrial structures — environment reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    },
+    {
+      "path": "showcases/authentic/ama-02.webp",
+      "caption": "DayZ compound — environment reference",
+      "alt": "DayZ compound — environment reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    },
+    {
+      "path": "showcases/authentic/ama-03.webp",
+      "caption": "Industrial yard — environment reference",
+      "alt": "Industrial yard — environment reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    },
+    {
+      "path": "showcases/authentic/ama-04.webp",
+      "caption": "Airfield — environment reference",
+      "alt": "Airfield — environment reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    }
+  ],
+  "AET": [
+    {
+      "path": "showcases/authentic/aet-01.webp",
+      "caption": "DayZ Editor interface — workflow capture",
+      "alt": "DayZ Editor interface — workflow capture",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    },
+    {
+      "path": "showcases/authentic/aet-02.webp",
+      "caption": "DayZ Editor interface — workflow capture",
+      "alt": "DayZ Editor interface — workflow capture",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    }
+  ],
+  "ARE": [
+    {
+      "path": "showcases/authentic/are-01.webp",
+      "caption": "Foggy railway corridor — DayZ environment reference",
+      "alt": "Foggy railway corridor — DayZ environment reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    },
+    {
+      "path": "showcases/authentic/are-02.webp",
+      "caption": "Woodland railway — DayZ environment reference",
+      "alt": "Woodland railway — DayZ environment reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    }
+  ],
+  "ADES": [
+    {
+      "path": "showcases/authentic/ades-01.webp",
+      "caption": "Foggy roadblock — DayZ scenario reference",
+      "alt": "Foggy roadblock — DayZ scenario reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    },
+    {
+      "path": "showcases/authentic/ades-02.webp",
+      "caption": "Military camp — DayZ scenario reference",
+      "alt": "Military camp — DayZ scenario reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    },
+    {
+      "path": "showcases/authentic/ades-03.webp",
+      "caption": "Industrial incident scene — DayZ scenario reference",
+      "alt": "Industrial incident scene — DayZ scenario reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    },
+    {
+      "path": "showcases/authentic/ades-04.webp",
+      "caption": "Roadside wrecks — DayZ scenario reference",
+      "alt": "Roadside wrecks — DayZ scenario reference",
+      "kind": "screenshot",
+      "source": "User-supplied DayZ Editor capture"
+    }
+  ]
+}
