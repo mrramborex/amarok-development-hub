@@ -18,3 +18,6 @@ html[data-theme=steel]{--accent:#d3d7dd;--bg:#101214;--panel:#1c1f23;--raised:#2
 #updates article{margin-top:20px}
 .status,.resource small{letter-spacing:.07em}
 @media(max-width:850px){.hero-panel{display:block}.hero-inner{gap:28px}}
+
+/* Phase 3B navigation and footer */
+.main-nav{gap:18px}.main-nav a{padding:10px 0}.main-nav a[aria-current="page"]{color:var(--accent);border-bottom:2px solid var(--accent)}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:32px;padding-block:40px}.footer-grid h2{font-size:1rem;letter-spacing:0;margin:0 0 12px}.footer-grid a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:.9rem}.footer-grid a:hover{color:var(--accent)}.footer-brand p,.footer-brand small,.footer-bottom{color:var(--muted)}.footer-bottom{border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:18px;font-size:.82rem}.footer-bottom a{text-decoration:none}.logo{background:transparent}@media(max-width:1050px){.main-nav{order:3;width:100%;gap:20px}.header-inner{min-height:0}.main-nav a{padding:8px 0}}@media(max-width:650px){.footer-grid{grid-template-columns:1fr;gap:24px}.main-nav{gap:12px 18px}.main-nav a{font-size:.85rem}}
