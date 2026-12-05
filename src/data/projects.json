@@ -6,7 +6,9 @@
     "version": "1.0.0",
     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513",
     "description": "Custom structures and mapping assets for DayZ.",
-    "category": "World building"
+    "category": "World building",
+    "media": [],
+    "showcase": "Custom structures and environmental mapping assets"
   },
   {
     "id": "AET",
@@ -15,7 +17,9 @@
     "version": "",
     "url": "",
     "description": "Improved inspection, placement and import workflows for DayZ Editor.",
-    "category": "Developer tools"
+    "category": "Developer tools",
+    "media": [],
+    "showcase": "Editor inspection, placement and import workflows"
   },
   {
     "id": "ARE",
@@ -24,7 +28,9 @@
     "version": "",
     "url": "",
     "description": "Static passenger carriages, locomotives and freight rolling stock.",
-    "category": "World building"
+    "category": "World building",
+    "media": [],
+    "showcase": "Static passenger carriages, steam locomotives and freight stock"
   },
   {
     "id": "ADES",
@@ -33,6 +39,8 @@
     "version": "",
     "url": "",
     "description": "Expanded military, civilian and environmental encounters for DayZ.",
-    "category": "World events"
+    "category": "World events",
+    "media": [],
+    "showcase": "Military, civilian and environmental event development"
   }
 ]
