@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.3.5",
+      "kind": "preview",
+      "title": "Installation and configuration documentation",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Documentation center and structured project guides.",
+            "Documentation status and publication safeguards."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.3.4",
       "kind": "preview",
       "title": "Version history and changelogs",

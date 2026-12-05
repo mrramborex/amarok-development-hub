@@ -1,0 +1,150 @@
+{
+  "AMA": {
+    "status": "partial",
+    "sections": [
+      {
+        "title": "Installation",
+        "state": "guidance",
+        "paragraphs": [
+          "Open the official Steam Workshop listing for Amarok Mapping Assets (item 3848334513). Subscribe using Steam and review the listing for current requirements before loading the mod.",
+          "For a server deployment, confirm the server-side mod list, signatures and required dependencies against the actual release package before changing a live server."
+        ]
+      },
+      {
+        "title": "Mapping workflow",
+        "state": "confirmed",
+        "paragraphs": [
+          "Amarok Mapping Assets v1.0.0 has been validated in DayZ Editor and with converted mapping placements. Test your own placements in a development environment before deploying them."
+        ]
+      },
+      {
+        "title": "Dependencies and configuration",
+        "state": "pending",
+        "paragraphs": [
+          "A verified dependency list, server startup example and project-specific configuration reference have not been published here."
+        ]
+      },
+      {
+        "title": "Updating and removal",
+        "state": "guidance",
+        "paragraphs": [
+          "Back up mission and placement files before changing the installed asset set. Check existing placements for affected classnames before removing a mod."
+        ]
+      }
+    ]
+  },
+  "AET": {
+    "status": "partial",
+    "sections": [
+      {
+        "title": "Editor workflow",
+        "state": "confirmed",
+        "paragraphs": [
+          "The approved toolset includes inspection, placement and copy/paste workflows, undo/redo and advanced import with diagnostics."
+        ]
+      },
+      {
+        "title": "Installation and requirements",
+        "state": "pending",
+        "paragraphs": [
+          "A public installation package, version requirements and verified dependencies have not been recorded in this documentation."
+        ]
+      }
+    ]
+  },
+  "ARE": {
+    "status": "pending",
+    "sections": []
+  },
+  "ADES": {
+    "status": "pending",
+    "sections": []
+  },
+  "APOX": {
+    "status": "pending",
+    "sections": []
+  },
+  "ACS": {
+    "status": "pending",
+    "sections": []
+  },
+  "AER": {
+    "status": "pending",
+    "sections": []
+  },
+  "AMTE": {
+    "status": "pending",
+    "sections": []
+  },
+  "AFWS": {
+    "status": "pending",
+    "sections": []
+  },
+  "ACE": {
+    "status": "pending",
+    "sections": []
+  },
+  "AMVW": {
+    "status": "pending",
+    "sections": []
+  },
+  "AELC": {
+    "status": "pending",
+    "sections": []
+  },
+  "ASB": {
+    "status": "pending",
+    "sections": []
+  },
+  "ASPS": {
+    "status": "pending",
+    "sections": []
+  },
+  "AERS": {
+    "status": "pending",
+    "sections": []
+  },
+  "ASCC": {
+    "status": "pending",
+    "sections": []
+  },
+  "AMS": {
+    "status": "pending",
+    "sections": []
+  },
+  "ACW": {
+    "status": "pending",
+    "sections": []
+  },
+  "ADE": {
+    "status": "pending",
+    "sections": []
+  },
+  "AEI": {
+    "status": "pending",
+    "sections": []
+  },
+  "AMBA": {
+    "status": "pending",
+    "sections": []
+  },
+  "ADH": {
+    "status": "partial",
+    "sections": [
+      {
+        "title": "Using the Hub",
+        "state": "confirmed",
+        "paragraphs": [
+          "Open the Mod Library to search and filter projects, select a project to view its gallery and development information, or visit the release history for recorded versions."
+        ]
+      },
+      {
+        "title": "Availability",
+        "state": "confirmed",
+        "paragraphs": [
+          "The Hub is a website rather than a DayZ client or server mod. No DayZ installation is required to browse it."
+        ]
+      }
+    ]
+  }
+}

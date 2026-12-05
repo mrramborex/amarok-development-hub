@@ -1,0 +1,3 @@
+# Phase 4F
+
+Phase 4E acceptance 13/13; build 22 and deployment 19 passed. Documentation records cover all 22 projects. Partial guides distinguish confirmed information from general guidance and pending verification. No invented dependency lists, launch parameters, or configuration schemas. Prebuild validates documentation, release history and Workshop associations without network calls. Workshop statistics synchronization and high-resolution branding remain carryovers.
