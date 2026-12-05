@@ -1,8 +1,8 @@
 ---
-import '../styles/global.css';
-import '../styles/library.css';
-import originalProjects from '../data/projects.json';
-import authenticMedia from '../data/authentic-media.json';
+import '../../styles/global.css';
+import '../../styles/library.css';
+import originalProjects from '../../data/projects.json';
+import authenticMedia from '../../data/authentic-media.json';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 const available = (path:string) => existsSync(resolve(process.cwd(),'public',path));
