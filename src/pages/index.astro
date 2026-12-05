@@ -1,0 +1,9 @@
+---
+import '../styles/global.css';
+import projects from '../data/projects.json';
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Amarok Development Hub</title></head><body>
+<header><strong>AMAROK DEVELOPMENT</strong><label>Preview theme <select id="theme"><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></header>
+<main><section class="hero"><p class="eyebrow">DEVELOPMENT PREVIEW</p><h1>Expand your world.</h1><p class="muted">Custom DayZ assets, immersive experiences and developer resources.</p><a href="#projects">Explore projects</a></section><section id="projects"><h2>Featured projects</h2>{projects.map(p=><article><p class="eyebrow">{p.status} · {p.version}</p><h3>{p.name}</h3><p>{p.description}</p><a href={p.url}>Steam Workshop</a></article>)}</section><section><h2>Our roadmap</h2><p>Mod library, documentation, mapping resources and configuration tools are planned for future releases.</p></section></main><footer>Amarok Development · Phase 2A · Preview only</footer>
+<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const saved=localStorage.getItem('adh-theme');if(saved && ['orange','blue','steel'].includes(saved))select.value=saved;document.documentElement.dataset.theme=select.value;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;localStorage.setItem('adh-theme',select.value);});}</script></body></html>
