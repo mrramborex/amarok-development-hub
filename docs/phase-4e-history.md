@@ -1,0 +1,3 @@
+# Phase 4E
+
+Phase 4D interface acceptance 11/11; build 21 and deploy 18 passed. Workshop cache remains empty. Release history uses newest-first entries, explicit release/preview kinds, categorized changes, and nullable dates. Add only confirmed entries. Run `node scripts/validate-release-history.mjs` before publishing. Current project version must match the newest history entry where present. Unknown histories remain blank.

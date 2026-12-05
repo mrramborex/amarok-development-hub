@@ -1,0 +1,139 @@
+{
+  "AMA": [
+    {
+      "version": "1.0.0",
+      "kind": "release",
+      "title": "Initial Workshop release",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Custom mapping structures and environmental assets."
+          ]
+        },
+        {
+          "category": "Validated",
+          "items": [
+            "DayZ Editor and converted mapping placements."
+          ]
+        }
+      ]
+    }
+  ],
+  "ADH": [
+    {
+      "version": "0.3.4",
+      "kind": "preview",
+      "title": "Version history and changelogs",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Central version history registry and project changelog sections.",
+            "Dedicated release history page."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.3",
+      "kind": "preview",
+      "title": "Steam Workshop integration",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Workshop association, publication panel and metadata refresh foundation."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.2",
+      "kind": "preview",
+      "title": "Individual project pages",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Dedicated pages for 22 projects, galleries and related project navigation."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.1",
+      "kind": "preview",
+      "title": "Searchable Mod Library",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Live search, filtering and sorting."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "kind": "preview",
+      "title": "Project registry",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Central registry of 22 projects."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.2.9",
+      "kind": "preview",
+      "title": "Authentic imagery",
+      "date": null,
+      "changes": [
+        {
+          "category": "Changed",
+          "items": [
+            "DayZ Editor captures replaced provisional imagery."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.2.8",
+      "kind": "preview",
+      "title": "Project galleries",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Expandable galleries with full-size image links."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.2.5",
+      "kind": "preview",
+      "title": "Midnight Brass",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Approved Midnight Brass default theme."
+          ]
+        }
+      ]
+    }
+  ]
+}
