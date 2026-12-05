@@ -1,0 +1,160 @@
+{
+  "AMA": {
+    "overview": "Released custom structures and mapping assets for DayZ world building.",
+    "features": [
+      "Custom mapping structures",
+      "Environmental mapping assets"
+    ],
+    "compatibility": "Validated in DayZ Editor and converted mapping placements; broader compatibility is not documented here.",
+    "roadmap": [
+      "Maintain released assets and publish verified documentation."
+    ]
+  },
+  "AET": {
+    "overview": "Tools for improving day-to-day DayZ Editor workflows.",
+    "features": [
+      "Inspector and copyable object information",
+      "Placement and copy/paste modes",
+      "Undo and redo",
+      "Advanced import with diagnostics and backups"
+    ],
+    "compatibility": "Designed for DayZ Editor; supported version requirements are not yet published here.",
+    "roadmap": [
+      "Maintain the approved toolset; future additions remain subject to review."
+    ]
+  },
+  "ARE": {
+    "overview": "A static railway asset expansion inspired by Eastern European and Soviet railway equipment. Existing vanilla dynamic events are intended to remain intact.",
+    "features": [
+      "Passenger carriages",
+      "Soviet-style steam locomotives",
+      "Freight rolling stock",
+      "Static railway compositions"
+    ],
+    "roadmap": [
+      "Passenger carriage families",
+      "Steam locomotive and tender",
+      "Freight wagon families",
+      "Remaining assets and compositions"
+    ]
+  },
+  "ADES": {
+    "overview": "An expansion of dynamic event variety across military, civilian, industrial and environmental scenarios.",
+    "features": [
+      "Military and civilian encounters",
+      "Industrial and environmental events",
+      "Exploration and research scenarios"
+    ],
+    "roadmap": [
+      "Event framework",
+      "Event compositions",
+      "Configuration and testing"
+    ]
+  },
+  "AMBA": {
+    "overview": "Adaptation of missile base and shelter assets for ground-level Chernarus mapping.",
+    "features": [
+      "Missile storage and support buildings",
+      "Shelter office, storage and medical spaces",
+      "Planned survival, food and PO-X variants"
+    ],
+    "roadmap": [
+      "Asset conversion",
+      "Variant development",
+      "In-game validation"
+    ]
+  },
+  "ADH": {
+    "overview": "The official Amarok project catalog and development resource platform.",
+    "features": [
+      "Searchable project registry",
+      "Project galleries",
+      "Planned configuration and mapping utilities"
+    ],
+    "roadmap": [
+      "Project pages and documentation",
+      "Workshop and changelog integration",
+      "Mapping and configuration tools"
+    ]
+  },
+  "APOX": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "ACS": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "AER": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "AMTE": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "AFWS": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "ACE": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "AMVW": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "AELC": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "ASB": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "ASPS": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "AERS": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "ASCC": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "AMS": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "ACW": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "ADE": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  },
+  "AEI": {
+    "overview": "Approved future project; details to be published as development progresses.",
+    "features": [],
+    "roadmap": []
+  }
+}
