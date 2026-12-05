@@ -1,6 +1,7 @@
 name: Deploy development preview
 on:
-  workflow_dispatch:
+  push:
+    branches: [develop]
 permissions:
   contents: read
   pages: write
@@ -10,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/develop' && vars.ADH_PREVIEW_ENABLED == 'true'
     runs-on: ubuntu-latest
     env:
       ADH_BASE: /amarok-development-hub/
