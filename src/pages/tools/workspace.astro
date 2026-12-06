@@ -1,0 +1,63 @@
+---
+import '../../styles/global.css';
+import '../../styles/project-detail.css';
+import '../../styles/library.css';
+import '../../styles/tools.css';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Browser-local text editing and export foundation."/>
+<title>Local text workspace | Amarok Development Hub</title>
+<link rel="icon" type="image/svg+xml" href={base + '/branding/favicon.svg'}/>
+<meta name="theme-color" content="#1c1f23"/>
+<meta property="og:title" content="Local text workspace"/>
+<meta property="og:description" content="Browser-local text editing and export foundation."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/updates/'}>Updates</a></nav>
+<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+</div></header>
+
+
+<main id="main" class="shell project-detail"><section class="detail-heading"><p class="eyebrow">DEVELOPER TOOLS · FOUNDATION PREVIEW</p><h1>Local text workspace</h1><p class="lead">Edit a working copy of a text file without changing the original. Files are processed in this browser; the tool does not upload their contents.</p><a href={base+'/tools/'}>← Developer Tools</a></section><section class="detail-panel tool-workspace"><h2>Working copy</h2><label for="tool-file">Open a UTF-8 text file (maximum 5 MiB)</label><input id="tool-file" type="file" accept=".xml,.json,.txt,.csv,.cfg,.ini,.log,.dze,text/plain,application/json,application/xml,text/xml"/><label for="tool-text">File contents / pasted text</label><textarea id="tool-text" rows="18" spellcheck="false" placeholder="Open a file or paste text here..."></textarea><p id="tool-stats" class="muted" aria-live="polite">0 characters · 0 bytes · 0 lines</p><label for="tool-name">Export filename</label><input id="tool-name" type="text" value="amarok-working-copy.txt" maxlength="120"/><div class="actions"><button type="button" class="button primary" id="tool-save">Export working copy</button><button type="button" class="button secondary" id="tool-restore" disabled>Restore original</button><button type="button" class="button secondary" id="tool-clear">Clear workspace</button></div><p id="tool-status" role="status" aria-live="polite">Ready. No file loaded.</p><p class="muted">UTF-8 text only; export may normalize line endings. This is not an XML, JSON or DayZ schema validator. Keep original backups and verify exported files before deployment. Workspace contents are not saved across reloads.</p></section></main>
+<script>
+const file=document.querySelector<HTMLInputElement>('#tool-file'),editor=document.querySelector<HTMLTextAreaElement>('#tool-text'),name=document.querySelector<HTMLInputElement>('#tool-name'),stats=document.querySelector<HTMLElement>('#tool-stats'),status=document.querySelector<HTMLElement>('#tool-status'),restore=document.querySelector<HTMLButtonElement>('#tool-restore');
+if(file&&editor&&name&&stats&&status&&restore){
+ const limit=5*1024*1024;
+ let original:string|null=null,originalName='',dirty=false,loadToken=0;
+ const measure=()=>{const text=editor.value;stats.textContent=text.length.toLocaleString()+' characters · '+new TextEncoder().encode(text).length.toLocaleString()+' bytes · '+(text?text.split('\n').length:0).toLocaleString()+' lines';};
+ const replaceAllowed=()=>!dirty||window.confirm('Replace unsaved working text?');
+ const copyName=(n:string)=>{const dot=n.lastIndexOf('.');return dot>0?n.slice(0,dot)+'-working-copy'+n.slice(dot):n+'-working-copy.txt';};
+ editor.addEventListener('input',()=>{dirty=true;measure();});
+ file.addEventListener('change',async()=>{const token=++loadToken;const selected=file.files?.[0];if(!selected)return;if(!replaceAllowed()){file.value='';return;}if(selected.size>limit){status.textContent='File exceeds the 5 MiB limit.';file.value='';return;}try{const bytes=await selected.arrayBuffer();const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);if(token!==loadToken)return;if(text.includes('\u0000'))throw Error('Binary data');original=text;originalName=selected.name;editor.value=text;name.value=copyName(selected.name);restore.disabled=false;dirty=false;status.textContent='Loaded '+selected.name+' as a working copy.';measure();}catch{if(token===loadToken)status.textContent='Unable to read this as UTF-8 text.';}finally{if(token===loadToken)file.value='';}});
+ restore.addEventListener('click',()=>{if(original===null||!replaceAllowed())return;++loadToken;editor.value=original;name.value=copyName(originalName);dirty=false;measure();status.textContent='Original working text restored.';});
+ document.querySelector('#tool-clear')?.addEventListener('click',()=>{if(!replaceAllowed())return;++loadToken;original=null;originalName='';editor.value='';name.value='amarok-working-copy.txt';restore.disabled=true;file.value='';dirty=false;measure();status.textContent='Workspace cleared.';});
+ document.querySelector('#tool-save')?.addEventListener('click',()=>{const n=name.value.trim();if(!n||n.length>120||/[<>:"/\\|?*\u0000-\u001f]/.test(n)||/[. ]$/.test(n)||/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(n)||n.toLowerCase()===originalName.toLowerCase()){status.textContent='Choose a valid filename different from the original.';return;}const data=new TextEncoder().encode(editor.value);if(data.length>limit){status.textContent='Working copy exceeds 5 MiB.';return;}const url=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));const a=document.createElement('a');a.href=url;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Export requested for '+n+'. Confirm the file in your browser downloads.';});
+ measure();
+}
+</script><footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.4.0</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/community/'}>Modders, mappers & server owners</a><a href={base+'/resources/'}>Planned developer tools</a><a href={base+'/docs/'}>Documentation center</a><a href={base+'/tools/'}>Developer Tools</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
+<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+<script>
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const group = document.querySelector<HTMLElement>('#mobile-navigation');
+const mobile = window.matchMedia('(max-width: 760px)');
+if(toggle && group){
+  const setOpen = (open:boolean) => {toggle.setAttribute('aria-expanded',String(open));group.hidden=mobile.matches&&!open;};
+  const sync = () => {toggle.hidden=!mobile.matches;setOpen(false);};
+  sync();
+  mobile.addEventListener('change',sync);
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  group.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)setOpen(false);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
+}
+</script>
+</body></html>

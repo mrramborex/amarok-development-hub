@@ -1,0 +1,74 @@
+[
+  {
+    "id": "configuration-workshop",
+    "projectId": "ACW",
+    "title": "Configuration Workshop",
+    "description": "Browser-based configuration file editing and validation.",
+    "phase": "6B",
+    "status": "planned",
+    "formats": [
+      "XML",
+      "JSON"
+    ],
+    "localProcessing": true
+  },
+  {
+    "id": "file-validation",
+    "projectId": "ACW",
+    "title": "XML & JSON Validator",
+    "description": "Syntax checks and readable diagnostics before deployment.",
+    "phase": "6C",
+    "status": "planned",
+    "formats": [
+      "XML",
+      "JSON"
+    ],
+    "localProcessing": true
+  },
+  {
+    "id": "economy-utilities",
+    "projectId": "ACW",
+    "title": "DayZ Economy Utilities",
+    "description": "Structured utilities for economy configuration files.",
+    "phase": "6D",
+    "status": "planned",
+    "formats": [
+      "XML"
+    ],
+    "localProcessing": true
+  },
+  {
+    "id": "classname-manager",
+    "projectId": "ADE",
+    "title": "Classname Management",
+    "description": "Organize and check classname references.",
+    "phase": "6E",
+    "status": "planned",
+    "formats": [
+      "TXT",
+      "JSON",
+      "XML"
+    ],
+    "localProcessing": true
+  },
+  {
+    "id": "mapping-studio",
+    "projectId": "AMS",
+    "title": "Mapping Studio",
+    "description": "Composition and placement workflow foundation.",
+    "phase": "6F",
+    "status": "planned",
+    "formats": [],
+    "localProcessing": true
+  },
+  {
+    "id": "composition-manager",
+    "projectId": "AMS",
+    "title": "Composition Management",
+    "description": "Organize and validate supported composition formats.",
+    "phase": "6G",
+    "status": "planned",
+    "formats": [],
+    "localProcessing": true
+  }
+]

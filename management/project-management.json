@@ -394,6 +394,10 @@
         },
         {
           "title": "Project management infrastructure",
+          "state": "accepted"
+        },
+        {
+          "title": "Functional Developer Tools architecture",
           "state": "active"
         }
       ],
@@ -511,6 +515,13 @@
       "phase": "5C",
       "passed": 16,
       "total": 16
+    },
+    {
+      "projectId": "ADH",
+      "test": 13,
+      "phase": "5D",
+      "passed": 10,
+      "total": 10
     }
   ]
 }

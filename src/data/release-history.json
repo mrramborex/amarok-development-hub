@@ -23,6 +23,22 @@
   ],
   "ADH": [
     {
+      "version": "0.4.0",
+      "kind": "preview",
+      "title": "Developer Tools architecture",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Developer Tools directory and centralized utility registry.",
+            "Browser-local text file workspace with safe export and original preservation.",
+            "Developer Tools registry validation."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.3.9",
       "kind": "preview",
       "title": "Project management infrastructure",
