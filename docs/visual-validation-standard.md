@@ -1,0 +1,3 @@
+# Permanent visual validation standard
+
+Use a red outlined X circle for errors, amber outlined warning triangle for warnings, and green filled check circle for successful checks. Always retain explicit text and distinguish syntax success from DayZ compatibility. Icons are local scalable SVGs, decorative to assistive technology; text provides the meaning. Use the shared result-label helper for dynamically rendered diagnostics. Test 18 accepted 22/22; build 34, deployment 31 and browser regression 4 passed.

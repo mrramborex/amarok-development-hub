@@ -1,3 +1,4 @@
+import {resultLabel} from './result-icons.mjs';
 const MAX_BYTES=5*1024*1024;
 export function location(text,index){
  const prefix=text.slice(0,index), lines=prefix.split(/\r\n|\r|\n/);
@@ -60,9 +61,9 @@ export function browserXML(text){
 }
 export function renderValidation(target,report){
  target.replaceChildren();
- const heading=document.createElement('p');heading.textContent=report.format.toUpperCase()+' · '+({valid:'Syntax valid',invalid:'Syntax errors detected',warnings:'Syntax valid with warnings',blocked:'Validation not completed'}[report.status]||report.status);heading.setAttribute('class','status');target.append(heading);
+ const heading=document.createElement('p');resultLabel(heading,report.status==='valid'?'success':report.status==='warnings'?'warning':'error',report.format.toUpperCase()+' · '+({valid:'Syntax valid',invalid:'Syntax errors detected',warnings:'Syntax valid with warnings',blocked:'Validation not completed'}[report.status]||report.status));heading.setAttribute('class','status');target.append(heading);
  const counts=document.createElement('p');counts.textContent=report.diagnostics.filter(d=>d.severity==='error').length+' errors · '+report.diagnostics.filter(d=>d.severity==='warning').length+' warnings';target.append(counts);
- const list=document.createElement('ul');for(const d of report.diagnostics){const li=document.createElement('li');li.textContent=d.severity.toUpperCase()+(d.line?' · Line '+d.line+', column '+d.column:'')+': '+d.message;list.append(li);}target.append(list);
+ const list=document.createElement('ul');for(const d of report.diagnostics){const li=document.createElement('li');resultLabel(li,d.severity==='error'?'error':'warning',d.severity.toUpperCase()+(d.line?' · Line '+d.line+', column '+d.column:'')+': '+d.message);list.append(li);}target.append(list);
  const note=document.createElement('p');note.className='muted';note.textContent='Syntax checks only. Not DayZ schema, dependency or deployment validation. Locations depend on the parser.';target.append(note);
 }
 export function exportReport(report){

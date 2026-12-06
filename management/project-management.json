@@ -414,6 +414,10 @@
         },
         {
           "title": "Guided developer tools and file explanations",
+          "state": "accepted"
+        },
+        {
+          "title": "Visual validation indicators",
           "state": "active"
         }
       ],
@@ -573,6 +577,13 @@
       "phase": "6D.1",
       "passed": 23,
       "total": 23
+    },
+    {
+      "projectId": "ADH",
+      "test": 18,
+      "phase": "6D.1A",
+      "passed": 22,
+      "total": 22
     }
   ]
 }

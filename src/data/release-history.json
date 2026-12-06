@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.6",
+      "kind": "preview",
+      "title": "Visual validation status indicators",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Shared SVG error, warning and success indicators in configuration guides, validation results and economy inspection results."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.5",
       "kind": "preview",
       "title": "Guided developer tools",
