@@ -1,0 +1,15 @@
+<section id="ate-map" class="ate-map" aria-label="Amarok Terrain Engine">
+<h3>Amarok Terrain Engine</h3><p>ChernarusPlus · target 1.30 · schematic mode (no terrain imagery). Official image revision 1.23; alignment and imagery clearance pending.</p>
+<div class="ate-controls"><button type="button" data-ate="in">Zoom +</button><button type="button" data-ate="out">Zoom −</button><button type="button" data-ate="reset">Reset view</button><button type="button" data-ate="grid" aria-pressed="true">Grid</button><button type="button" data-ate="measure" aria-pressed="false">Measure</button><button type="button" data-ate="full">Fullscreen</button></div>
+<svg data-ate="surface" viewBox="0 0 600 600" tabindex="0" aria-label="Schematic world map. Arrow keys pan; plus and minus zoom. Tap to inspect coordinates." role="application"></svg>
+<p data-ate="coords">X — · Z —</p><p data-ate="distance" aria-live="polite">Measurement off.</p><button type="button" data-ate="copy" disabled>Copy X/Z coordinates</button><p data-ate="notice" aria-live="polite"></p><p>Gray: existing · blue: original · brass: proposed. Drag to pan; tap to inspect. Map does not modify XML.</p><a href="https://github.com/BohemiaInteractive/DayZ-Central-Economy">World reference: Bohemia Interactive Central Economy (ADPL-SA)</a>
+</section>
+<style>
+.ate-map{border:1px solid var(--border);padding:1rem;margin:1rem 0;background:var(--bg);color:var(--text);overflow:auto}
+.ate-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
+.ate-map button{padding:.55rem .8rem;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:.25rem;cursor:pointer}
+.ate-map button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.ate-map svg{display:block;width:100%;max-width:680px;height:auto;margin:auto;background:#222923;touch-action:none;user-select:none;outline:1px solid var(--border);cursor:crosshair}
+.ate-map:fullscreen{width:100%;height:100%;box-sizing:border-box;background:var(--bg)}
+.ate-map:fullscreen svg{max-width:min(680px,65vh)}
+</style>
