@@ -29,7 +29,7 @@
     "id": "economy-utilities",
     "projectId": "ACW",
     "title": "DayZ Economy Utilities",
-    "description": "Available read-only economy file inspector preview; structured editors and cross-file validation follow.",
+    "description": "Economy Inspector and structured types.xml numeric editor preview; additional editors follow.",
     "phase": "6D",
     "status": "development",
     "formats": [

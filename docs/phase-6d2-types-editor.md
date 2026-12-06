@@ -1,0 +1,3 @@
+# Phase 6D.2 numeric editor foundation
+
+Corrective build 36, deploy 33 and browser regression 6 passed (39 assertions). Test 19 12/12 recorded. Editor handles existing simple numeric fields only; absent, repeated or complex fields remain unchanged. DOM serialization may normalize XML formatting and declaration; no byte-identical guarantee. Export is separate, guarded against unapplied changes and syntax checked. Warnings are advisory, not full compatibility checks. Flags, categories, usage/value, bulk editing and broader editor browser tests remain future work.

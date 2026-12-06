@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {checkNumber,applyValues,reviewEntry} from '../src/lib/types-editor.mjs';
+const node=(localName,textContent)=>({localName,namespaceURI:null,textContent,childNodes:[{nodeType:3}]});
+const entry={children:[node('nominal','10'),node('min','5'),node('quantmin','-1'),node('quantmax','-1'),node('custom','keep')]};
+assert.equal(checkNumber('nominal','0'),'');
+assert.notEqual(checkNumber('nominal','-1'),'');
+assert.notEqual(checkNumber('min','2.5'),'');
+assert.equal(checkNumber('quantmin','-1'),'');
+assert.notEqual(checkNumber('quantmax','101'),'');
+assert.equal(applyValues(entry,{nominal:'20'}),1);
+assert.equal(entry.children[0].textContent,'20');
+assert.equal(entry.children[4].textContent,'keep');
+assert.throws(()=>applyValues(entry,{nominal:'30',min:'-5'}));
+assert.equal(entry.children[0].textContent,'20');
+assert.throws(()=>applyValues(entry,{restock:'1'}));
+applyValues(entry,{min:'25'});
+assert.ok(reviewEntry(entry).some(w=>w.includes('exceeds nominal')));
+console.log('Types editor: 12 unit assertions passed.');

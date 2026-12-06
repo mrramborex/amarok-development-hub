@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.7",
+      "kind": "preview",
+      "title": "Structured types.xml editor",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Searchable loot entries, six numeric field controls, inline explanations, original value comparisons and separate XML export."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.6",
       "kind": "preview",
       "title": "Visual validation status indicators",

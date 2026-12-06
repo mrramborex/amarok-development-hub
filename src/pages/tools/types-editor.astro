@@ -1,0 +1,71 @@
+---
+import FileGuide from '../../components/FileGuide.astro';
+import '../../styles/global.css';
+import '../../styles/project-detail.css';
+import '../../styles/library.css';
+import '../../styles/tools.css';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Structured browser-local loot economy editing."/>
+<title>Types.xml Editor | Amarok Development Hub</title>
+<link rel="icon" type="image/svg+xml" href={base + '/branding/favicon.svg'}/>
+<meta name="theme-color" content="#1c1f23"/>
+<meta property="og:title" content="Types.xml Editor"/>
+<meta property="og:description" content="Structured browser-local loot economy editing."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/updates/'}>Updates</a></nav>
+<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+</div></header>
+
+
+<main id="main" class="shell project-detail"><section class="detail-heading"><p class="eyebrow">DEVELOPER TOOLS · PHASE 6D.2</p><h1>Types.xml Editor</h1><p class="lead">Find an item and edit existing loot economy values without manually changing XML tags. Your original file stays untouched.</p><a href={base+'/tools/economy/'}>← Economy Inspector</a></section><section class="detail-panel tool-workspace"><h2>1. Open a working copy</h2><label for="types-file">Open types.xml (UTF-8, maximum 5 MiB)</label><input id="types-file" type="file" accept=".xml,.txt"/><label for="types-source">Or paste XML below</label><textarea id="types-source" rows="8" spellcheck="false"></textarea><div class="actions"><button id="types-open" type="button" class="button primary">Load XML into editor</button><button id="types-reset" type="button" class="button secondary" disabled>Restore original working copy</button></div><p id="types-status" role="status">No file loaded.</p></section><section class="detail-panel tool-workspace"><h2>2. Find an item</h2><label for="types-search">Search classname</label><input id="types-search" type="search" placeholder="Apple, M4A1, etc." disabled/><label for="types-items">Matching items (first 500 shown)</label><select id="types-items" size="8" disabled></select><p id="types-count" class="muted"></p><h2>3. Edit selected item</h2><div id="types-fields"></div><p class="muted">Missing, repeated or complex fields are read-only. This preserves partial overrides and unusual custom content.</p><button id="types-apply" type="button" class="button primary" disabled>Apply item changes</button><div id="types-result" aria-live="polite"></div></section><section class="detail-panel tool-workspace"><h2>4. Review and export</h2><p id="types-summary">No applied changes.</p><details><summary>View applied value changes</summary><ul id="types-changes"></ul></details><button id="types-export" type="button" class="button primary" disabled>Export types-working-copy.xml</button><p class="muted">Exports preserve unedited XML nodes and attributes but may normalize formatting, XML declarations and line endings. Numeric checks are not complete DayZ compatibility validation. Review the output and test on a non-production server.</p></section><FileGuide/></main>
+<script>
+import {fields,entriesOf,fieldNode,openTypes,applyValues,reviewEntry,serializeTypes} from '../../lib/types-editor.mjs';
+import {validateText,browserXML} from '../../lib/validation.mjs';
+import {resultLabel} from '../../lib/result-icons.mjs';
+const get=(id:string)=>document.getElementById(id)!;
+const source=get('types-source') as HTMLTextAreaElement,file=get('types-file') as HTMLInputElement,search=get('types-search') as HTMLInputElement,items=get('types-items') as HTMLSelectElement,apply=get('types-apply') as HTMLButtonElement,exp=get('types-export') as HTMLButtonElement,reset=get('types-reset') as HTMLButtonElement;
+const status=get('types-status'),output=get('types-result'),fieldBox=get('types-fields'),summary=get('types-summary'),changes=get('types-changes');
+let doc:Document|null=null,original='',originalDoc:Document|null=null,selected=-1,token=0,inputs=new Map<string,HTMLInputElement>(),pending=false,stale=false;
+const notify=(kind:string,msg:string)=>resultLabel(output,kind,msg);
+const summarize=()=>{changes.replaceChildren();let count=0;if(doc&&originalDoc){const a=entriesOf(originalDoc),b=entriesOf(doc);for(let i=0;i<b.length;i++)for(const f of fields){const before=fieldNode(a[i],f.id)?.textContent,after=fieldNode(b[i],f.id)?.textContent;if(before!==after){count++;if(count<=200){const li=document.createElement('li');li.textContent=(b[i].getAttribute('name')||'(unnamed)')+' · '+f.id+': '+before+' → '+after;changes.append(li);}}}}summary.textContent=count+' changed values'+(count>200?' (first 200 shown)':'')+'.';exp.disabled=!doc||!count||pending||stale;};
+const selectItem=(index:number)=>{selected=index;fieldBox.replaceChildren();inputs.clear();pending=false;output.replaceChildren();const entry=doc&&entriesOf(doc)[index];apply.disabled=!entry||stale;if(!entry){summarize();return;}const title=document.createElement('h3');title.textContent=entry.getAttribute('name')||'(unnamed item)';fieldBox.append(title);for(const f of fields){const row=document.createElement('div');row.className='types-field';const label=document.createElement('label');label.textContent=f.label;const node=fieldNode(entry,f.id);const input=document.createElement('input');input.type='text';input.inputMode='numeric';input.value=node?.textContent?.trim()||'';input.disabled=!node||stale;input.placeholder='Not editable in this file';label.append(input);row.append(label);const help=document.createElement('p');help.className='muted';help.textContent=f.help;row.append(help);const orig=document.createElement('p');orig.className='muted';orig.textContent='Original: '+(originalDoc?fieldNode(entriesOf(originalDoc)[index],f.id)?.textContent?.trim()??'Not editable':'—');row.append(orig);if(node){inputs.set(f.id,input);input.addEventListener('input',()=>{pending=true;exp.disabled=true;notify('warning','Unapplied changes. Apply them before exporting or changing items.');});}fieldBox.append(row);}summarize();};
+const filter=()=>{if(!doc)return;const q=search.value.toLowerCase(),all=entriesOf(doc),matches=all.map((n,i)=>({n,i})).filter(({n})=>(n.getAttribute('name')||'').toLowerCase().includes(q));items.replaceChildren();for(const {n,i} of matches.slice(0,500)){const o=document.createElement('option');o.value=String(i);o.textContent=(n.getAttribute('name')||'(unnamed)')+' · entry '+(i+1);items.append(o);}get('types-count').textContent=matches.length+' matches / '+all.length+' total entries';items.value=String(selected);};
+const allowReplace=()=>!doc||confirm('Replace the loaded working copy? Applied and unapplied changes will be discarded.');
+const load=(text:string)=>{try{const next=openTypes(text),baseline=openTypes(text);doc=next;originalDoc=baseline;original=text;source.value=text;stale=false;search.disabled=false;items.disabled=false;reset.disabled=false;search.value='';selected=-1;filter();selectItem(-1);resultLabel(status,'success','Loaded '+entriesOf(next).length+' item entries. Select an item to edit.');}catch(e){resultLabel(status,'error',e instanceof Error?e.message:'Unable to load XML.');}};
+source.addEventListener('input',()=>{token++;if(doc){stale=true;apply.disabled=true;exp.disabled=true;search.disabled=true;items.disabled=true;notify('warning','Source text changed. Load it again to begin a new working copy, or restore the original.');}});
+get('types-open').addEventListener('click',()=>{if(allowReplace()){token++;load(source.value);}});
+file.addEventListener('change',async()=>{const f=file.files?.[0];file.value='';if(!f||!allowReplace())return;const id=++token;if(f.size>5*1024*1024){resultLabel(status,'error','File exceeds 5 MiB.');return;}try{const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());if(id===token)load(text);}catch{if(id===token)resultLabel(status,'error','Unable to read UTF-8 text.');}});
+search.addEventListener('input',()=>{filter();});
+items.addEventListener('change',()=>{if(pending&&!confirm('Discard unapplied item changes?')){items.value=String(selected);return;}selectItem(Number(items.value));});
+apply.addEventListener('click',()=>{if(!doc||stale||selected<0)return;const entry=entriesOf(doc)[selected];try{const values=Object.fromEntries(Array.from(inputs,([k,v])=>[k,v.value.trim()]));const n=applyValues(entry,values);selectItem(selected);const warnings=reviewEntry(entry);notify(warnings.length?'warning':'success',n+' values applied. '+(warnings.length?warnings.join(' '):'Numeric checks completed; DayZ compatibility not certified.'));}catch(e){notify('error',e instanceof Error?e.message:'Unable to apply changes.');}});
+reset.addEventListener('click',()=>{if(doc&&confirm('Discard changes and restore original?')){token++;load(original);}});
+exp.addEventListener('click',()=>{if(!doc||pending||stale)return;const xml=serializeTypes(doc),report=validateText(xml,'xml',browserXML);if(report.status!=='valid'){notify('error','Export blocked: serialized XML did not pass syntax checks.');return;}if(!confirm('Export a separate working copy? Review changes and test before live deployment.'))return;const url=URL.createObjectURL(new Blob([xml],{type:'application/xml;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='types-working-copy.xml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);notify('success','Working copy export requested. Check browser downloads.');});
+</script><footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.4.7</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/community/'}>Modders, mappers & server owners</a><a href={base+'/resources/'}>Planned developer tools</a><a href={base+'/docs/'}>Documentation center</a><a href={base+'/tools/'}>Developer Tools</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
+<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+<script>
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const group = document.querySelector<HTMLElement>('#mobile-navigation');
+const mobile = window.matchMedia('(max-width: 760px)');
+if(toggle && group){
+  const setOpen = (open:boolean) => {toggle.setAttribute('aria-expanded',String(open));group.hidden=mobile.matches&&!open;};
+  const sync = () => {toggle.hidden=!mobile.matches;setOpen(false);};
+  sync();
+  mobile.addEventListener('change',sync);
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  group.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)setOpen(false);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
+}
+</script>
+</body></html>
