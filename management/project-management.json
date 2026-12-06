@@ -430,6 +430,10 @@
         },
         {
           "title": "Types.xml bulk loot editing",
+          "state": "accepted"
+        },
+        {
+          "title": "Structured events.xml editor",
           "state": "active"
         }
       ],
@@ -617,6 +621,13 @@
       "phase": "6D.2A",
       "passed": 25,
       "total": 25
+    },
+    {
+      "projectId": "ADH",
+      "test": 22,
+      "phase": "6D.2B",
+      "passed": 31,
+      "total": 31
     }
   ]
 }

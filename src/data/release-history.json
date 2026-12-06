@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.10",
+      "kind": "preview",
+      "title": "Structured events.xml editor",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Searchable event directory, existing population, timing, radius and activation controls, read-only child inspection and safe XML export."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.9",
       "kind": "preview",
       "title": "Bulk loot editing",

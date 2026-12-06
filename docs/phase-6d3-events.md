@@ -1,0 +1,3 @@
+# Phase 6D.3
+
+Test 22 accepted 31/31. Build 39, deployment 36, browser regression 9 passed (93 assertions). Editor modifies existing simple numeric population, timing, radius and active fields. Children, flags, placement and limit modes are read-only/preserved. Nonnegative integers required for changed values; event-specific behavior varies. Eight new browser assertions per engine. Reference: https://community.bistudio.com/wiki/DayZ:CE:_Ambient_Spawner and https://community.bistudio.com/wiki/DayZ:Central_Economy_setup_for_custom_terrains. No full DayZ compatibility certification.

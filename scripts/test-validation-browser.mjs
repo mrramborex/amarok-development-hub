@@ -4,13 +4,15 @@ import {readFile} from 'node:fs/promises';
 const source=await readFile(new URL('../src/lib/validation.mjs',import.meta.url),'utf8');
 const icons=await readFile(new URL('../src/lib/result-icons.mjs',import.meta.url),'utf8');
 const types=await readFile(new URL('../src/lib/types-editor.mjs',import.meta.url),'utf8');
+const events=await readFile(new URL('../src/lib/events-editor.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons,types})=>{
+  const results=await page.evaluate(async ({source,icons,types,events})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
+   const eventsUrl=URL.createObjectURL(new Blob([events.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const typesUrl=URL.createObjectURL(new Blob([types.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    try{
     const {validateText,browserXML,renderValidation}=await import(url);
@@ -29,7 +31,11 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
     let badRejected=false;try{planBulk(bulkDoc,[0],'nominal','set','-1');}catch{badRejected=true;}
     const fixed=planBulk(bulkDoc,[0],'nominal','set','2');
     const bulkChecks=[['bulk preview nonmutating',pre,'10'],['bulk skips missing field',bp.skipped,1],['bulk applies selected values',applied,2],['bulk percentage rounding',itemSnapshot(bulkEntries[1]).nominal,'32'],['bulk stale plan rejected',staleRejected,true],['bulk invalid amount rejected',badRejected,true],['bulk warning preview',fixed.rows[0].warnings.some(w=>w.includes('exceeds nominal')),true],['bulk preserves custom XML',serializeTypes(bulkDoc).includes('<custom>keep</custom>'),true],['bulk unselected field remains',itemSnapshot(bulkEntries[2]).min,'3']];
-    return [...bulkChecks,...typesChecks,...iconChecks,
+    const {openEvents,eventEntries,applyEvent,eventSnapshot,eventWarnings,inspectChildren,serializeEvents}=await import(eventsUrl);
+    const ed=openEvents('<events><event name="Example"><nominal>10</nominal><min>5</min><max>20</max><active>1</active><position>fixed</position><children><child type="ExampleChild" min="1"/></children><custom>keep</custom></event></events>'),ee=eventEntries(ed)[0];
+    const changed=applyEvent(ee,{nominal:'12',active:'0'});let invalid=false;try{applyEvent(ee,{nominal:'15',active:'2'});}catch{invalid=true;}
+    const eventChecks=[['event entry count',eventEntries(ed).length,1],['event combined changes',changed,2],['event activation',eventSnapshot(ee).active,'0'],['event atomic rejection',invalid&&eventSnapshot(ee).nominal==='12',true],['event disabled warning',eventWarnings(ee).some(w=>w.includes('disabled')),true],['event child inspection',inspectChildren(ee)[0].type,'ExampleChild'],['event custom preservation',serializeEvents(ed).includes('<custom>keep</custom>'),true],['event XML valid',validateText(serializeEvents(ed),'xml',browserXML).status,'valid']];
+    return [...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],
@@ -41,8 +47,8 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['duplicate key',validateText('{"value":100,"value":200}','json',browserXML).status,'warnings'],
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
-   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);}
-  },{source,icons,types});
+   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);}
+  },{source,icons,types,events});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}
