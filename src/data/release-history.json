@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.4.2",
+      "kind": "preview",
+      "title": "XML and JSON validation",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Shared browser-local syntax validation engine, duplicate JSON property diagnostics and report export.",
+            "Standalone validator and Configuration Workshop integration."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.1",
       "kind": "preview",
       "title": "Configuration Workshop",

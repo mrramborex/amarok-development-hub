@@ -1,0 +1,60 @@
+---
+import '../../styles/global.css';
+import '../../styles/project-detail.css';
+import '../../styles/library.css';
+import '../../styles/tools.css';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Browser-local XML and JSON syntax validation."/>
+<title>XML &amp; JSON Validator | Amarok Development Hub</title>
+<link rel="icon" type="image/svg+xml" href={base + '/branding/favicon.svg'}/>
+<meta name="theme-color" content="#1c1f23"/>
+<meta property="og:title" content="XML &amp; JSON Validator"/>
+<meta property="og:description" content="Browser-local XML and JSON syntax validation."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/updates/'}>Updates</a></nav>
+<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+</div></header>
+
+
+<main id="main" class="shell project-detail"><section class="detail-heading"><p class="eyebrow">AMAROK DEVELOPER TOOLS</p><h1>XML &amp; JSON Validator</h1><p class="lead">Check syntax locally without uploading or modifying your configuration files.</p><a href={base+'/tools/'}>← Developer Tools</a></section><section class="detail-panel tool-workspace"><label for="val-file">Open UTF-8 XML or JSON (maximum 5 MiB)</label><input id="val-file" type="file" accept=".xml,.json,.txt"/><label for="val-format">Format</label><select id="val-format"><option value="auto">Automatic</option><option value="xml">XML</option><option value="json">JSON</option></select><label for="val-text">Configuration text</label><textarea id="val-text" rows="16" spellcheck="false"></textarea><p id="val-file-status" role="status"></p><div class="actions"><button type="button" class="button primary" id="val-run">Validate syntax</button><button type="button" class="button secondary" id="val-export" disabled>Export report</button><button type="button" class="button secondary" id="val-clear">Clear</button></div><section class="detail-panel"><h2>Validation results</h2><div id="val-output" aria-live="polite">No validation performed.</div></section><p class="muted">XML DTD/entity declarations are unsupported. Syntax checks do not establish DayZ configuration compatibility. Reports may contain snippets of your input; review before sharing.</p></section></main>
+<script>
+import {validateText,browserXML,renderValidation,exportReport} from '../../lib/validation.mjs';
+const file=document.querySelector<HTMLInputElement>('#val-file'),format=document.querySelector<HTMLSelectElement>('#val-format'),editor=document.querySelector<HTMLTextAreaElement>('#val-text'),out=document.querySelector<HTMLElement>('#val-output'),exp=document.querySelector<HTMLButtonElement>('#val-export'),status=document.querySelector<HTMLElement>('#val-file-status');
+if(file&&format&&editor&&out&&exp&&status){
+let report:ReturnType<typeof validateText>|null=null,token=0;
+const invalidate=()=>{report=null;exp.disabled=true;out.textContent='No current validation result.';};
+editor.addEventListener('input',()=>{token++;invalidate();});format.addEventListener('change',invalidate);
+file.addEventListener('change',async()=>{const selected=file.files?.[0];if(!selected)return;const id=++token;file.value='';if(editor.value&&!confirm('Replace current text?'))return;if(selected.size>5*1024*1024){status.textContent='File exceeds 5 MiB.';return;}try{const text=new TextDecoder('utf-8',{fatal:true}).decode(await selected.arrayBuffer());if(id!==token)return;if(text.includes('\u0000'))throw Error('Binary data');editor.value=text;format.value=selected.name.toLowerCase().endsWith('.xml')?'xml':selected.name.toLowerCase().endsWith('.json')?'json':'auto';status.textContent='Loaded '+selected.name;invalidate();}catch{if(id===token)status.textContent='Unable to read UTF-8 text.';}});
+document.querySelector('#val-run')?.addEventListener('click',()=>{report=validateText(editor.value,format.value,browserXML);renderValidation(out,report);exp.disabled=false;});
+exp.addEventListener('click',()=>{if(report)exportReport(report);});
+document.querySelector('#val-clear')?.addEventListener('click',()=>{if(editor.value&&!confirm('Clear current text?'))return;token++;editor.value='';status.textContent='';invalidate();});
+}
+</script><footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.4.2</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/community/'}>Modders, mappers & server owners</a><a href={base+'/resources/'}>Planned developer tools</a><a href={base+'/docs/'}>Documentation center</a><a href={base+'/tools/'}>Developer Tools</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
+<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+<script>
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const group = document.querySelector<HTMLElement>('#mobile-navigation');
+const mobile = window.matchMedia('(max-width: 760px)');
+if(toggle && group){
+  const setOpen = (open:boolean) => {toggle.setAttribute('aria-expanded',String(open));group.hidden=mobile.matches&&!open;};
+  const sync = () => {toggle.hidden=!mobile.matches;setOpen(false);};
+  sync();
+  mobile.addEventListener('change',sync);
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  group.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)setOpen(false);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
+}
+</script>
+</body></html>

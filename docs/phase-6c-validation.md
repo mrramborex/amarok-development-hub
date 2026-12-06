@@ -1,0 +1,3 @@
+# Phase 6C
+
+Phase 6B accepted 20/20; build 29 and deployment 26 passed. Shared local validation module, JSON duplicate warnings, browser XML well-formedness checks, explicit report export and stale-result invalidation. DTD/entity declarations are rejected conservatively, even inside comments. XML error locations depend on browser parser. XML adapter unit tests use mocks; real browser acceptance required. No schema or DayZ semantic validation. Reports may contain sensitive input fragments; inspect before sharing. No source file mutation or upload.

@@ -402,6 +402,10 @@
         },
         {
           "title": "Configuration Workshop editor",
+          "state": "accepted"
+        },
+        {
+          "title": "XML and JSON validation engine",
           "state": "active"
         }
       ],
@@ -533,6 +537,13 @@
       "phase": "6A",
       "passed": 18,
       "total": 18
+    },
+    {
+      "projectId": "ADH",
+      "test": 15,
+      "phase": "6B",
+      "passed": 20,
+      "total": 20
     }
   ]
 }

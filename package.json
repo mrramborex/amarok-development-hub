@@ -7,9 +7,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "prebuild": "node scripts/validate-release-history.mjs && node scripts/validate-documentation.mjs && node scripts/sync-workshop.mjs --validate && node scripts/validate-announcements.mjs && node scripts/validate-community-resources.mjs && node scripts/validate-management.mjs && node scripts/validate-developer-tools.mjs",
+    "prebuild": "node scripts/validate-release-history.mjs && node scripts/validate-documentation.mjs && node scripts/sync-workshop.mjs --validate && node scripts/validate-announcements.mjs && node scripts/validate-community-resources.mjs && node scripts/validate-management.mjs && node scripts/validate-developer-tools.mjs && node scripts/test-validation.mjs",
     "management:report": "node scripts/management-report.mjs",
-    "management:validate": "node scripts/validate-management.mjs"
+    "management:validate": "node scripts/validate-management.mjs",
+    "test:validation": "node scripts/test-validation.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"

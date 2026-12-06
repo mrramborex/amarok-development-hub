@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {validateText,validateJSON,location} from '../src/lib/validation.mjs';
+assert.equal(validateText('{"a":1}','json').status,'valid');
+assert.equal(validateText('{"a":1,}','json').status,'invalid');
+assert.equal(validateText('{"a":1,"a":2}','json').status,'warnings');
+assert.equal(validateJSON('{"a":1,"\\u0061":2}').length,1);
+assert.equal(validateJSON('{"a":{"x":1},"b":{"x":2}}').length,0);
+assert.equal(validateJSON('{"a":[{"x":1,"x":2}],"x":3}').length,1);
+assert.equal(validateJSON('{"a":"\\\"a\\\": 2","b":1}').length,0);
+assert.deepEqual(location('a\r\nb',3),{line:2,column:1});
+assert.equal(validateText('','json').status,'blocked');
+assert.equal(validateText('x'.repeat(5*1024*1024+1),'json').status,'blocked');
+assert.equal(validateText('<!DOCTYPE x><x/>','xml',()=>{throw Error('must not call');}).status,'blocked');
+assert.equal(validateText('<x/>','xml',()=>[]).status,'valid');
+assert.equal(validateText('<x>','xml',()=>[{severity:'error',message:'fake parser error'}]).status,'invalid');
+console.log('Validation engine unit tests passed (XML adapter mocked; browser acceptance required).');
