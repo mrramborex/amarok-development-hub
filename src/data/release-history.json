@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.15",
+      "kind": "preview",
+      "title": "Interactive editor visualization foundation",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Shared live sliders, damage and probability bars, range displays, time/distance conversions, flag controls, per-field restore and nonmutating XML previews in all three structured editors."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.14",
       "kind": "preview",
       "title": "Advanced equipment configuration",

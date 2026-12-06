@@ -6,13 +6,15 @@ const icons=await readFile(new URL('../src/lib/result-icons.mjs',import.meta.url
 const types=await readFile(new URL('../src/lib/types-editor.mjs',import.meta.url),'utf8');
 const events=await readFile(new URL('../src/lib/events-editor.mjs',import.meta.url),'utf8');
 const spawn=await readFile(new URL('../src/lib/spawnable-editor.mjs',import.meta.url),'utf8');
+const visuals=await readFile(new URL('../src/lib/editor-visuals.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons,types,events,spawn})=>{
+  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
+   const visualUrl=URL.createObjectURL(new Blob([visuals],{type:'text/javascript'}));
    const spawnUrl=URL.createObjectURL(new Blob([spawn.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const eventsUrl=URL.createObjectURL(new Blob([events.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const typesUrl=URL.createObjectURL(new Blob([types.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
@@ -60,7 +62,13 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
     let advBad=false;try{applySpawnAdvanced(sae,{'damage:max':'1.1'},{unique:'0'});}catch{advBad=true;}
     const complex=openSpawnable('<spawnabletypes><type name="X"><unique custom="keep"/></type></spawnabletypes>'),cx=spawnEntries(complex)[0];let complexBad=false;try{applySpawnAdvanced(cx,{}, {unique:'0'});}catch{complexBad=true;}
     const advXml=serializeSpawn(sad),spawnAdvancedChecks=[['damage original',oldAdvanced['damage:min'],'0.1'],['advanced count',advCount,4],['damage updated',newAdvanced['damage:min'],'0.4'],['group preset updated',newAdvanced['cargo:0:preset'],'ExampleC'],['unique marker added',newAdvanced['flag:unique'],'1'],['hoarder marker removed',newAdvanced['flag:hoarder'],'0'],['damage warning',spawnWarnings(sae).some(w=>w.includes('exceeds')),true],['invalid damage blocks flag change',advBad&&spawnSnapshot(sae)['flag:unique']==='1',true],['complex flag preserved',complexBad&&serializeSpawn(complex).includes('custom="keep"'),true],['custom content retained',advXml.includes('custom="keep"')&&advXml.includes('<custom>keep</custom>'),true],['advanced XML valid',validateText(advXml,'xml',browserXML).status,'valid']];
-    return [...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
+    const {fieldVisual,rangeVisual,xmlPreview,durationText,damageDemo}=await import(visualUrl);
+    const vr=document.createElement('div'),vi=document.createElement('input');vi.value='0.25';vr.append(vi);fieldVisual(vr,vi,{kind:'fraction',damage:true,label:'Damage'});const vs=vr.querySelector('input[type=range]');vs.value='0.5';vs.dispatchEvent(new Event('input'));const synced=vi.value,readout=vr.querySelector('.visual-readout').textContent;vr.querySelector('.visual-restore').click();const restored=vi.value;
+    const lo=document.createElement('input'),hi=document.createElement('input');lo.value='0.1';hi.value='0.3';rangeVisual(vr,lo,hi,{max:1});const range=vr.querySelector('.visual-range-fill').style.width;
+    const demo=document.createElement('div');damageDemo(demo);const demoSlider=demo.querySelector('input');demoSlider.value='50';demoSlider.dispatchEvent(new Event('input'));
+    const pv=document.createElement('div');xmlPreview(pv,se,()=>({'attachments:0:chance':'0.1'}),applySpawn);const det=pv.querySelector('details');det.open=true;det.dispatchEvent(new Event('toggle'));
+    const visualChecks=[['slider synchronizes input',synced,'0.5'],['damage readout',readout.includes('50.0% remaining health'),true],['restore field',restored,'0.25'],['duration conversion',durationText(90061),'1d 1h 1m 1s'],['range width',Math.round(parseFloat(range)),20],['demo XML live',demo.querySelector('pre').textContent.includes('0.50'),true],['preview clone not working document',spawnSnapshot(se)['attachments:0:chance'],'0.75'],['preview XML reflects value',pv.querySelector('pre').textContent.includes('chance="0.1"'),true]];
+    return [...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],
@@ -72,8 +80,8 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['duplicate key',validateText('{"value":100,"value":200}','json',browserXML).status,'warnings'],
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
-   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);}
-  },{source,icons,types,events,spawn});
+   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);URL.revokeObjectURL(visualUrl);}
+  },{source,icons,types,events,spawn,visuals});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}

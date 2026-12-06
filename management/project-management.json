@@ -451,6 +451,10 @@
         {
           "title": "Advanced spawnable equipment configuration",
           "state": "active"
+        },
+        {
+          "title": "Interactive editor visualization foundation",
+          "state": "active"
         }
       ],
       "dependencyReview": "unverified",
