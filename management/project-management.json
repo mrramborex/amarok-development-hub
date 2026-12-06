@@ -434,6 +434,10 @@
         },
         {
           "title": "Structured events.xml editor",
+          "state": "accepted"
+        },
+        {
+          "title": "Advanced event configuration and children",
           "state": "active"
         }
       ],
@@ -628,6 +632,13 @@
       "phase": "6D.2B",
       "passed": 31,
       "total": 31
+    },
+    {
+      "projectId": "ADH",
+      "test": 23,
+      "phase": "6D.3",
+      "passed": 32,
+      "total": 32
     }
   ]
 }

@@ -1,0 +1,3 @@
+# Phase 6D.3A
+
+Test 23 accepted 32/32. Build 40, deployment 37, browser regression 10 passed (117 assertions). Advanced editor handles existing simple placement/limit modes, three flags and existing child attributes. Missing attributes and unsupported content preserved. Mode choices fixed/random/player and child/parent/mixed are limited to common known values; existing custom values retained unchanged. Child classname syntax checked, not existence. Combined numeric and advanced changes validated before mutation. Child min/max warnings advisory; no complete game-specific certification. Thirteen additional browser assertions per engine configured.
