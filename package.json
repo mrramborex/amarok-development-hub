@@ -7,11 +7,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "prebuild": "node scripts/validate-release-history.mjs && node scripts/validate-documentation.mjs && node scripts/sync-workshop.mjs --validate && node scripts/validate-announcements.mjs && node scripts/validate-community-resources.mjs && node scripts/validate-management.mjs && node scripts/validate-developer-tools.mjs && node scripts/test-validation.mjs && node scripts/test-economy.mjs && node scripts/test-types-editor.mjs",
+    "prebuild": "node scripts/validate-release-history.mjs && node scripts/validate-documentation.mjs && node scripts/sync-workshop.mjs --validate && node scripts/validate-announcements.mjs && node scripts/validate-community-resources.mjs && node scripts/validate-management.mjs && node scripts/validate-developer-tools.mjs && node scripts/test-validation.mjs && node scripts/test-economy.mjs && node scripts/test-types-editor.mjs && node scripts/test-terrain-engine.mjs",
     "management:report": "node scripts/management-report.mjs",
     "management:validate": "node scripts/validate-management.mjs",
     "test:validation": "node scripts/test-validation.mjs",
-    "test:validation:browser": "node scripts/test-validation-browser.mjs"
+    "test:validation:browser": "node scripts/test-validation-browser.mjs",
+    "test:terrain": "node scripts/test-terrain-engine.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"
