@@ -442,6 +442,10 @@
         },
         {
           "title": "Bulk event editing and child entity guidance",
+          "state": "accepted"
+        },
+        {
+          "title": "Spawnable types core editor",
           "state": "active"
         }
       ],
@@ -650,6 +654,13 @@
       "phase": "6D.3A",
       "passed": 30,
       "total": 30
+    },
+    {
+      "projectId": "ADH",
+      "test": 25,
+      "phase": "6D.3B",
+      "passed": 35,
+      "total": 35
     }
   ]
 }

@@ -1,0 +1,3 @@
+# Phase 6D.4
+
+Test 25 accepted 35/35, build 42, deployment 39, browser 12 passed (186 assertions). Existing direct attachment/cargo group chances and direct item name/chance attributes editable. Presets read-only; nested content, flags and damage preserved. Chance edits restricted to decimal 0–1. Classname syntax only, not compatibility. Override caveat from https://community.bistudio.com/wiki/DayZ:Central_Economy_mission_files_modding. Twelve additional browser assertions per engine configured. No insertion/deletion or bulk editing yet.

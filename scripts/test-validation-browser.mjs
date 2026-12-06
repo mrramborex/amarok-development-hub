@@ -5,13 +5,15 @@ const source=await readFile(new URL('../src/lib/validation.mjs',import.meta.url)
 const icons=await readFile(new URL('../src/lib/result-icons.mjs',import.meta.url),'utf8');
 const types=await readFile(new URL('../src/lib/types-editor.mjs',import.meta.url),'utf8');
 const events=await readFile(new URL('../src/lib/events-editor.mjs',import.meta.url),'utf8');
+const spawn=await readFile(new URL('../src/lib/spawnable-editor.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons,types,events})=>{
+  const results=await page.evaluate(async ({source,icons,types,events,spawn})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
+   const spawnUrl=URL.createObjectURL(new Blob([spawn.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const eventsUrl=URL.createObjectURL(new Blob([events.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const typesUrl=URL.createObjectURL(new Blob([types.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    try{
@@ -47,7 +49,13 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
     let ebInvalid=false;try{planEventBulk(ebd,[0],'active','percent','50');}catch{ebInvalid=true;}
     const ebActive=planEventBulk(ebd,[0,2],'active','set','0');
     const ebChecks=[['event bulk preview nonmutating',ebBefore,'10'],['event bulk skips missing',ebp.skipped,1],['event bulk applies',ebApplied,2],['event bulk rounds',eventSnapshot(ebe[1]).nominal,'32'],['event bulk rejects stale plan',ebStale,true],['event bulk rejects activation percentage',ebInvalid,true],['event bulk activation unchanged count',ebActive.unchanged,1],['event bulk activation warning',ebActive.rows[0].warnings.some(w=>w.includes('disabled')),true],['event bulk activation applies',applyEventBulk(ebd,ebActive),1],['event bulk preserves child',inspectChildren(ebe[0])[0].type,'Keep']];
-    return [...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
+    const {openSpawnable,spawnEntries,spawnSlots,spawnPresets,spawnSnapshot,applySpawn,serializeSpawn}=await import(spawnUrl);
+    const sd=openSpawnable('<spawnabletypes><type name="Example"><attachments chance="0.5"><item name="Battery" chance="1" custom="keep"/></attachments><cargo chance="0.2"><item name="Apple" chance="0.4"/><preset name="ExamplePreset"/></cargo><custom>keep</custom></type></spawnabletypes>'),se=spawnEntries(sd)[0];
+    const sb=spawnSnapshot(se),sc=applySpawn(se,{'attachments:0:chance':'0.75','cargo:0:item:0:name':'Pear','cargo:0:item:0:chance':'0.25'}),sa=spawnSnapshot(se);
+    let bad=false;try{applySpawn(se,{'attachments:0:chance':'0.1','cargo:0:item:0:chance':'1.5'});}catch{bad=true;}
+    let rootBad=false;try{openSpawnable('<types/>');}catch{rootBad=true;}
+    const sx=serializeSpawn(sd),spawnChecks=[['spawn entries',spawnEntries(sd).length,1],['spawn editable slots',spawnSlots(se).length,6],['spawn original chance',sb['attachments:0:chance'],'0.5'],['spawn combined changes',sc,3],['spawn group chance',sa['attachments:0:chance'],'0.75'],['spawn item classname',sa['cargo:0:item:0:name'],'Pear'],['spawn item chance',sa['cargo:0:item:0:chance'],'0.25'],['spawn preset preserved',spawnPresets(se)[0].attributes.name,'ExamplePreset'],['spawn atomic rejection',bad&&spawnSnapshot(se)['attachments:0:chance']==='0.75',true],['spawn custom preserved',sx.includes('custom="keep"')&&sx.includes('<custom>keep</custom>'),true],['spawn rejects wrong root',rootBad,true],['spawn export valid',validateText(sx,'xml',browserXML).status,'valid']];
+    return [...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],
@@ -59,8 +67,8 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['duplicate key',validateText('{"value":100,"value":200}','json',browserXML).status,'warnings'],
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
-   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);}
-  },{source,icons,types,events});
+   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);}
+  },{source,icons,types,events,spawn});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}
