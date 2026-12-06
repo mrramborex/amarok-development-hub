@@ -1,0 +1,1 @@
+.community-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.community-grid h2{font-size:1.35rem}.community-grid .actions{flex-wrap:wrap;gap:12px}@media(max-width:900px){.community-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.community-grid{grid-template-columns:1fr}}

@@ -1,0 +1,51 @@
+---
+import '../../styles/global.css';
+import '../../styles/project-detail.css';
+import '../../styles/community.css';
+import audiences from '../../data/community-resources.json';
+import projects from '../../data/projects.json';
+import documentation from '../../data/documentation.json';
+export function getStaticPaths(){return audiences.map(a=>({params:{audience:a.slug},props:{audience:a}}));}
+const {audience}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const relevant=audience.projects.map(id=>projects.find(p=>p.id===id)).filter(Boolean);
+---
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Audience-specific Amarok project references."/>
+<title>{audience.name} | Amarok Development Hub</title>
+<link rel="icon" type="image/svg+xml" href={base + '/branding/favicon.svg'}/>
+<meta name="theme-color" content="#1c1f23"/>
+<meta property="og:title" content="Community resources"/>
+<meta property="og:description" content="Audience-specific Amarok project references."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'} aria-current="location">Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/updates/'}>Updates</a></nav>
+<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+</div></header>
+
+<main id="main" class="shell project-detail"><nav class="detail-breadcrumb" aria-label="Breadcrumb"><a href={base+'/'}>Home</a> / <a href={base+'/community/'}>Community</a> / <span aria-current="page">{audience.name}</span></nav><section class="detail-heading"><p class="eyebrow">{audience.tag}</p><h1>{audience.name}</h1><p class="lead">{audience.description}</p></section><section class="detail-panel"><h2>Getting started</h2><p class="muted">General guidance — not a tested project-specific installation procedure.</p><ul>{audience.guidance.map(t=><li>{t}</li>)}</ul><a href={base+'/docs/'}>Browse Documentation Center →</a></section><section class="section"><h2>Relevant Amarok projects</h2><div class="community-grid">{relevant.map(p=>{const d=documentation[p.id as keyof typeof documentation];return <article class="detail-panel"><p class="status">{p.status}</p><h3>{p.name}</h3><p>{p.description}</p><p class="muted">{d?.status==='published'?'Published guide':d?.status==='partial'?'Partial documentation':'Documentation pending'}</p><div class="actions"><a href={base+'/mods/'+p.slug+'/'}>View project →</a><a href={base+'/mods/'+p.slug+'/#documentation'}>Documentation →</a></div></article>})}</div></section><a href={base+'/community/'}>← All community resources</a></main><footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.3.8</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/community/'}>Modders, mappers & server owners</a><a href={base+'/resources/'}>Planned developer tools</a><a href={base+'/docs/'}>Documentation center</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
+<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+<script>
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const group = document.querySelector<HTMLElement>('#mobile-navigation');
+const mobile = window.matchMedia('(max-width: 760px)');
+if(toggle && group){
+  const setOpen = (open:boolean) => {toggle.setAttribute('aria-expanded',String(open));group.hidden=mobile.matches&&!open;};
+  const sync = () => {toggle.hidden=!mobile.matches;setOpen(false);};
+  sync();
+  mobile.addEventListener('change',sync);
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  group.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)setOpen(false);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
+}
+</script>
+</body></html>

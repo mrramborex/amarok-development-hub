@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "modders",
+    "name": "Mod developers",
+    "tag": "MOD DEVELOPMENT",
+    "description": "Find project references, asset workflows and developer tools.",
+    "projects": [
+      "AMA",
+      "AET",
+      "AMBA",
+      "ARE",
+      "ADES",
+      "ADE",
+      "ACW"
+    ],
+    "guidance": [
+      "Use a separate development environment for testing changes.",
+      "Consult each project's documented requirements and release history before integrating assets.",
+      "Future classname and technical reference tools will be linked here when available."
+    ]
+  },
+  {
+    "slug": "mappers",
+    "name": "Mappers",
+    "tag": "WORLD BUILDING",
+    "description": "Explore mapping assets, Editor workflows and planned composition utilities.",
+    "projects": [
+      "AMA",
+      "AET",
+      "AMBA",
+      "ARE",
+      "AER",
+      "AMVW",
+      "AERS",
+      "AMS"
+    ],
+    "guidance": [
+      "Use the Mapping Assets project page for the official Workshop listing and available documentation.",
+      "Review Editor Tools' recorded workflow features and test placements before deployment.",
+      "Mapping Studio is planned; composition utilities are not yet available."
+    ]
+  },
+  {
+    "slug": "server-owners",
+    "name": "Server owners",
+    "tag": "SERVER MANAGEMENT",
+    "description": "Find configuration, deployment and server management resources.",
+    "projects": [
+      "AMA",
+      "ADES",
+      "ACW",
+      "ASCC",
+      "ADE",
+      "AEI"
+    ],
+    "guidance": [
+      "Back up mission and configuration files before making changes.",
+      "Verify dependencies and server requirements against the actual release package.",
+      "Configuration Workshop and Server Command Center remain planned; no working server management service is provided yet."
+    ]
+  }
+]

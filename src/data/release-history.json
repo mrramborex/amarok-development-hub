@@ -23,6 +23,22 @@
   ],
   "ADH": [
     {
+      "version": "0.3.8",
+      "kind": "preview",
+      "title": "Community resources",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Dedicated community and resource hubs.",
+            "Audience-specific resource pages for mod developers, mappers and server owners.",
+            "Registry-driven project links and availability labels."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.3.7",
       "kind": "preview",
       "title": "Development updates and announcements",
