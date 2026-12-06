@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.1",
+      "kind": "preview",
+      "title": "Configuration Workshop",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Browser-local configuration editor, format identification, original comparison and safe JSON whitespace formatting."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.0",
       "kind": "preview",
       "title": "Developer Tools architecture",

@@ -398,6 +398,10 @@
         },
         {
           "title": "Functional Developer Tools architecture",
+          "state": "accepted"
+        },
+        {
+          "title": "Configuration Workshop editor",
           "state": "active"
         }
       ],
@@ -522,6 +526,13 @@
       "phase": "5D",
       "passed": 10,
       "total": 10
+    },
+    {
+      "projectId": "ADH",
+      "test": 14,
+      "phase": "6A",
+      "passed": 18,
+      "total": 18
     }
   ]
 }

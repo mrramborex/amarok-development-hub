@@ -1,0 +1,3 @@
+# Phase 6B
+
+Phase 6A accepted 18/18; build 28 and deployment 25 passed. Configuration Workshop uses the tested workspace foundation, format identification, filename hints, read-only comparison baseline, contiguous changed-region summary and token-preserving JSON indentation. XML formatting intentionally omitted to avoid altering significant whitespace. JSON parseability is checked for formatting only; no full diagnostic or DayZ validation. 5 MiB limit, UTF-8, explicit export, no network upload. Original workspace remains separate.

@@ -3,9 +3,9 @@
     "id": "configuration-workshop",
     "projectId": "ACW",
     "title": "Configuration Workshop",
-    "description": "Browser-based configuration file editing and validation.",
+    "description": "Local configuration editing, format identification and original comparison; dedicated validation follows in Phase 6C.",
     "phase": "6B",
-    "status": "planned",
+    "status": "available",
     "formats": [
       "XML",
       "JSON"
