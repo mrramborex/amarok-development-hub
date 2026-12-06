@@ -8,7 +8,7 @@ import guides from '../data/file-guides.json';
 const panel=document.querySelector<HTMLElement>('[data-file-guide]');
 if(panel){
  const select=panel.querySelector<HTMLSelectElement>('[data-guide-select]'),note=panel.querySelector<HTMLElement>('[data-guide-match]'),general=panel.querySelector<HTMLElement>('[data-guide-general]');
- const input=document.querySelector<HTMLInputElement>('#eco-file,#val-file,#tool-file'),editor=document.querySelector<HTMLTextAreaElement>('#eco-text,#val-text,#tool-text');
+ const input=document.querySelector<HTMLInputElement>('#eco-file,#val-file,#tool-file,#types-file'),editor=document.querySelector<HTMLTextAreaElement>('#eco-text,#val-text,#tool-text,#types-source');
  let filename='',manual=false;
  const show=(file:string,reason:string)=>{if(!select||!note||!general)return;select.value=file;note.textContent=reason;general.hidden=!!file;panel.querySelectorAll<HTMLElement>('[data-guide-file]').forEach(n=>n.hidden=n.dataset.guideFile!==file);};
  const detect=()=>{if(manual)return;const root=editor?.value.match(/^\s*(?:<\?xml[\s\S]*?\?>\s*)?(?:<!--[\s\S]*?-->\s*)*<([A-Za-z_][\w.-]*)\b/)?.[1];const structural=guides.find(g=>g.root&&g.root===root),named=guides.find(g=>g.file===filename.toLowerCase());const g=structural||named;show(g?.file||'',structural?'Guide suggested by XML root; not validation.':named?'Guide suggested by filename; confirm the contents match.':'No specific guide detected. Choose a guide manually if needed.');};
@@ -16,7 +16,7 @@ if(panel){
  input?.addEventListener('change',()=>{const f=input.files?.[0];if(f){filename=f.name;manual=false;detect();}});
  editor?.addEventListener('input',()=>{filename='';detect();});
  // Existing tools use asynchronous file reads and programmatic editor updates.
- document.addEventListener('click',e=>{const id=(e.target as HTMLElement)?.id;if(['eco-run','val-run','validate-now','tool-restore','tool-clear','eco-clear','val-clear'].includes(id)){if(id.endsWith('clear')){filename='';manual=false;}detect();}});
+ document.addEventListener('click',e=>{const id=(e.target as HTMLElement)?.id;if(['eco-run','val-run','validate-now','tool-restore','tool-clear','eco-clear','val-clear','types-open','types-reset'].includes(id)){if(id.endsWith('clear')){filename='';manual=false;}detect();}});
  detect();
 }
 </script>

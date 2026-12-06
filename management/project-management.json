@@ -422,6 +422,10 @@
         },
         {
           "title": "Structured types.xml numeric editor",
+          "state": "accepted"
+        },
+        {
+          "title": "Types.xml flags and classifications",
           "state": "active"
         }
       ],
@@ -595,6 +599,13 @@
       "phase": "6D.1B",
       "passed": 12,
       "total": 12
+    },
+    {
+      "projectId": "ADH",
+      "test": 20,
+      "phase": "6D.2",
+      "passed": 27,
+      "total": 27
     }
   ]
 }

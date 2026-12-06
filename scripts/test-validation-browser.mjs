@@ -3,17 +3,25 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const source=await readFile(new URL('../src/lib/validation.mjs',import.meta.url),'utf8');
 const icons=await readFile(new URL('../src/lib/result-icons.mjs',import.meta.url),'utf8');
+const types=await readFile(new URL('../src/lib/types-editor.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons})=>{
+  const results=await page.evaluate(async ({source,icons,types})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
+   const typesUrl=URL.createObjectURL(new Blob([types.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    try{
     const {validateText,browserXML,renderValidation}=await import(url);
     const iconChecks=[['valid','success','{"a":1}'],['invalid','error','{"a":1,}'],['warnings','warning','{"a":1,"a":2}']].map(([status,kind,input])=>{const node=document.createElement('div');const report=validateText(input,'json',browserXML);renderValidation(node,report);return ['render '+status+' icon and text',report.status===status&&!!node.querySelector('p svg.result-'+kind+'[aria-hidden="true"]')&&!!node.querySelector('p span.result-'+kind)?.textContent,true];});
-    return [...iconChecks,
+    const {openTypes,entriesOf,attributeSlots,applyItem,serializeTypes,itemSnapshot}=await import(typesUrl);
+    const doc=openTypes('<types><type name="Apple"><nominal>10</nominal><flags count_in_map="1" count_in_player="0" custom="keep"/><usage name="Town"/><usage name="Village"/><category name="food"/><value name="Tier1"/><tag name="floor"/><custom>keep</custom></type></types>'),entry=entriesOf(doc)[0];
+    const before=itemSnapshot(entry);const count=applyItem(entry,{nominal:'20'},{'flags:count_in_map':'0','usage:1':'Military','category:0':'tools','value:0':'Tier2','tag:0':'shelves'});const after=itemSnapshot(entry);
+    let rejected=false;try{applyItem(entry,{nominal:'30'},{'flags:count_in_map':'2'});}catch{rejected=true;}
+    const xml=serializeTypes(doc);
+    const typesChecks=[['attribute slots',attributeSlots(entry).length,7],['combined edit count',count,6],['original flag snapshot',before['flags:count_in_map'],'1'],['updated flag',after['flags:count_in_map'],'0'],['updated second usage',after['usage:1'],'Military'],['first usage retained',after['usage:0'],'Town'],['custom attribute and element preserved',xml.includes('custom="keep"')&&xml.includes('<custom>keep</custom>'),true],['invalid flag blocks numeric mutation',rejected&&itemSnapshot(entry).nominal==='20',true],['serialized XML valid',validateText(xml,'xml',browserXML).status,'valid']];
+    return [...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],
@@ -25,8 +33,8 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['duplicate key',validateText('{"value":100,"value":200}','json',browserXML).status,'warnings'],
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
-   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);}
-  },{source,icons});
+   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);}
+  },{source,icons,types});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}

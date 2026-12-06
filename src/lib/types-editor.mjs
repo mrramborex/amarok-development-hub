@@ -47,3 +47,35 @@ export function reviewEntry(entry){
  return warnings;
 }
 export function serializeTypes(doc){return new XMLSerializer().serializeToString(doc);}
+
+export const flagFields=[
+ {id:'count_in_cargo',label:'Count in cargo',help:'Include items inside cargo inventories in the economy count.'},
+ {id:'count_in_hoarder',label:'Count in storage',help:'Include items in hoarder storage in the economy count.'},
+ {id:'count_in_map',label:'Count on map',help:'Include items on the map in the economy count.'},
+ {id:'count_in_player',label:'Count on players',help:'Include player-held items in the economy count.'},
+ {id:'crafted',label:'Crafted',help:'Marks a crafted item in the economy definition. Preserve the original unless you understand its spawning behavior.'},
+ {id:'deloot',label:'Dynamic event loot',help:'Marks loot associated with dynamic events. Changing this can affect normal loot placement.'}
+];
+export const classificationFields=[
+ {id:'category',label:'Category',help:'General loot grouping used by the map economy.'},
+ {id:'usage',label:'Usage',help:'Eligible location usage classifications, such as Town or Military.'},
+ {id:'value',label:'Value',help:'Map-defined value classifications, such as loot tiers.'},
+ {id:'tag',label:'Tag',help:'Additional map-defined loot placement limiter.'}
+];
+export function attributeSlots(entry){
+ const result=[];
+ const flags=Array.from(entry.children).filter(n=>n.localName==='flags'&&!n.namespaceURI);
+ for(const f of flagFields){const n=flags.length===1?flags[0]:null;if(n?.hasAttribute(f.id))result.push({...f,key:'flags:'+f.id,kind:'flag',node:n,attr:f.id,value:n.getAttribute(f.id)});}
+ for(const f of classificationFields){const nodes=Array.from(entry.children).filter(n=>n.localName===f.id&&!n.namespaceURI);nodes.forEach((n,i)=>{if(n.hasAttribute('name')&&!n.children.length)result.push({...f,key:f.id+':'+i,kind:'classification',node:n,attr:'name',value:n.getAttribute('name')});});}
+ return result;
+}
+export function applyItem(entry,numeric,attrs){
+ const slots=new Map(attributeSlots(entry).map(s=>[s.key,s])),pending=[];
+ for(const [key,value] of Object.entries(attrs)){const s=slots.get(key);if(!s)throw Error('Unknown or unsupported attribute '+key);if(value===s.value)continue;if(s.kind==='flag'&&!/^[01]$/.test(value))throw Error(s.label+': choose 0 or 1.');if(s.kind==='classification'&&(!value.trim()||value.length>128||/[\u0000-\u001f<>]/.test(value)))throw Error(s.label+': enter a nonempty classification name (maximum 128 characters).');pending.push([s,value]);}
+ const n=applyValues(entry,numeric);
+ for(const [s,value] of pending)s.node.setAttribute(s.attr,value);
+ return n+pending.length;
+}
+export function itemSnapshot(entry){
+ return Object.fromEntries([...fields.flatMap(f=>{const n=fieldNode(entry,f.id);return n?[[f.id,n.textContent]]:[];}),...attributeSlots(entry).map(s=>[s.key,s.value])]);
+}

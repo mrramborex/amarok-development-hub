@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.4.8",
+      "kind": "preview",
+      "title": "Economy flags and loot classifications",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Existing economy flag and classification editing, contextual help and combined change summary.",
+            "Real-browser structured editing regression checks."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.7",
       "kind": "preview",
       "title": "Structured types.xml editor",
