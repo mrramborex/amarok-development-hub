@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.3.6",
+      "kind": "preview",
+      "title": "Public development roadmap",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Registry-driven public roadmap with project status totals and documented objectives."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.3.5",
       "kind": "preview",
       "title": "Installation and configuration documentation",
