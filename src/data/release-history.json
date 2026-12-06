@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.9",
+      "kind": "preview",
+      "title": "Bulk loot editing",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Explicit multi-item selection, fixed and percentage numeric adjustments, mandatory preview and confirmation, skip counts and stale preview protection."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.8",
       "kind": "preview",
       "title": "Economy flags and loot classifications",

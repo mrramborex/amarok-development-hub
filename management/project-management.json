@@ -426,6 +426,10 @@
         },
         {
           "title": "Types.xml flags and classifications",
+          "state": "accepted"
+        },
+        {
+          "title": "Types.xml bulk loot editing",
           "state": "active"
         }
       ],
@@ -606,6 +610,13 @@
       "phase": "6D.2",
       "passed": 27,
       "total": 27
+    },
+    {
+      "projectId": "ADH",
+      "test": 21,
+      "phase": "6D.2A",
+      "passed": 25,
+      "total": 25
     }
   ]
 }

@@ -15,13 +15,21 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
    try{
     const {validateText,browserXML,renderValidation}=await import(url);
     const iconChecks=[['valid','success','{"a":1}'],['invalid','error','{"a":1,}'],['warnings','warning','{"a":1,"a":2}']].map(([status,kind,input])=>{const node=document.createElement('div');const report=validateText(input,'json',browserXML);renderValidation(node,report);return ['render '+status+' icon and text',report.status===status&&!!node.querySelector('p svg.result-'+kind+'[aria-hidden="true"]')&&!!node.querySelector('p span.result-'+kind)?.textContent,true];});
-    const {openTypes,entriesOf,attributeSlots,applyItem,serializeTypes,itemSnapshot}=await import(typesUrl);
+    const {openTypes,entriesOf,attributeSlots,applyItem,serializeTypes,itemSnapshot,planBulk,applyBulk}=await import(typesUrl);
     const doc=openTypes('<types><type name="Apple"><nominal>10</nominal><flags count_in_map="1" count_in_player="0" custom="keep"/><usage name="Town"/><usage name="Village"/><category name="food"/><value name="Tier1"/><tag name="floor"/><custom>keep</custom></type></types>'),entry=entriesOf(doc)[0];
     const before=itemSnapshot(entry);const count=applyItem(entry,{nominal:'20'},{'flags:count_in_map':'0','usage:1':'Military','category:0':'tools','value:0':'Tier2','tag:0':'shelves'});const after=itemSnapshot(entry);
     let rejected=false;try{applyItem(entry,{nominal:'30'},{'flags:count_in_map':'2'});}catch{rejected=true;}
     const xml=serializeTypes(doc);
     const typesChecks=[['attribute slots',attributeSlots(entry).length,7],['combined edit count',count,6],['original flag snapshot',before['flags:count_in_map'],'1'],['updated flag',after['flags:count_in_map'],'0'],['updated second usage',after['usage:1'],'Military'],['first usage retained',after['usage:0'],'Town'],['custom attribute and element preserved',xml.includes('custom="keep"')&&xml.includes('<custom>keep</custom>'),true],['invalid flag blocks numeric mutation',rejected&&itemSnapshot(entry).nominal==='20',true],['serialized XML valid',validateText(xml,'xml',browserXML).status,'valid']];
-    return [...typesChecks,...iconChecks,
+    const bulkDoc=openTypes('<types><type name="A"><nominal>10</nominal><min>5</min><custom>keep</custom></type><type name="B"><nominal>21</nominal></type><type name="C"><min>3</min></type></types>');
+    const bulkEntries=entriesOf(bulkDoc),bp=planBulk(bulkDoc,[0,1,2],'nominal','percent','50');
+    const pre= itemSnapshot(bulkEntries[0]).nominal;
+    const applied=applyBulk(bulkDoc,bp);
+    let staleRejected=false;try{applyBulk(bulkDoc,bp);}catch{staleRejected=true;}
+    let badRejected=false;try{planBulk(bulkDoc,[0],'nominal','set','-1');}catch{badRejected=true;}
+    const fixed=planBulk(bulkDoc,[0],'nominal','set','2');
+    const bulkChecks=[['bulk preview nonmutating',pre,'10'],['bulk skips missing field',bp.skipped,1],['bulk applies selected values',applied,2],['bulk percentage rounding',itemSnapshot(bulkEntries[1]).nominal,'32'],['bulk stale plan rejected',staleRejected,true],['bulk invalid amount rejected',badRejected,true],['bulk warning preview',fixed.rows[0].warnings.some(w=>w.includes('exceeds nominal')),true],['bulk preserves custom XML',serializeTypes(bulkDoc).includes('<custom>keep</custom>'),true],['bulk unselected field remains',itemSnapshot(bulkEntries[2]).min,'3']];
+    return [...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],

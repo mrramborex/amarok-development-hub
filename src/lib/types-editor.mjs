@@ -79,3 +79,34 @@ export function applyItem(entry,numeric,attrs){
 export function itemSnapshot(entry){
  return Object.fromEntries([...fields.flatMap(f=>{const n=fieldNode(entry,f.id);return n?[[f.id,n.textContent]]:[];}),...attributeSlots(entry).map(s=>[s.key,s.value])]);
 }
+
+export const bulkFields=['nominal','min','lifetime','restock'];
+export function planBulk(doc,indices,field,operation,amount){
+ if(!bulkFields.includes(field)||!['set','percent'].includes(operation))throw Error('Choose a supported field and operation.');
+ if(typeof amount!=='string'||!amount.trim()||!(/^-?\d+(\.\d+)?$/).test(amount.trim()))throw Error('Enter a numeric adjustment.');
+ const num=Number(amount);if(!Number.isFinite(num)||operation==='percent'&&(num< -100||num>10000))throw Error('Percentage must be between -100 and 10000.');
+ if(operation==='set'){const err=checkNumber(field,amount.trim());if(err)throw Error(err);}
+ const all=entriesOf(doc),unique=[...new Set(indices)];
+ if(!unique.length)throw Error('Select at least one item.');
+ const rows=[];let skipped=0,unchanged=0;
+ for(const index of unique){
+  if(!Number.isInteger(index)||!all[index])throw Error('Selection is no longer valid.');
+  const entry=all[index],node=fieldNode(entry,field),before=node?.textContent.trim();
+  if(!node||checkNumber(field,before)){skipped++;continue;}
+  const after=operation==='set'?String(num):String(Math.round(Number(before)*(1+num/100)));
+  const err=checkNumber(field,after);if(err)throw Error((entry.getAttribute('name')||'Entry '+index)+': '+err);
+  if(Number(before)===Number(after)){unchanged++;continue;}
+  const clone=entry.cloneNode(true);applyValues(clone,{[field]:after});
+  rows.push({index,name:entry.getAttribute('name')||'(unnamed)',field,before,after,warnings:reviewEntry(clone)});
+ }
+ return {field,selected:unique.length,rows,skipped,unchanged};
+}
+export function applyBulk(doc,plan){
+ const all=entriesOf(doc),seen=new Set(),pending=[];
+ for(const row of plan.rows){const entry=all[row.index],node=entry&&fieldNode(entry,plan.field);
+  if(seen.has(row.index)||!bulkFields.includes(plan.field)||row.field!==plan.field||!node||node.textContent.trim()!==row.before||checkNumber(plan.field,row.after))throw Error('Preview is stale or invalid. Generate a new preview.');
+  seen.add(row.index);pending.push([node,row.after]);
+ }
+ for(const [node,value] of pending)node.textContent=value;
+ return pending.length;
+}
