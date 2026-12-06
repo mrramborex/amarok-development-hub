@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.5",
+      "kind": "preview",
+      "title": "Guided developer tools",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Shared beginner-friendly file guides, field descriptions, gameplay consequences, safe practice examples and validation explanations across four existing tools."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.4",
       "kind": "preview",
       "title": "DayZ economy recognition foundation",

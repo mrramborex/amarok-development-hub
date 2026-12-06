@@ -1,0 +1,224 @@
+[
+  {
+    "file": "types.xml",
+    "root": "types",
+    "location": "Mission folder/db/types.xml",
+    "purpose": "Controls which item types the Central Economy manages, their desired availability, cleanup timing and eligible loot locations.",
+    "fields": [
+      [
+        "nominal",
+        "Desired economy count, not a guarantee of items simultaneously visible on the ground."
+      ],
+      [
+        "min",
+        "Lower count used in replenishment decisions."
+      ],
+      [
+        "lifetime",
+        "Item lifetime in seconds; persistence and player interaction can affect cleanup."
+      ],
+      [
+        "restock",
+        "Restock timing in seconds."
+      ],
+      [
+        "quantmin / quantmax",
+        "Quantity range for applicable spawned items; not the number of item instances."
+      ],
+      [
+        "flags",
+        "Control which locations or inventories count toward economy totals and other economy behavior."
+      ],
+      [
+        "category / usage / value",
+        "Classifications that help determine eligible loot locations."
+      ]
+    ],
+    "impact": "Increasing nominal may make an item more common, but eligible spawn points, count flags and other economy limits matter. Large changes can affect balance and performance.",
+    "caution": "Do not assume every item needs every field in an override. Verify classnames, loot locations and merged mission configuration."
+  },
+  {
+    "file": "events.xml",
+    "root": "events",
+    "location": "Mission folder/db/events.xml",
+    "purpose": "Defines dynamic economy events, such as vehicle spawns, wrecks and other configured encounters.",
+    "fields": [
+      [
+        "name",
+        "Identifier linking an event to related configuration."
+      ],
+      [
+        "nominal / min / max",
+        "Event population settings whose interpretation depends on the event type and limit mode."
+      ],
+      [
+        "lifetime / restock",
+        "Timing for event lifetime and replenishment."
+      ],
+      [
+        "position / limit / active",
+        "Placement mode, counting mode and activation."
+      ],
+      [
+        "children",
+        "Entity types and limits associated with the event."
+      ]
+    ],
+    "impact": "Increasing event counts may increase encounters, but valid positions, child definitions and event limits still control availability.",
+    "caution": "Check matching event names and related position or group files. Do not assume all event types use identical rules."
+  },
+  {
+    "file": "cfgspawnabletypes.xml",
+    "root": "spawnabletypes",
+    "location": "Mission folder/cfgspawnabletypes.xml",
+    "purpose": "Defines what cargo and attachments may appear with a spawned item or vehicle.",
+    "fields": [
+      [
+        "type name",
+        "Parent item classname."
+      ],
+      [
+        "attachments",
+        "Potential attachments and their spawn chances."
+      ],
+      [
+        "cargo",
+        "Potential items placed inside the parent's inventory."
+      ],
+      [
+        "chance",
+        "Probability associated with a group or entry; consult the relevant structure."
+      ],
+      [
+        "preset",
+        "Reference to a reusable configuration preset where supported."
+      ]
+    ],
+    "impact": "Changing chances or item references can affect how fully equipped spawned objects are.",
+    "caution": "Confirm valid attachment slots, cargo capacity, classnames and referenced presets."
+  },
+  {
+    "file": "cfgeventspawns.xml",
+    "root": "eventposdef",
+    "location": "Mission folder/cfgeventspawns.xml",
+    "purpose": "Provides fixed map positions for events that use this placement configuration.",
+    "fields": [
+      [
+        "event name",
+        "Must correspond to the intended event definition."
+      ],
+      [
+        "pos x / z",
+        "Horizontal world coordinates in meters."
+      ],
+      [
+        "a",
+        "Orientation angle for the spawn position."
+      ],
+      [
+        "group",
+        "Event group reference where applicable."
+      ]
+    ],
+    "impact": "Adding positions provides more candidate locations; it does not independently increase event population.",
+    "caution": "Verify coordinates on the correct map, terrain clearance and event definitions."
+  },
+  {
+    "file": "globals.xml",
+    "root": "variables",
+    "location": "Mission folder/db/globals.xml",
+    "purpose": "Defines shared Central Economy settings that can affect many entities and systems at once.",
+    "fields": [
+      [
+        "name",
+        "Exact global variable identifier."
+      ],
+      [
+        "type",
+        "Expected value type; preserve the original type."
+      ],
+      [
+        "value",
+        "Configured value, with units depending on the variable."
+      ]
+    ],
+    "impact": "Global changes may affect cleanup, replenishment or economy limits across the server.",
+    "caution": "Check the official variable reference for meaning, units and supported values. Never assume every value represents seconds."
+  },
+  {
+    "file": "cfggameplay.json",
+    "root": null,
+    "location": "Mission folder/cfggameplay.json",
+    "purpose": "Configures supported gameplay options such as stamina, world settings and other mission-level behavior.",
+    "fields": [
+      [
+        "version",
+        "Configuration version; preserve the expected game-version structure."
+      ],
+      [
+        "settings groups",
+        "Related gameplay settings grouped in JSON objects."
+      ],
+      [
+        "true / false",
+        "Boolean switches; meanings depend on the individual setting."
+      ]
+    ],
+    "impact": "Changing gameplay settings can affect all players on the server.",
+    "caution": "Check server activation requirements and the official gameplay settings reference."
+  },
+  {
+    "file": "cfgeffectarea.json",
+    "root": null,
+    "location": "Mission folder/cfgeffectarea.json",
+    "purpose": "Configures contaminated or other supported effect areas for the mission.",
+    "fields": [
+      [
+        "Areas",
+        "Configured area definitions."
+      ],
+      [
+        "position and radius",
+        "Location and extent of an area, according to its schema."
+      ]
+    ],
+    "impact": "Changing locations or dimensions may alter hazardous areas encountered by players.",
+    "caution": "Check the current official schema and map coordinates."
+  },
+  {
+    "file": "cfgplayerspawnpoints.xml",
+    "root": null,
+    "location": "Mission folder/cfgplayerspawnpoints.xml",
+    "purpose": "Configures candidate player spawn locations and related selection parameters.",
+    "fields": [
+      [
+        "spawn positions",
+        "Candidate positions used by the spawn system."
+      ],
+      [
+        "selection parameters",
+        "Control how candidates are evaluated."
+      ]
+    ],
+    "impact": "Changing spawn locations may alter where players enter the world.",
+    "caution": "Check terrain, nearby hazards and map-specific coordinates."
+  },
+  {
+    "file": "cfgeconomycore.xml",
+    "root": null,
+    "location": "Mission folder/cfgeconomycore.xml",
+    "purpose": "Configures core economy behavior and references additional economy files.",
+    "fields": [
+      [
+        "ce / file",
+        "References additional economy configuration files and their types."
+      ],
+      [
+        "root classes",
+        "Classes included in economy processing."
+      ]
+    ],
+    "impact": "Incorrect file references can prevent intended mod economy definitions from being loaded.",
+    "caution": "Verify relative paths, file types, merge behavior and server logs."
+  }
+]

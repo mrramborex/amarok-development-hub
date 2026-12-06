@@ -1,0 +1,3 @@
+# Permanent developer tool usability standard
+
+All file tools must explain purpose, typical location, field meanings, consequences, limitations, diagnostics, safe workflows and practice examples. Specific file recognition is a hint, never compatibility certification. Keep guides readable for beginners and collapsible for experienced users. Preserve source files and avoid automatic destructive changes. Unknown formats must receive honest generic help. Use official DayZ references and version-specific evidence for detailed rules. Test 17 accepted 23/23; build 33, deployment 30 and browser regression 3 passed (30 assertions). Phase 6D.1A precedes structured types.xml editing.
