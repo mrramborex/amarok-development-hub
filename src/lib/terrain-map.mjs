@@ -1,6 +1,9 @@
 import {chernarus,inBounds,worldToNormalized,normalizedToWorld,worldDistance} from './terrain-engine.mjs';
 export function mountTerrainMap(root,terrain=chernarus){
  const find=k=>root.querySelector('[data-ate="'+k+'"]'),svg=find('surface'),ns='http://www.w3.org/2000/svg';
+ let imageReady=false,imageVisible=true;
+ const raster=elImage();
+ function elImage(){return document.createElementNS(ns,'image');}
  let zoom=1,ox=0,oy=0,grid=true,measure=false,markers=[],cursor=null,ends=[],drag=null;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const el=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
@@ -8,10 +11,10 @@ export function mountTerrainMap(root,terrain=chernarus){
  const coord=(x,y)=>normalizedToWorld({u:clamp(ox+x/(600*zoom),0,1),v:clamp(oy+y/(600*zoom),0,1)},terrain);
  const bounds=()=>{ox=clamp(ox,0,1-1/zoom);oy=clamp(oy,0,1-1/zoom);};
  const read=p=>{cursor=p;find('coords').textContent='X '+p.x.toFixed(2)+' · Z '+p.z.toFixed(2);find('copy').disabled=false;};
- function render(){svg.replaceChildren();if(grid){for(let i=0;i<=15;i++){const x=(i/15-ox)*600*zoom,y=(i/15-oy)*600*zoom;svg.append(el('line',{x1:x,y1:0,x2:x,y2:600,stroke:'#66705f','stroke-width':.6}),el('line',{x1:0,y1:y,x2:600,y2:y,stroke:'#66705f','stroke-width':.6}));}}
+ function render(){svg.replaceChildren();if(imageReady&&imageVisible){raster.setAttribute('x',String(-ox*600*zoom));raster.setAttribute('y',String(-oy*600*zoom));raster.setAttribute('width',String(600*zoom));raster.setAttribute('height',String(600*zoom));svg.append(raster);}if(grid){for(let i=0;i<=15;i++){const x=(i/15-ox)*600*zoom,y=(i/15-oy)*600*zoom;svg.append(el('line',{x1:x,y1:0,x2:x,y2:600,stroke:imageReady&&imageVisible?'#f5f1d9':'#66705f','stroke-opacity':imageReady&&imageVisible?.45:1,'stroke-width':.6}),el('line',{x1:0,y1:y,x2:600,y2:y,stroke:imageReady&&imageVisible?'#f5f1d9':'#66705f','stroke-opacity':imageReady&&imageVisible?.45:1,'stroke-width':.6}));}}
  for(const m of markers){if(!inBounds(m.p,terrain))continue;const q=screen(m.p),dot=el('circle',{cx:q.x,cy:q.y,r:m.kind==='existing'?3:6,fill:m.kind==='original'?'#94b8db':m.kind==='proposed'?'#d4b36b':'#b7b9b4',stroke:'#222923','stroke-width':1});const title=el('title',{});title.textContent=m.label||m.kind;dot.append(title);svg.append(dot);}
  if(ends.length){const a=screen(ends[0]);svg.append(el('circle',{cx:a.x,cy:a.y,r:5,fill:'#f4df9a'}));if(ends.length===2){const b=screen(ends[1]);svg.append(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#f4df9a','stroke-width':2}),el('circle',{cx:b.x,cy:b.y,r:5,fill:'#f4df9a'}));}}
- const label=el('text',{x:12,y:22,fill:'#eee','font-size':13});label.textContent='N ↑   ·   '+zoom.toFixed(1)+'×';svg.append(label);}
+ svg.append(el('rect',{x:5,y:5,width:108,height:24,rx:3,fill:'#222923','fill-opacity':.85}));const label=el('text',{x:12,y:22,fill:'#eee','font-size':13});label.textContent='N ↑   ·   '+zoom.toFixed(1)+'×';svg.append(label);}
  function scale(f,x=300,y=300){const u=ox+x/(600*zoom),v=oy+y/(600*zoom);zoom=clamp(zoom*f,1,32);ox=u-x/(600*zoom);oy=v-y/(600*zoom);bounds();render();}
  function local(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*600/r.height};}
  svg.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;const p=local(e);drag={id:e.pointerId,x:p.x,y:p.y,ox,oy,moved:false};svg.setPointerCapture(e.pointerId);});
@@ -25,5 +28,11 @@ export function mountTerrainMap(root,terrain=chernarus){
  find('measure').onclick=()=>{measure=!measure;ends=[];find('measure').setAttribute('aria-pressed',String(measure));find('distance').textContent=measure?'Select first point.':'Measurement off.';render();};
  find('full').onclick=async()=>{try{if(document.fullscreenElement===root)await document.exitFullscreen();else await root.requestFullscreen();}catch{find('notice').textContent='Fullscreen unavailable in this browser.';}};
  find('copy').onclick=async()=>{if(!cursor)return;try{await navigator.clipboard.writeText(cursor.x.toFixed(2)+', '+cursor.z.toFixed(2));find('notice').textContent='Coordinates copied.';}catch{find('notice').textContent='Clipboard unavailable; copy the displayed coordinates manually.';}};
- render();return {setMarkers(next){markers=next;render();}};
+ const layer=find('layer'),state=find('layer-status');
+ const syncLayer=()=>{layer.disabled=!imageReady;layer.setAttribute('aria-pressed',String(imageReady&&imageVisible));state.textContent=imageReady&&imageVisible?'Official ChernarusPlus terrain image · CE revision 1.23 · 2048 × 2048 · provisional alignment (not verified for 1.30).':imageReady?'Schematic mode · imagery hidden.':'Schematic fallback · official imagery unavailable or loading.';render();};
+ layer.onclick=()=>{imageVisible=!imageVisible;syncLayer();};
+ const url=root.dataset.terrainImage;
+ if(url){const probe=new Image();probe.onload=()=>{if(probe.naturalWidth!==terrain.imageWidth||probe.naturalHeight!==terrain.imageHeight){state.textContent='Schematic fallback · unexpected image dimensions.';return;}raster.setAttribute('href',url);raster.setAttribute('preserveAspectRatio','none');imageReady=true;syncLayer();};probe.onerror=()=>{state.textContent='Schematic fallback · image failed to load.';};probe.src=url;}
+ raster.addEventListener('error',()=>{imageReady=false;syncLayer();state.textContent='Schematic fallback · terrain image failed to render.';});
+ syncLayer();return {setMarkers(next){markers=next;render();}};
 }
