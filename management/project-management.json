@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "projectId": "AMA",
+      "milestones": [
+        {
+          "title": "Workshop release v1.0.0",
+          "state": "accepted"
+        }
+      ],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "Published Workshop release; additional documentation pending.",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "confirmed"
+      }
+    },
+    {
+      "projectId": "AET",
+      "milestones": [
+        {
+          "title": "Editor toolset milestone",
+          "state": "accepted"
+        }
+      ],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "Public Workshop release not recorded.",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ARE",
+      "milestones": [
+        {
+          "title": "Passenger carriage families",
+          "state": "planned"
+        },
+        {
+          "title": "Steam locomotive and tender",
+          "state": "planned"
+        },
+        {
+          "title": "Freight wagon families",
+          "state": "planned"
+        },
+        {
+          "title": "Remaining assets and compositions",
+          "state": "planned"
+        }
+      ],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "Production order records objectives, not completion claims.",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ADES",
+      "milestones": [
+        {
+          "title": "Event framework",
+          "state": "planned"
+        },
+        {
+          "title": "Event compositions",
+          "state": "planned"
+        },
+        {
+          "title": "Configuration and testing",
+          "state": "planned"
+        }
+      ],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "APOX",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ACS",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AER",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AMTE",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AFWS",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ACE",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AMVW",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AELC",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ASB",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ASPS",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AERS",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ASCC",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AMS",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ACW",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ADE",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AEI",
+      "milestones": [],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "AMBA",
+      "milestones": [
+        {
+          "title": "Asset conversion",
+          "state": "active"
+        },
+        {
+          "title": "Variant development",
+          "state": "planned"
+        },
+        {
+          "title": "In-game validation",
+          "state": "planned"
+        }
+      ],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    },
+    {
+      "projectId": "ADH",
+      "milestones": [
+        {
+          "title": "Project registry and Mod Library",
+          "state": "accepted"
+        },
+        {
+          "title": "Project pages and documentation",
+          "state": "accepted"
+        },
+        {
+          "title": "Workshop interface",
+          "state": "accepted"
+        },
+        {
+          "title": "Public roadmap and updates",
+          "state": "accepted"
+        },
+        {
+          "title": "Community resources",
+          "state": "accepted"
+        },
+        {
+          "title": "Project management infrastructure",
+          "state": "active"
+        }
+      ],
+      "dependencyReview": "unverified",
+      "dependencies": [],
+      "note": "Workshop statistics synchronization remains outstanding.",
+      "releaseChecks": {
+        "package": "unverified",
+        "installation": "unverified",
+        "compatibility": "unverified",
+        "testing": "unverified",
+        "documentation": "unverified",
+        "publication": "unverified"
+      }
+    }
+  ],
+  "carryovers": [
+    {
+      "id": "branding-master",
+      "projectId": "ADH",
+      "title": "High-resolution branding assets",
+      "state": "open"
+    },
+    {
+      "id": "workshop-sync",
+      "projectId": "ADH",
+      "title": "First successful Workshop metadata synchronization",
+      "state": "open"
+    },
+    {
+      "id": "workshop-schedule",
+      "projectId": "ADH",
+      "title": "Automatic Workshop refresh and deployment",
+      "state": "open"
+    },
+    {
+      "id": "domain-activation",
+      "projectId": "ADH",
+      "title": "Custom domain activation",
+      "state": "deferred"
+    },
+    {
+      "id": "project-media",
+      "projectId": "ADH",
+      "title": "Replace interim imagery with verified project screenshots as available",
+      "state": "open"
+    },
+    {
+      "id": "project-docs",
+      "projectId": "ADH",
+      "title": "Complete project-specific documentation as mods mature",
+      "state": "open"
+    }
+  ],
+  "acceptance": [
+    {
+      "projectId": "ADH",
+      "test": 4,
+      "phase": "3E",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "projectId": "ADH",
+      "test": 5,
+      "phase": "4B",
+      "passed": 16,
+      "total": 16
+    },
+    {
+      "projectId": "ADH",
+      "test": 6,
+      "phase": "4C",
+      "passed": 18,
+      "total": 18
+    },
+    {
+      "projectId": "ADH",
+      "test": 7,
+      "phase": "4D",
+      "passed": 11,
+      "total": 11
+    },
+    {
+      "projectId": "ADH",
+      "test": 8,
+      "phase": "4E",
+      "passed": 13,
+      "total": 13
+    },
+    {
+      "projectId": "ADH",
+      "test": 9,
+      "phase": "4F",
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "projectId": "ADH",
+      "test": 10,
+      "phase": "5A",
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "projectId": "ADH",
+      "test": 11,
+      "phase": "5B",
+      "passed": 17,
+      "total": 17
+    },
+    {
+      "projectId": "ADH",
+      "test": 12,
+      "phase": "5C",
+      "passed": 16,
+      "total": 16
+    }
+  ]
+}

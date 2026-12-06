@@ -1,0 +1,5 @@
+# Amarok repository-side management
+
+Run `npm run management:report` for a read-only terminal dashboard and `npm run management:validate` for consistency checks. The prebuild command also validates records. Add one management record whenever a project is added to the public registry. Dependencies list confirmed links among registered Amarok projects only; an empty list is not a statement of no external dependencies. Release checks begin unverified and require evidence before confirmation. Acceptance history records actual user-submitted counts; do not infer results or completion percentages. Carryovers remain open or deferred until explicitly resolved.
+
+Management JSON is outside `public/` and `src/`, and is not imported by website pages. This is not an access-control boundary: repository files may be visible to anyone with repository access, including the public if the repository is public. Never store credentials, local paths, private server settings, personal data, or confidential notes here. A private authenticated administration interface is not implemented.

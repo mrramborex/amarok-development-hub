@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.3.9",
+      "kind": "preview",
+      "title": "Project management infrastructure",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Repository-side management records, acceptance history and carryover tracking.",
+            "Management report command and automated consistency validation."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.3.8",
       "kind": "preview",
       "title": "Community resources",
