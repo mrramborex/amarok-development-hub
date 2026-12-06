@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.17",
+      "kind": "preview",
+      "title": "Bulk spawnable equipment editing",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Explicit parent selection, seven bulk targets, fixed and relative percentage adjustments, interactive sliders and shortcuts, before/after percentage bars, mandatory preview and confirmation."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.16",
       "kind": "preview",
       "title": "Utility quality-of-life improvements",

@@ -42,3 +42,51 @@ export function applySpawnAdvanced(entry,values,flags){
  for(const [id,enable] of changes){if(enable)entry.appendChild(entry.ownerDocument.createElement(id));else children(entry,id)[0].remove();}
  return count+changes.length;
 }
+
+export const spawnBulkTargets=[
+ ['attachment-group','Attachment group chances'],['attachment-item','Attachment item chances'],
+ ['cargo-group','Cargo group chances'],['cargo-item','Cargo item chances'],
+ ['damage-min','Minimum damage'],['damage-max','Maximum damage'],['damage-both','Both damage bounds']
+];
+const validFraction=v=>typeof v==='string'&&/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(v)&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=1;
+function matchesBulk(s,target){
+ if(target==='damage-both')return s.kind==='damage';
+ if(target==='damage-min'||target==='damage-max')return s.key==='damage:'+target.slice(7);
+ if(target==='attachment-group')return /^attachments:\d+:chance$/.test(s.key);
+ if(target==='attachment-item')return /^attachments:\d+:item:\d+:chance$/.test(s.key);
+ if(target==='cargo-group')return /^cargo:\d+:chance$/.test(s.key);
+ return target==='cargo-item'&&/^cargo:\d+:item:\d+:chance$/.test(s.key);
+}
+export function planSpawnBulk(doc,indices,target,operation,amount){
+ if(!spawnBulkTargets.some(t=>t[0]===target)||!['set','percent'].includes(operation))throw Error('Choose a supported target and adjustment.');
+ if(typeof amount!=='string'||! /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(amount.trim()))throw Error('Enter a numeric adjustment.');
+ const n=Number(amount);if(!Number.isFinite(n)||operation==='set'&&!validFraction(amount.trim())||operation==='percent'&&(n< -100||n>10000))throw Error('Use a fixed decimal from 0 to 1 or a signed percentage from -100 to 10000.');
+ const all=spawnEntries(doc),unique=[...new Set(indices)];if(!unique.length)throw Error('Select at least one parent item.');
+ const rows=[];let missing=0,invalid=0,unchanged=0,matched=0;
+ for(const index of unique){
+  if(!Number.isInteger(index)||!all[index])throw Error('Selection is no longer valid.');
+  const entry=all[index],slots=spawnSlots(entry).filter(s=>matchesBulk(s,target));if(!slots.length){missing++;continue;}
+  const changes={},local=[];
+  for(const s of slots){matched++;if(!validFraction(s.value)){invalid++;continue;}const computed=operation==='set'?n:Number(s.value)*(1+n/100);
+   if(!Number.isFinite(computed)||computed>1+1e-12||computed<0)throw Error('Proposed value outside 0–1 for '+(entry.getAttribute('name')||'entry '+(index+1))+' · '+s.label+'. Reduce the adjustment; values are not automatically capped.');
+   const after=operation==='set'?amount.trim():String(Number(Math.min(1,computed).toFixed(6)));
+   if(Number(after)===Number(s.value)){unchanged++;continue;}
+   changes[s.key]=after;local.push({index,name:entry.getAttribute('name')||'(unnamed)',key:s.key,label:s.label,before:s.value,after});
+  }
+  if(local.length){const clone=entry.cloneNode(true);applySpawn(clone,changes);const warnings=spawnWarnings(clone);rows.push(...local.map(r=>({...r,warnings})));}
+ }
+ return {target,rows,selected:unique.length,matched,missing,invalid,unchanged};
+}
+export function applySpawnBulk(doc,plan){
+ if(!spawnBulkTargets.some(t=>t[0]===plan.target))throw Error('Invalid bulk target.');
+ const all=spawnEntries(doc),seen=new Set(),pending=[],cache=new Map();
+ for(const row of plan.rows){
+  const entry=all[row.index];if(!entry)throw Error('Preview is stale.');
+  if(!cache.has(row.index))cache.set(row.index,new Map(spawnSlots(entry).map(s=>[s.key,s])));
+  const s=cache.get(row.index).get(row.key),key=row.index+':'+row.key;
+  if(seen.has(key)||!s||!matchesBulk(s,plan.target)||s.value!==row.before||!validFraction(row.after))throw Error('Preview is stale or invalid. Generate another preview.');
+  seen.add(key);pending.push([s,row.after]);
+ }
+ for(const [s,value] of pending)s.node.setAttribute(s.attr,value);
+ return pending.length;
+}

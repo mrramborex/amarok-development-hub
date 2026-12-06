@@ -8,3 +8,7 @@ Every phase must consider reduced repetitive actions, accessible visual feedback
 
 ## V0.4.16 corrective verification
 Website Test 27B reported 28/28 PASS. Original build 46 and deployment 43 failed because management-data.mjs rejected alphanumeric test ID 27A; browser regression 16 passed 315/315. Correction permits positive integer IDs and canonical positive integer + 1–3 uppercase letter suffixes, preserves historical records and duplicate detection, and adds 20 identifier assertions to prebuild. Keep utility overhaul active until corrective deployment and regression are verified. No bulk editing changes in this corrective commit.
+
+
+## Phase 6D.4B
+V0.4.16 corrective verification complete: build 47, deploy 44, browser 17 passed, 315 browser assertions and 20 management assertions. V0.4.17 bulk editing targets seven categories of existing numeric attributes only. Fixed range 0–1; relative range −100% to +10000%, six decimal rounding; out-of-range proposals rejected. Missing targets counted per parent, invalid existing fields counted per field. Explicit preview, confirmation, stale-check before mutation. Sliders and preset adjustment buttons are synchronized with the text value. No preset, marker, classname, or structural bulk changes. Fourteen new browser assertions per engine configured. Standalone Test 27 remains unconfirmed.

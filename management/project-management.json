@@ -458,6 +458,10 @@
         },
         {
           "title": "Utility quality-of-life overhaul",
+          "state": "accepted"
+        },
+        {
+          "title": "Bulk spawnable equipment editing",
           "state": "active"
         }
       ],
@@ -695,7 +699,7 @@
       "phase": "6D.4A.2",
       "passed": 28,
       "total": 28,
-      "observation": "User acceptance reported V0.4.16; build and deployment of original commit failed management identifier validation. Browser regression passed 315/315. Corrective deployment required before closing."
+      "observation": "User acceptance reported V0.4.16; build and deployment of original commit failed management identifier validation. Browser regression passed 315/315. Corrective deployment required before closing. Corrective build 47, deployment 44, regression 17 passed; 315 browser and 20 identifier assertions verified."
     }
   ]
 }
