@@ -688,6 +688,14 @@
       "passed": 28,
       "total": 28,
       "observation": "Quality of life improvements make life easier; continue improving usability."
+    },
+    {
+      "projectId": "ADH",
+      "test": "27B",
+      "phase": "6D.4A.2",
+      "passed": 28,
+      "total": 28,
+      "observation": "User acceptance reported V0.4.16; build and deployment of original commit failed management identifier validation. Browser regression passed 315/315. Corrective deployment required before closing."
     }
   ]
 }

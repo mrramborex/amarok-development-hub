@@ -4,3 +4,7 @@ All current and future structured editors must use meaningful visual controls, s
 
 ## Quality-of-life policy
 Every phase must consider reduced repetitive actions, accessible visual feedback, practical explanations, unit conversions, reversible edits, helpful diagnostics and responsive controls. Website Test 27A passed 28/28; build 45, deployment 42 and regression 15 passed (279 assertions). V0.4.16 retrofits four foundational utilities. Comparisons deliberately show bounded contiguous changed regions, not a complete diff. Diagnostic jumps only appear when parsers supply valid line locations. Economy results are structural, not schema certification. Test 27 remains separately unconfirmed.
+
+
+## V0.4.16 corrective verification
+Website Test 27B reported 28/28 PASS. Original build 46 and deployment 43 failed because management-data.mjs rejected alphanumeric test ID 27A; browser regression 16 passed 315/315. Correction permits positive integer IDs and canonical positive integer + 1–3 uppercase letter suffixes, preserves historical records and duplicate detection, and adds 20 identifier assertions to prebuild. Keep utility overhaul active until corrective deployment and regression are verified. No bulk editing changes in this corrective commit.
