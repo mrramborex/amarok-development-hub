@@ -7,13 +7,15 @@ const types=await readFile(new URL('../src/lib/types-editor.mjs',import.meta.url
 const events=await readFile(new URL('../src/lib/events-editor.mjs',import.meta.url),'utf8');
 const spawn=await readFile(new URL('../src/lib/spawnable-editor.mjs',import.meta.url),'utf8');
 const visuals=await readFile(new URL('../src/lib/editor-visuals.mjs',import.meta.url),'utf8');
+const utility=await readFile(new URL('../src/lib/utility-visuals.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals})=>{
+  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
+   const utilityUrl=URL.createObjectURL(new Blob([utility],{type:'text/javascript'}));
    const visualUrl=URL.createObjectURL(new Blob([visuals],{type:'text/javascript'}));
    const spawnUrl=URL.createObjectURL(new Blob([spawn.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const eventsUrl=URL.createObjectURL(new Blob([events.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
@@ -68,7 +70,13 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
     const demo=document.createElement('div');damageDemo(demo);const demoSlider=demo.querySelector('input');demoSlider.value='50';demoSlider.dispatchEvent(new Event('input'));
     const pv=document.createElement('div');xmlPreview(pv,se,()=>({'attachments:0:chance':'0.1'}),applySpawn);const det=pv.querySelector('details');det.open=true;det.dispatchEvent(new Event('toggle'));
     const visualChecks=[['slider synchronizes input',synced,'0.5'],['damage readout',readout.includes('50.0% remaining health'),true],['restore field',restored,'0.25'],['duration conversion',durationText(90061),'1d 1h 1m 1s'],['range width',Math.round(parseFloat(range)),20],['demo XML live',demo.querySelector('pre').textContent.includes('0.50'),true],['preview clone not working document',spawnSnapshot(se)['attachments:0:chance'],'0.75'],['preview XML reflects value',pv.querySelector('pre').textContent.includes('chance="0.1"'),true]];
-    return [...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
+    const {textMetrics,lineSpan,jumpLine,mountTextTools,comparisonRegion,mountComparison,diagnosticTools,economyOverview,renderEconomyOverview}=await import(utilityUrl);
+    const ut=document.createElement('textarea'),utHost=document.createElement('div');utHost.append(ut);ut.value='a\né\nc';const refreshUt=mountTextTools(ut);const utMetrics=textMetrics(ut.value);const utJump=jumpLine(ut,2,1),utSelected=ut.value.slice(ut.selectionStart,ut.selectionEnd);ut.value='new';refreshUt();const utRefresh=utHost.querySelector('.utility-metrics').textContent.includes('3');
+    const cmp=comparisonRegion('a\nold\nz','a\nnew\nz');const cmpHost=document.createElement('div'),cmpAnchor=document.createElement('p');cmpHost.append(cmpAnchor);mountComparison(cmpAnchor)('a\nold\nz','a\nnew\nz');
+    const diagHost=document.createElement('div');ut.value='a\nb';diagnosticTools(diagHost,{diagnostics:[{severity:'error',line:2,column:1}]},ut);diagHost.querySelector('button').click();const diagSelected=ut.value.slice(ut.selectionStart,ut.selectionEnd);
+    const eo=economyOverview('<types><type name="A"/><type name="A"/><type/></types>',{status:'review',profile:{entry:'type'}}),eoHost=document.createElement('div');renderEconomyOverview(eoHost,eo);const eoSearch=eoHost.querySelector('input');eoSearch.value='A';eoSearch.dispatchEvent(new Event('input'));
+    const utilityChecks=[['UTF8 metrics',utMetrics.bytes,6],['line count',utMetrics.lines,3],['line navigation',utJump&&utSelected==='é',true],['invalid line',lineSpan('a',2),null],['metrics refresh',utRefresh,true],['comparison first line',cmp.start,2],['comparison region',cmp.before[0],'old'],['comparison renders both values',cmpHost.textContent.includes('old')&&cmpHost.textContent.includes('new'),true],['diagnostic jump',diagSelected,'b'],['economy duplicate count',eo.duplicates,1],['economy missing count',eo.missing,1],['economy filter',eoHost.querySelectorAll('.bulk-list p').length,2]];
+    return [...utilityChecks,...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],
@@ -80,8 +88,8 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['duplicate key',validateText('{"value":100,"value":200}','json',browserXML).status,'warnings'],
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
-   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);URL.revokeObjectURL(visualUrl);}
-  },{source,icons,types,events,spawn,visuals});
+   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);URL.revokeObjectURL(visualUrl);URL.revokeObjectURL(utilityUrl);}
+  },{source,icons,types,events,spawn,visuals,utility});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}

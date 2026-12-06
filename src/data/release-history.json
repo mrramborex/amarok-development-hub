@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.4.16",
+      "kind": "preview",
+      "title": "Utility quality-of-life improvements",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Live UTF-8 file metrics, file size indicator and line navigation across four existing utilities.",
+            "Visual contiguous comparison in Configuration Workshop, diagnostic navigation in XML/JSON Validator and Workshop, searchable entry overview in Economy Inspector."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.15",
       "kind": "preview",
       "title": "Interactive editor visualization foundation",

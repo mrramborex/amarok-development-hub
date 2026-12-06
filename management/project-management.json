@@ -454,6 +454,10 @@
         },
         {
           "title": "Interactive editor visualization foundation",
+          "state": "accepted"
+        },
+        {
+          "title": "Utility quality-of-life overhaul",
           "state": "active"
         }
       ],
@@ -676,6 +680,14 @@
       "phase": "6D.4",
       "passed": 34,
       "total": 34
+    },
+    {
+      "projectId": "ADH",
+      "test": "27A",
+      "phase": "6D.4A.1",
+      "passed": 28,
+      "total": 28,
+      "observation": "Quality of life improvements make life easier; continue improving usability."
     }
   ]
 }
