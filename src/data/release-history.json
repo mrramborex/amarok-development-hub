@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.4",
+      "kind": "preview",
+      "title": "DayZ economy recognition foundation",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Read-only economy XML inspector with filename and structure recognition, entry counts and preliminary structural diagnostics."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.3",
       "kind": "preview",
       "title": "XML validator regression fix",

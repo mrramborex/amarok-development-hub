@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {recognize,inspectDocument} from '../src/lib/economy.mjs';
+const node=(localName,name,children=[])=>({localName,namespaceURI:null,children,getAttribute:k=>k==='name'?name:null});
+const doc=(root,children)=>({documentElement:node(root,null,children)});
+assert.equal(recognize('types','custom.xml').selected.id,'types');
+assert.equal(recognize('eventposdef','cfgeventspawns.xml').selected.id,'positions');
+assert.equal(recognize('variables','GLOBALS.XML').selected.id,'globals');
+assert.equal(inspectDocument(doc('types',[node('type','Apple')])).count,1);
+assert.equal(inspectDocument(doc('types',[node('type','Apple'),node('type','Apple')])).status,'review');
+assert.equal(inspectDocument(doc('types',[node('type','')])).diagnostics.length,1);
+assert.equal(inspectDocument(doc('types',[])).status,'review');
+assert.equal(inspectDocument(doc('events',[]),'types.xml','types').status,'mismatch');
+assert.equal(inspectDocument(doc('other',[])).status,'unrecognized');
+assert.equal(inspectDocument(doc('events',[node('event','Test')]),'types.xml').status,'review');
+console.log('Economy recognition: 10 unit assertions passed (DOM structures mocked).');
