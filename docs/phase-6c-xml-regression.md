@@ -1,0 +1,3 @@
+# Phase 6C corrective patch
+
+Test 16: 8 confirmed passes; malformed XML false-positive observed in automatic and explicit XML modes. Other unchecked items remain unconfirmed. Build 30 and deployment 27 passed. Root cause: parsererror namespace assumption; exact browser namespace not captured. Detect parsererror nodes across namespaces and fail closed if malformed probe is not detected. Conservatively rejects genuine XML elements named parsererror. Cross-browser workflow separately verifies Chromium, Firefox and WebKit; not a deployment gate yet. Phase 6D remains blocked until corrective acceptance.

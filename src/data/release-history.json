@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.4.3",
+      "kind": "preview",
+      "title": "XML validator regression fix",
+      "date": null,
+      "changes": [
+        {
+          "category": "Fixed",
+          "items": [
+            "Detect browser XML parser-error elements independently of namespace; fail closed if diagnostics cannot be detected.",
+            "Added cross-browser XML regression test workflow."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.2",
       "kind": "preview",
       "title": "XML and JSON validation",

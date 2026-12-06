@@ -41,13 +41,22 @@ export function validateText(text,format,parseXML){
  }else return {format:selected,status:'blocked',diagnostics:[{severity:'error',message:'Select XML or JSON to validate.'}]};
  return {format:selected,status:diagnostics.some(d=>d.severity==='error')?'invalid':diagnostics.length?'warnings':'valid',diagnostics};
 }
-export function browserXML(text){
- const doc=new DOMParser().parseFromString(text,'application/xml');
+export function xmlParserErrors(doc){
  const root=doc.documentElement;
- const error=root?.localName==='parsererror'&&root.namespaceURI==='http://www.mozilla.org/newlayout/xml/parsererror.xml'?root:doc.getElementsByTagNameNS('http://www.mozilla.org/newlayout/xml/parsererror.xml','parsererror')[0];
+ if(!root)return [{severity:'error',message:'XML document has no root element.'}];
+ // Browser error documents differ: Chromium/WebKit may use XHTML or
+ // unnamespaced parsererror nodes; Gecko uses its own namespace.
+ const error=Array.from(doc.getElementsByTagName('*')).find(n=>String(n.localName||n.nodeName).toLowerCase()==='parsererror');
  if(!error)return [];
  const message=(error.textContent||'XML parsing error').trim().slice(0,2000),match=message.match(/line(?: number)?\s*[: ]\s*(\d+)[\s,:]*?(?:at\s+)?column\s*[: ]\s*(\d+)/i);
  return [{severity:'error',message,...(match?{line:Number(match[1]),column:Number(match[2])}:{})}];
+}
+export function browserXML(text){
+ const parser=new DOMParser();
+ // Fail closed if this browser does not expose malformed XML diagnostics.
+ const probe=xmlParserErrors(parser.parseFromString('<amarok><unclosed></amarok>','application/xml'));
+ if(!probe.length)throw Error('XML parser diagnostics unavailable');
+ return xmlParserErrors(parser.parseFromString(text,'application/xml'));
 }
 export function renderValidation(target,report){
  target.replaceChildren();
