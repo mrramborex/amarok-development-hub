@@ -1,0 +1,3 @@
+# Phase 6D.5
+
+Test 28 accepted 37/37. Build 48, deployment 45 and browser 18 passed (357 assertions), plus 20 management ID checks. Existing position attributes only, no insertion/deletion. Schematic plot north up, east right, first 1000 candidates plus selected coordinates. Dial illustrates mathematical clockwise rotation, not verified game-model heading. Nearest horizontal distance uses current other candidates. No terrain, collision or map boundary verification. Optional y and a remain absent where missing; group references preserved. Fourteen additional browser assertions per engine configured. Standalone Test 27 remains separately unconfirmed.

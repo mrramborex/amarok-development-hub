@@ -23,6 +23,20 @@
   ],
   "ADH": [
     {
+      "version": "0.4.18",
+      "kind": "preview",
+      "title": "Event spawn positions editor",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Existing X/Z, optional Y and angle editing, interactive schematic plot, orientation dial, original displacement and nearest-candidate distance, live XML preview and separate export."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.17",
       "kind": "preview",
       "title": "Bulk spawnable equipment editing",

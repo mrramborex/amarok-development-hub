@@ -8,15 +8,17 @@ const events=await readFile(new URL('../src/lib/events-editor.mjs',import.meta.u
 const spawn=await readFile(new URL('../src/lib/spawnable-editor.mjs',import.meta.url),'utf8');
 const visuals=await readFile(new URL('../src/lib/editor-visuals.mjs',import.meta.url),'utf8');
 const utility=await readFile(new URL('../src/lib/utility-visuals.mjs',import.meta.url),'utf8');
+const positionSource=await readFile(new URL('../src/lib/positions-editor.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility})=>{
+  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility,positionSource})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
    const utilityUrl=URL.createObjectURL(new Blob([utility],{type:'text/javascript'}));
    const visualUrl=URL.createObjectURL(new Blob([visuals],{type:'text/javascript'}));
+   const positionUrl=URL.createObjectURL(new Blob([positionSource.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const spawnUrl=URL.createObjectURL(new Blob([spawn.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const eventsUrl=URL.createObjectURL(new Blob([events.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
    const typesUrl=URL.createObjectURL(new Blob([types.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
@@ -85,7 +87,16 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
     const sbGroup=planSpawnBulk(sbd,[0],'attachment-group','set','1');
     const sbBad=openSpawnable('<spawnabletypes><type name="X"><cargo chance="2"><item name="X" chance="0.3"/></cargo></type></spawnabletypes>'),sbSkip=planSpawnBulk(sbBad,[0],'cargo-group','set','0.5');
     const sbChecks=[['spawn bulk nonmutating preview',sbPre,'0.25'],['spawn bulk missing parent count',sbp.missing,1],['spawn bulk matches multiple items',sbp.matched,3],['spawn bulk applies three fields',sbCount,3],['spawn bulk relative result',spawnSnapshot(sbe[0])['cargo:0:item:0:chance'],'0.3'],['spawn bulk separate group unchanged',spawnSnapshot(sbe[0])['cargo:0:chance'],'0.4'],['spawn bulk stale rejected',sbStale,true],['spawn bulk out of range rejected',sbInvalid,true],['spawn bulk damage both bounds',sbDamageCount,2],['spawn bulk damage maximum updated',spawnSnapshot(sbe[0])['damage:max'],'0.2'],['spawn bulk damage warning',sbWarn.rows[0].warnings.some(w=>w.includes('exceeds')),true],['spawn bulk attachment group target',sbGroup.rows[0].key,'attachments:0:chance'],['spawn bulk invalid original skipped',sbSkip.invalid,1],['spawn bulk preserves marker and custom content',serializeSpawn(sbd).includes('<hoarder/>')&&serializeSpawn(sbd).includes('<custom>keep</custom>'),true]];
-    return [...sbChecks,...utilityChecks,...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
+    const {openPositions,eventGroups,positions,positionSnapshot,applyPosition,horizontal,horizontalDistance,positionWarnings,plotTransform,serializePositions}=await import(positionUrl);
+    const pd=openPositions('<eventposdef><event name="Example"><pos x="100" z="200" a="90" group="Keep"/><pos x="103" z="204" y="12"/><pos x="100" z="200" custom="keep"/></event></eventposdef>'),pg=eventGroups(pd)[0],pp=positions(pg),oldP=positionSnapshot(pp[0]);
+    const distanceP=horizontalDistance(oldP,positionSnapshot(pp[1])),warnP=positionWarnings(pp[0],pg).length;
+    let invalidP=false;try{applyPosition(pp[0],{x:'120',a:'361'});}catch{invalidP=true;}
+    const unchangedP=positionSnapshot(pp[0]).x;
+    const countP=applyPosition(pp[0],{x:'110.25',a:'-45'});let missingP=false;try{applyPosition(pp[0],{y:'10'});}catch{missingP=true;}
+    let rootP=false;try{openPositions('<events/>');}catch{rootP=true;}
+    const transformP=plotTransform([{x:100,z:100},{x:200,z:200}]),p1=transformP.project({x:100,z:100}),p2=transformP.project({x:200,z:200});
+    const posChecks=[['position groups',eventGroups(pd).length,1],['positions count',pp.length,3],['horizontal distance',distanceP,5],['overlap warning',warnP,1],['invalid angle atomic rejection',invalidP&&unchangedP==='100',true],['position edit count',countP,2],['decimal coordinate retained',positionSnapshot(pp[0]).x,'110.25'],['negative angle retained',positionSnapshot(pp[0]).a,'-45'],['missing elevation rejected',missingP,true],['existing elevation preserved',positionSnapshot(pp[1]).y,'12'],['wrong root rejected',rootP,true],['plot north up east right',p2.x>p1.x&&p2.y<p1.y,true],['group and custom attributes preserved',serializePositions(pd).includes('group="Keep"')&&serializePositions(pd).includes('custom="keep"'),true],['position XML valid',validateText(serializePositions(pd),'xml',browserXML).status,'valid']];
+    return [...posChecks,...sbChecks,...utilityChecks,...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],
@@ -97,8 +108,8 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['duplicate key',validateText('{"value":100,"value":200}','json',browserXML).status,'warnings'],
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
-   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);URL.revokeObjectURL(visualUrl);URL.revokeObjectURL(utilityUrl);}
-  },{source,icons,types,events,spawn,visuals,utility});
+   }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);URL.revokeObjectURL(positionUrl);URL.revokeObjectURL(visualUrl);URL.revokeObjectURL(utilityUrl);}
+  },{source,icons,types,events,spawn,visuals,utility,positionSource});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}
