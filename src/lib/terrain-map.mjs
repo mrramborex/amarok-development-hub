@@ -1,7 +1,7 @@
 import {chernarus,inBounds,worldToNormalized,normalizedToWorld,worldDistance} from './terrain-engine.mjs';
 export function mountTerrainMap(root,terrain=chernarus){
  const find=k=>root.querySelector('[data-ate="'+k+'"]'),svg=find('surface'),ns='http://www.w3.org/2000/svg';
- let imageReady=false,imageVisible=true;
+ let imageReady=false,imageVisible=true,brightness=1.4,opacity=.35;
  const raster=elImage();
  function elImage(){return document.createElementNS(ns,'image');}
  let zoom=1,ox=0,oy=0,grid=true,measure=false,markers=[],cursor=null,ends=[],drag=null;
@@ -11,18 +11,23 @@ export function mountTerrainMap(root,terrain=chernarus){
  const coord=(x,y)=>normalizedToWorld({u:clamp(ox+x/(600*zoom),0,1),v:clamp(oy+y/(600*zoom),0,1)},terrain);
  const bounds=()=>{ox=clamp(ox,0,1-1/zoom);oy=clamp(oy,0,1-1/zoom);};
  const read=p=>{cursor=p;find('coords').textContent='X '+p.x.toFixed(2)+' · Z '+p.z.toFixed(2);find('copy').disabled=false;};
- function render(){svg.replaceChildren();if(imageReady&&imageVisible){raster.setAttribute('x',String(-ox*600*zoom));raster.setAttribute('y',String(-oy*600*zoom));raster.setAttribute('width',String(600*zoom));raster.setAttribute('height',String(600*zoom));svg.append(raster);}if(grid){for(let i=0;i<=15;i++){const x=(i/15-ox)*600*zoom,y=(i/15-oy)*600*zoom;svg.append(el('line',{x1:x,y1:0,x2:x,y2:600,stroke:imageReady&&imageVisible?'#f5f1d9':'#66705f','stroke-opacity':imageReady&&imageVisible?.45:1,'stroke-width':.6}),el('line',{x1:0,y1:y,x2:600,y2:y,stroke:imageReady&&imageVisible?'#f5f1d9':'#66705f','stroke-opacity':imageReady&&imageVisible?.45:1,'stroke-width':.6}));}}
- for(const m of markers){if(!inBounds(m.p,terrain))continue;const q=screen(m.p),dot=el('circle',{cx:q.x,cy:q.y,r:m.kind==='existing'?3:6,fill:m.kind==='original'?'#94b8db':m.kind==='proposed'?'#d4b36b':'#b7b9b4',stroke:'#222923','stroke-width':1});const title=el('title',{});title.textContent=m.label||m.kind;dot.append(title);svg.append(dot);}
+ function render(){svg.replaceChildren();if(imageReady&&imageVisible){raster.style.filter=`brightness(${brightness})`;raster.setAttribute('x',String(-ox*600*zoom));raster.setAttribute('y',String(-oy*600*zoom));raster.setAttribute('width',String(600*zoom));raster.setAttribute('height',String(600*zoom));svg.append(raster);}if(grid){for(let i=0;i<=15;i++){const x=(i/15-ox)*600*zoom,y=(i/15-oy)*600*zoom;svg.append(el('line',{x1:x,y1:0,x2:x,y2:600,stroke:imageReady&&imageVisible?'#f5f1d9':'#66705f','stroke-opacity':opacity,'stroke-width':.6}),el('line',{x1:0,y1:y,x2:600,y2:y,stroke:imageReady&&imageVisible?'#f5f1d9':'#66705f','stroke-opacity':opacity,'stroke-width':.6}));}}
+ for(const m of markers){if(!inBounds(m.p,terrain))continue;const q=screen(m.p),dot=el('circle',{cx:q.x,cy:q.y,r:m.kind==='existing'?4:7,fill:m.kind==='original'?'#94b8db':m.kind==='proposed'?'#d4b36b':'#b7b9b4',stroke:'#222923','stroke-width':1});const title=el('title',{});title.textContent=m.label||m.kind;dot.append(title);svg.append(dot);if(m.kind!=='existing'&&m.label){const t=el('text',{x:q.x+10,y:q.y-8,fill:'#fff','font-size':11,stroke:'#222923','stroke-width':3,'paint-order':'stroke'});t.textContent=m.label;svg.append(t);}}
  if(ends.length){const a=screen(ends[0]);svg.append(el('circle',{cx:a.x,cy:a.y,r:5,fill:'#f4df9a'}));if(ends.length===2){const b=screen(ends[1]);svg.append(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#f4df9a','stroke-width':2}),el('circle',{cx:b.x,cy:b.y,r:5,fill:'#f4df9a'}));}}
- svg.append(el('rect',{x:5,y:5,width:108,height:24,rx:3,fill:'#222923','fill-opacity':.85}));const label=el('text',{x:12,y:22,fill:'#eee','font-size':13});label.textContent='N ↑   ·   '+zoom.toFixed(1)+'×';svg.append(label);}
- function scale(f,x=300,y=300){const u=ox+x/(600*zoom),v=oy+y/(600*zoom);zoom=clamp(zoom*f,1,32);ox=u-x/(600*zoom);oy=v-y/(600*zoom);bounds();render();}
+ svg.append(el('rect',{x:5,y:5,width:108,height:24,rx:3,fill:'#222923','fill-opacity':.85}));const label=el('text',{x:12,y:22,fill:'#eee','font-size':13});label.textContent='N ↑   ·   '+zoom.toFixed(1)+'×';svg.append(label);const meter=worldDistance(coord(0,300),coord(100,300),terrain);if(find('scale'))find('scale').textContent='Scale: '+Math.round(meter)+' m / ⅙ map width';}
+ function scale(f,x=300,y=300){const u=ox+x/(600*zoom),v=oy+y/(600*zoom);zoom=clamp(zoom*f,1,48);ox=u-x/(600*zoom);oy=v-y/(600*zoom);bounds();render();}
  function local(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*600/r.height};}
  svg.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;const p=local(e);drag={id:e.pointerId,x:p.x,y:p.y,ox,oy,moved:false};svg.setPointerCapture(e.pointerId);});
  svg.addEventListener('pointermove',e=>{const p=local(e);if(drag&&drag.id===e.pointerId){const dx=p.x-drag.x,dy=p.y-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;if(drag.moved){ox=drag.ox-dx/(600*zoom);oy=drag.oy-dy/(600*zoom);bounds();render();}}read(coord(p.x,p.y));});
  svg.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const p=local(e);if(!drag.moved){const c=coord(p.x,p.y);read(c);if(measure){if(ends.length===2)ends=[];ends.push(c);find('distance').textContent=ends.length===2?'Distance: '+worldDistance(...ends,terrain).toFixed(2)+' m':'Select second point.';render();}}drag=null;});
  svg.addEventListener('pointercancel',()=>{drag=null;});svg.addEventListener('lostpointercapture',()=>{drag=null;});
- svg.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const p=local(e);scale(e.deltaY<0?1.25:.8,p.x,p.y);},{passive:false});
+ svg.addEventListener('wheel',e=>{e.preventDefault();const p=local(e);scale(e.deltaY<0?1.25:.8,p.x,p.y);},{passive:false});
  svg.addEventListener('keydown',e=>{if(['+','=','-','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='+'||e.key==='=')scale(1.5);else if(e.key==='-')scale(1/1.5);else{ox+=((e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.1)/zoom;oy+=((e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)*.1)/zoom;bounds();render();}}});
+ const brightnessInput=find('brightness'),opacityInput=find('opacity');
+ if(brightnessInput)brightnessInput.oninput=()=>{brightness=Number(brightnessInput.value);render();};
+ if(opacityInput)opacityInput.oninput=()=>{opacity=Number(opacityInput.value);render();};
+ if(find('goto'))find('goto').onclick=()=>{const x=find('goto-x'),z=find('goto-z');const p={x:Number(x.value),z:Number(z.value)};if(!x.value.trim()||!z.value.trim()||!Number.isFinite(p.x)||!Number.isFinite(p.z)||!inBounds(p,terrain)){find('notice').textContent='Enter valid X/Z coordinates within the terrain.';return;}const {u,v}=worldToNormalized(p,terrain);zoom=Math.max(zoom,4);ox=u-.5/zoom;oy=v-.5/zoom;bounds();read(p);render();find('notice').textContent='Navigated to coordinates.';};
+ document.addEventListener('fullscreenchange',()=>{find('full').textContent=document.fullscreenElement===root?'Exit fullscreen':'Fullscreen';});
  find('in').onclick=()=>scale(1.5);find('out').onclick=()=>scale(1/1.5);find('reset').onclick=()=>{zoom=1;ox=oy=0;render();};
  find('grid').onclick=()=>{grid=!grid;find('grid').setAttribute('aria-pressed',String(grid));render();};
  find('measure').onclick=()=>{measure=!measure;ends=[];find('measure').setAttribute('aria-pressed',String(measure));find('distance').textContent=measure?'Select first point.':'Measurement off.';render();};
