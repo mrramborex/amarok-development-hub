@@ -1,0 +1,60 @@
+---
+import '../../styles/global.css';
+import '../../styles/library.css';
+import '../../styles/project-detail.css';
+import '../../styles/updates.css';
+import projects from '../../data/projects.json';
+import news from '../../data/announcements.json';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const categories=[...new Set(news.map(n=>n.category))].sort();
+const featured=news.find(n=>n.featured);
+---
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Amarok development news and announcements."/>
+<title>Development Updates | Amarok Development Hub</title>
+<link rel="icon" type="image/svg+xml" href={base + '/branding/favicon.svg'}/>
+<meta name="theme-color" content="#1c1f23"/>
+<meta property="og:title" content="Amarok Development Updates"/>
+<meta property="og:description" content="Studio news, releases and development journals"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/#community'}>Community</a><a href={base+'/#resources'}>Resources</a><a href={base+'/updates/'} aria-current="page">Updates</a></nav>
+<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+</div></header>
+
+<main id="main" class="shell project-detail"><section class="detail-heading"><p class="eyebrow">AMAROK FIELD NOTES</p><h1>Development updates</h1><p class="lead">Studio announcements, released assets and documented development progress.</p><a href={base+'/changelog/'}>Technical release history →</a></section>
+{featured&&<section class="detail-panel update-feature"><p class="eyebrow">FEATURED ANNOUNCEMENT</p><h2><a href={base+'/updates/'+featured.slug+'/'}>{featured.title}</a></h2><p>{featured.summary}</p><a class="button secondary" href={base+'/updates/'+featured.slug+'/'}>Read announcement →</a></section>}
+<section class="library-filters update-filters" aria-label="Announcement filters"><label>Search updates<input id="news-search" type="search" placeholder="Search announcements"/></label><label>Category<select id="news-category"><option value="">All categories</option>{categories.map(c=><option value={c}>{c}</option>)}</select></label><label>Project<select id="news-project"><option value="">All projects</option>{projects.filter(p=>news.some(n=>n.projectId===p.id)).map(p=><option value={p.id}>{p.name}</option>)}</select></label><button type="button" id="news-reset" class="button secondary">Clear filters</button></section><p id="news-count" role="status" aria-live="polite">Showing {news.length} announcements</p><p id="news-empty" hidden>No matching announcements.</p><div class="news-grid">{news.map(n=><article class="detail-panel news-card" data-category={n.category} data-project={n.projectId} data-search={[n.title,n.summary,n.category,n.projectId,projects.find(p=>p.id===n.projectId)?.name,...n.body].join(' ').toLowerCase()}><p class="status">{n.category} · {n.projectId}</p><h2><a href={base+'/updates/'+n.slug+'/'}>{n.title}</a></h2>{n.date&&<p class="muted">{n.date}</p>}<p>{n.summary}</p><a href={base+'/updates/'+n.slug+'/'}>Read announcement →</a></article>)}</div></main>
+<script>
+const search=document.querySelector<HTMLInputElement>('#news-search'),category=document.querySelector<HTMLSelectElement>('#news-category'),project=document.querySelector<HTMLSelectElement>('#news-project'),count=document.querySelector<HTMLElement>('#news-count'),empty=document.querySelector<HTMLElement>('#news-empty');
+const cards=Array.from(document.querySelectorAll<HTMLElement>('.news-card'));
+if(search&&category&&project&&count&&empty){
+const apply=()=>{const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const card of cards){const d=card.dataset;card.hidden=!(words.every(w=>(d.search||'').includes(w))&&(!category.value||d.category===category.value)&&(!project.value||d.project===project.value));if(!card.hidden)n++;}count.textContent='Showing '+n+' of '+cards.length+' announcements';empty.hidden=n!==0;};
+search.addEventListener('input',apply);category.addEventListener('change',apply);project.addEventListener('change',apply);document.querySelector('#news-reset')?.addEventListener('click',()=>{search.value='';category.value='';project.value='';apply();search.focus();});apply();
+}
+</script><footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.3.7</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/#community'}>Modders, mappers & server owners</a><a href={base+'/#resources'}>Planned developer tools</a><a href={base+'/docs/'}>Documentation center</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
+<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+<script>
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const group = document.querySelector<HTMLElement>('#mobile-navigation');
+const mobile = window.matchMedia('(max-width: 760px)');
+if(toggle && group){
+  const setOpen = (open:boolean) => {toggle.setAttribute('aria-expanded',String(open));group.hidden=mobile.matches&&!open;};
+  const sync = () => {toggle.hidden=!mobile.matches;setOpen(false);};
+  sync();
+  mobile.addEventListener('change',sync);
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  group.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)setOpen(false);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
+}
+</script>
+</body></html>

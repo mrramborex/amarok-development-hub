@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.3.7",
+      "kind": "preview",
+      "title": "Development updates and announcements",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Dedicated news center, individual announcement pages, category and project filters.",
+            "Homepage updates generated from a central announcement registry."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.3.6",
       "kind": "preview",
       "title": "Public development roadmap",

@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "development-roadmap-available",
+    "projectId": "ADH",
+    "category": "Milestone",
+    "title": "Public development roadmap is available",
+    "summary": "Explore the 22 registered Amarok projects by development status.",
+    "body": [
+      "The public roadmap organizes projects into released, milestone complete, active development and planned categories.",
+      "The roadmap and Mod Library share the same registry. Documented objectives are shown without speculative release dates or completion percentages."
+    ],
+    "featured": true,
+    "date": null
+  },
+  {
+    "slug": "mapping-assets-initial-release",
+    "projectId": "AMA",
+    "category": "Release",
+    "title": "Amarok Mapping Assets v1.0.0",
+    "summary": "Our custom mapping assets are available on Steam Workshop.",
+    "body": [
+      "Amarok Mapping Assets v1.0.0 provides custom structures and environmental mapping assets. DayZ Editor and converted mapping placements have been validated.",
+      "Visit the project page for the official Workshop link, available documentation and release history."
+    ],
+    "featured": false,
+    "date": null
+  },
+  {
+    "slug": "railway-expansion-development",
+    "projectId": "ARE",
+    "category": "Development journal",
+    "title": "Railway Expansion development direction",
+    "summary": "Static passenger carriages, locomotives and freight rolling stock.",
+    "body": [
+      "The approved railway expansion focuses on static assets, preserving existing vanilla dynamic events.",
+      "The production direction prioritizes passenger carriage families, then steam locomotives, freight wagon families and remaining assets. This is a development objective, not a release announcement."
+    ],
+    "featured": false,
+    "date": null
+  },
+  {
+    "slug": "editor-tools-milestone",
+    "projectId": "AET",
+    "category": "Milestone",
+    "title": "Editor Tools milestone accepted",
+    "summary": "Improved inspection, placement and advanced import workflows.",
+    "body": [
+      "The accepted toolset includes object inspection, placement and copy/paste workflows, undo and redo, and advanced import with diagnostics.",
+      "The current development milestone is complete. This announcement does not establish a public Workshop release."
+    ],
+    "featured": false,
+    "date": null
+  },
+  {
+    "slug": "dynamic-events-development",
+    "projectId": "ADES",
+    "category": "Development journal",
+    "title": "Dynamic Events System development scope",
+    "summary": "Expanded military, civilian and environmental encounters.",
+    "body": [
+      "The project scope includes military, civilian, industrial, environmental and exploration scenarios.",
+      "Development and testing are ongoing. No release date or completed event implementation is claimed."
+    ],
+    "featured": false,
+    "date": null
+  },
+  {
+    "slug": "hub-documentation-and-project-library",
+    "projectId": "ADH",
+    "category": "Studio news",
+    "title": "The Hub expands its project library and documentation",
+    "summary": "Dedicated project pages, release histories and documentation records are available.",
+    "body": [
+      "The Hub provides a searchable catalog of 22 projects, project galleries, release histories and a documentation center.",
+      "Project-specific guides remain labeled according to their publication status, and interim imagery will be replaced with verified project screenshots as development progresses."
+    ],
+    "featured": false,
+    "date": null
+  }
+]
