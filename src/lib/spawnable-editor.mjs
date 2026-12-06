@@ -9,17 +9,36 @@ export function spawnSlots(entry){
  if(group.hasAttribute('chance'))out.push({key:prefix+':chance',label:label+' chance',kind:'chance',node:group,attr:'chance',value:group.getAttribute('chance')});
  children(group,'item').forEach((item,i)=>{for(const attr of ['name','chance'])if(item.hasAttribute(attr))out.push({key:prefix+':item:'+i+':'+attr,label:label+' · item '+(i+1)+' '+attr,kind:attr==='name'?'name':'chance',node:item,attr,value:item.getAttribute(attr)});});
  });
+ const damage=children(entry,'damage');if(damage.length===1)for(const attr of ['min','max'])if(damage[0].hasAttribute(attr))out.push({key:'damage:'+attr,label:'Damage '+(attr==='min'?'minimum':'maximum'),kind:'damage',node:damage[0],attr,value:damage[0].getAttribute(attr)});
+ for(const kind of ['attachments','cargo'])children(entry,kind).forEach((group,g)=>{if(group.hasAttribute('preset'))out.push({key:kind+':'+g+':preset',label:kind+' group '+(g+1)+' preset reference',kind:'preset',node:group,attr:'preset',value:group.getAttribute('preset')});});
  return out;
 }
 export function spawnPresets(entry){return ['attachments','cargo'].flatMap(kind=>children(entry,kind).flatMap((g,i)=>children(g,'preset').map(p=>({group:kind+' group '+(i+1),attributes:Object.fromEntries(Array.from(p.attributes,a=>[a.name,a.value]))}))));}
-export function spawnSnapshot(entry){return Object.fromEntries(spawnSlots(entry).map(s=>[s.key,s.value]));}
+export function spawnSnapshot(entry){return {...Object.fromEntries(spawnSlots(entry).map(s=>[s.key,s.value])),...Object.fromEntries(spawnFlags(entry).map(f=>['flag:'+f.id,f.present?'1':'0']))};}
 export function applySpawn(entry,values){
  const slots=new Map(spawnSlots(entry).map(s=>[s.key,s])),pending=[];
  for(const [key,value] of Object.entries(values)){const s=slots.get(key);if(!s)throw Error('Missing or unsupported field '+key);if(value===s.value)continue;
- if(s.kind==='chance'&&(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)||!Number.isFinite(Number(value))||Number(value)>1))throw Error(s.label+': enter a decimal from 0 to 1 (0% to 100%).');
+ if((s.kind==='chance'||s.kind==='damage')&&(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)||!Number.isFinite(Number(value))||Number(value)>1))throw Error(s.label+': enter a decimal from 0 to 1 (0% to 100%).');
  if(s.kind==='name'&&(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(value)||value.length>128))throw Error(s.label+': enter a classname using letters, digits and underscores.');
+ if(s.kind==='preset'&&(!value.trim()||value.length>128||/[<>\u0000-\u001f]/.test(value)))throw Error(s.label+': enter a nonempty preset name.');
  pending.push([s,value]);}
  for(const [s,value] of pending)s.node.setAttribute(s.attr,value);
  return pending.length;
 }
 export function serializeSpawn(doc){return new XMLSerializer().serializeToString(doc);}
+
+export function spawnFlags(entry){
+ return ['unique','hoarder'].map(id=>{const nodes=children(entry,id),simple=nodes.length===0||nodes.length===1&&nodes[0].attributes.length===0&&Array.from(nodes[0].childNodes).every(n=>n.nodeType===3&&!n.textContent.trim());return {id,present:nodes.length>0,editable:simple};});
+}
+export function spawnWarnings(entry){
+ const slots=spawnSlots(entry),lo=slots.find(s=>s.key==='damage:min')?.value,hi=slots.find(s=>s.key==='damage:max')?.value,w=[];
+ if(lo!==undefined&&hi!==undefined&&Number.isFinite(Number(lo))&&Number.isFinite(Number(hi))&&Number(lo)>Number(hi))w.push('Damage minimum exceeds maximum. Review the damage range.');
+ return w;
+}
+export function applySpawnAdvanced(entry,values,flags){
+ const known=new Map(spawnFlags(entry).map(f=>[f.id,f])),changes=[];
+ for(const [id,value] of Object.entries(flags)){const f=known.get(id);if(!f||!f.editable||!['0','1'].includes(value))throw Error('Unsupported or complex marker '+id);if((value==='1')!==f.present)changes.push([id,value==='1']);}
+ const count=applySpawn(entry,values);
+ for(const [id,enable] of changes){if(enable)entry.appendChild(entry.ownerDocument.createElement(id));else children(entry,id)[0].remove();}
+ return count+changes.length;
+}

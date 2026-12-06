@@ -92,6 +92,18 @@
       [
         "preset",
         "Reference to a reusable configuration preset where supported."
+      ],
+      [
+        "damage",
+        "Applied damage range, normalized 0–1; not remaining health."
+      ],
+      [
+        "unique / hoarder",
+        "Special empty marker elements. Overrides can reset original flags; verify merged behavior."
+      ],
+      [
+        "preset",
+        "Named reusable cargo or attachment definition, referenced by a group preset attribute."
       ]
     ],
     "impact": "Changing chances or item references can affect how fully equipped spawned objects are.",

@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.4.14",
+      "kind": "preview",
+      "title": "Advanced equipment configuration",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Existing damage range and group preset reference editing; explicit unique and hoarder marker controls with override warnings.",
+            "Eleven additional real-browser assertions per engine."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.13",
       "kind": "preview",
       "title": "Spawnable types editor",

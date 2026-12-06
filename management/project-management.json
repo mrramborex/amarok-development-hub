@@ -446,6 +446,10 @@
         },
         {
           "title": "Spawnable types core editor",
+          "state": "accepted"
+        },
+        {
+          "title": "Advanced spawnable equipment configuration",
           "state": "active"
         }
       ],
@@ -661,6 +665,13 @@
       "phase": "6D.3B",
       "passed": 35,
       "total": 35
+    },
+    {
+      "projectId": "ADH",
+      "test": 26,
+      "phase": "6D.4",
+      "passed": 34,
+      "total": 34
     }
   ]
 }

@@ -1,0 +1,3 @@
+# Phase 6D.4A
+
+Test 26 accepted 34/34; build 43, deployment 40 and browser 13 passed (222 assertions). Existing damage min/max and group preset attributes editable. Unique and hoarder are empty marker elements, not boolean attributes; explicit add/remove only for absent/simple markers. Complex markers preserved. Nested preset elements remain read-only. Damage min greater than max is advisory. Marker changes may not remove inherited flags; overrides can reset original flag sets. Official source: https://community.bistudio.com/wiki/DayZ:Central_Economy_mission_files_modding. Eleven new browser assertions per engine configured. Preset existence, exact condition thresholds and game compatibility not certified.
