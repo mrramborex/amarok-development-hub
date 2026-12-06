@@ -23,6 +23,21 @@
   ],
   "ADH": [
     {
+      "version": "0.4.12",
+      "kind": "preview",
+      "title": "Bulk event editing and child entity guidance",
+      "date": null,
+      "changes": [
+        {
+          "category": "Added",
+          "items": [
+            "Illustrated parent/child explanation, event-specific caveats, and preview-driven bulk editing of nine existing numeric event settings.",
+            "Ten additional real-browser assertions per engine."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.4.11",
       "kind": "preview",
       "title": "Advanced event configuration",

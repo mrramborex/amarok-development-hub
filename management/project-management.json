@@ -438,6 +438,10 @@
         },
         {
           "title": "Advanced event configuration and children",
+          "state": "accepted"
+        },
+        {
+          "title": "Bulk event editing and child entity guidance",
           "state": "active"
         }
       ],
@@ -639,6 +643,13 @@
       "phase": "6D.3",
       "passed": 32,
       "total": 32
+    },
+    {
+      "projectId": "ADH",
+      "test": 24,
+      "phase": "6D.3A",
+      "passed": 30,
+      "total": 30
     }
   ]
 }

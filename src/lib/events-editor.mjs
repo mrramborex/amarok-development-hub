@@ -53,8 +53,8 @@ export const eventFlagFields=[
 ];
 export const childFields=[
  ['type','Entity classname','Classname of the child entity to spawn. Must exist in the game or installed mods.'],
- ['min','Child minimum','Lower child population parameter; interpretation depends on event limit mode.'],
- ['max','Child maximum','Upper child population parameter; interpretation depends on event limit mode.'],
+ ['min','Child minimum','Child selection or population parameter. For ambient spawners this may be a percentage weight, not a minimum count.'],
+ ['max','Child maximum','Child upper population parameter where applicable. A zero may have special meaning; check the event type.'],
  ['lootmin','Loot minimum','Lower loot population parameter for the child, where applicable.'],
  ['lootmax','Loot maximum','Upper loot population parameter for the child, where applicable.']
 ];
@@ -87,6 +87,26 @@ export function applyAdvancedEvent(entry,numeric,advanced){
 export function fullEventSnapshot(entry){return {...eventSnapshot(entry),...Object.fromEntries(advancedSlots(entry).map(s=>[s.key,s.value]))};}
 export function advancedWarnings(entry){
  const warnings=eventWarnings(entry);
- inspectChildren(entry).forEach((c,i)=>{for(const [lo,hi] of [['min','max'],['lootmin','lootmax']])if(/^\d+$/.test(c[lo]??'')&&/^\d+$/.test(c[hi]??'')&&Number(c[lo])>Number(c[hi]))warnings.push('Child '+(i+1)+': '+lo+' exceeds '+hi+'. Review event-specific limits.');});
+ inspectChildren(entry).forEach((c,i)=>{for(const [lo,hi] of [['min','max'],['lootmin','lootmax']])if(/^\d+$/.test(c[lo]??'')&&/^\d+$/.test(c[hi]??'')&&Number(c[lo])>Number(c[hi]))warnings.push('Child '+(i+1)+': '+lo+' exceeds '+hi+'. Review event-specific limits; ambient child min can be a weight rather than a count.');});
  return warnings;
+}
+
+function eventBulkValid(id,value){
+ return eventFields.some(f=>f[0]===id)&&typeof value==='string'&&/^\d+$/.test(value)&&Number.isSafeInteger(Number(value))&&Number(value)<=2147483647&&(id!=='active'||/^[01]$/.test(value));
+}
+export function planEventBulk(doc,indices,field,operation,amount){
+ if(!eventFields.some(f=>f[0]===field)||!['set','percent'].includes(operation)||field==='active'&&operation!=='set')throw Error('Choose a supported adjustment; activation requires a fixed value.');
+ if(typeof amount!=='string'||! /^-?\d+(\.\d+)?$/.test(amount.trim()))throw Error('Enter a numeric adjustment.');
+ const num=Number(amount);
+ if(!Number.isFinite(num)||operation==='percent'&&(num< -100||num>10000)||operation==='set'&&!eventBulkValid(field,amount.trim()))throw Error('Invalid adjustment. Use a nonnegative whole number (0 or 1 for active), or a percentage from -100 to 10000.');
+ const all=eventEntries(doc),unique=[...new Set(indices)];if(!unique.length)throw Error('Select at least one event.');
+ const rows=[];let skipped=0,unchanged=0;
+ for(const index of unique){if(!Number.isInteger(index)||!all[index])throw Error('Selection is no longer valid.');const entry=all[index],node=eventNode(entry,field),before=node?.textContent.trim();if(!node||!eventBulkValid(field,before)){skipped++;continue;}const after=String(operation==='set'?num:Math.round(Number(before)*(1+num/100)));if(!eventBulkValid(field,after))throw Error('Proposed value out of range for '+(entry.getAttribute('name')||'entry '+(index+1)));if(Number(before)===Number(after)){unchanged++;continue;}const clone=entry.cloneNode(true);applyEvent(clone,{[field]:after});rows.push({index,name:entry.getAttribute('name')||'(unnamed)',field,before,after,warnings:advancedWarnings(clone)});}
+ return {field,rows,selected:unique.length,skipped,unchanged};
+}
+export function applyEventBulk(doc,plan){
+ const all=eventEntries(doc),seen=new Set(),pending=[];
+ for(const row of plan.rows){const entry=all[row.index],node=entry&&eventNode(entry,plan.field);if(seen.has(row.index)||row.field!==plan.field||!node||node.textContent.trim()!==row.before||!eventBulkValid(plan.field,row.after))throw Error('Preview is stale or invalid. Generate another preview.');seen.add(row.index);pending.push([node,row.after]);}
+ for(const [node,value] of pending)node.textContent=value;
+ return pending.length;
 }

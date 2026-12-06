@@ -61,7 +61,7 @@
       ],
       [
         "children",
-        "Entity types and limits associated with the event."
+        "Candidate entity types spawned through the event, with child-specific population, selection or loot parameters. Not necessarily attachments or cargo. Ambient spawner min can be a selection weight."
       ]
     ],
     "impact": "Increasing event counts may increase encounters, but valid positions, child definitions and event limits still control availability.",
