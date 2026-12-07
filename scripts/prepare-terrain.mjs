@@ -30,3 +30,15 @@ console.log('Verified official ChernarusPlus image: 2048x2048, CE 1.23, '+t.imag
      console.log('Official terrain '+id+': '+w+'x'+h+'; SHA256 '+createHash('sha256').update(b).digest('hex'));
    }catch(e){console.warn('Official terrain unavailable: '+id+' — '+e.message);const {rm}=await import('node:fs/promises');await rm(target,{force:true});}
  }
+
+const revision='69c98ce6d86f05aa1c19484007e450b0a4718957';
+for(const [id,folder,size] of [['enoch','Enoch',12800],['sakhal','Sakhal',15360],['nasdara','Nasdara',16384]]){
+ const base='https://raw.githubusercontent.com/BohemiaInteractive/DayZ-Central-Economy/'+revision+'/CETool/'+folder+'/';
+ const fetchBytes=async name=>{const res=await fetch(base+name,{signal:AbortSignal.timeout(60000)});if(!res.ok)throw Error(name+' HTTP '+res.status);return Buffer.from(await res.arrayBuffer());};
+ const xml=(await fetchBytes(id+'.xml')).toString('utf8');
+ if(!xml.includes('<world size="'+size+'"/>')||!xml.includes('file="map.png"'))throw Error(id+' official calibration metadata mismatch');
+ const png=await fetchBytes('map.png');
+ if(png.length<33||png.length>64*1024*1024||!png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||png.toString('ascii',12,16)!=='IHDR')throw Error(id+' invalid PNG');
+ const w=png.readUInt32BE(16),h=png.readUInt32BE(20);if(w!==h||w<256||w>16384)throw Error(id+' invalid map dimensions');
+ const out=new URL('../public/terrain/'+id+'/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('official.png',out),png);console.log(id+' verified PNG '+w+' x '+h+'; SHA256 '+createHash('sha256').update(png).digest('hex')+'; pinned revision '+revision);
+}
