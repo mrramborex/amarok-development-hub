@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "sourceId": "Amarok: Mapping Assets (user-tested pilot)",
+      "status": "user-tested pilot; not complete release inventory",
+      "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513"
+    },
+    {
+      "sourceId": "Amarok: Missile Base Assets",
+      "status": "inventory pending; no classnames asserted"
+    }
+  ],
+  "records": [
+    {
+      "name": "AMK_Platform_Concrete_",
+      "sourceId": "Amarok: Mapping Assets (user-tested pilot)",
+      "category": "Mapping assets",
+      "kind": "map-group"
+    },
+    {
+      "name": "AMK_Island_Gravel_",
+      "sourceId": "Amarok: Mapping Assets (user-tested pilot)",
+      "category": "Mapping assets",
+      "kind": "map-group"
+    },
+    {
+      "name": "AMK_Bunker_Entrance",
+      "sourceId": "Amarok: Mapping Assets (user-tested pilot)",
+      "category": "Mapping assets",
+      "kind": "map-group"
+    },
+    {
+      "name": "AMK_Bunker_DoorWall",
+      "sourceId": "Amarok: Mapping Assets (user-tested pilot)",
+      "category": "Mapping assets",
+      "kind": "map-group"
+    }
+  ]
+}

@@ -26,12 +26,13 @@ export function previewImport(text,sourceId,format='auto'){
   const children=n=>Array.from(n.children).filter(c=>!c.namespaceURI);
   const named=(n,tag)=>children(n).filter(c=>c.localName===tag);
   if(root.localName==='types')for(const [i,n] of named(root,'type').entries())add(n.getAttribute('name'),'Type '+(i+1),'economy');
+  else if(root.localName==='classnames')for(const [i,n] of named(root,'classname').entries())add(n.getAttribute('name'),'Classname '+(i+1));
   else if(root.localName==='prototype'||root.localName==='map')for(const [i,n] of named(root,'group').entries())add(n.getAttribute('name'),'Group '+(i+1),'map-group');
   else if(root.localName==='events')for(const [i,e] of named(root,'event').entries())for(const c of named(e,'children'))for(const [j,n] of named(c,'child').entries())add(n.getAttribute('type'),'Event '+(i+1)+' child '+(j+1),'event-child');
   else if(root.localName==='spawnabletypes')for(const [i,n] of named(root,'type').entries()){
    add(n.getAttribute('name'),'Spawnable '+(i+1),'spawnable');
    for(const g of children(n).filter(c=>['attachments','cargo'].includes(c.localName)))for(const [j,item] of named(g,'item').entries())add(item.getAttribute('name'),'Spawnable '+(i+1)+' '+g.localName+' item '+(j+1),'spawnable-item');
-  }else throw Error('Unsupported XML root. Supported: types, prototype, map, events, spawnabletypes.');
+  }else throw Error('Unsupported XML root. Supported: types, prototype, map, events, spawnabletypes, classnames.');
  }
  return {format:selected,records,issues};
 }
