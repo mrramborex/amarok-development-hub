@@ -41,9 +41,9 @@
     "id": "classname-manager",
     "projectId": "ADE",
     "title": "Classname Management",
-    "description": "Organize and check classname references.",
+    "description": "Search official economy and map group references, import custom classname lists and preview diagnostics locally.",
     "phase": "6E",
-    "status": "planned",
+    "status": "development",
     "formats": [
       "TXT",
       "JSON",
