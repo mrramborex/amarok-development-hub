@@ -19,6 +19,7 @@ for(const [id,folder,size] of [['enoch','Enoch',12800],['sakhal','Sakhal',15360]
  const out=new URL('../public/terrain/'+id+'/',import.meta.url);
  const dest=new URL('official-ce.png',out);
  try {
+  const limit=(id==='enoch'?128:64)*1024*1024;
   const path='CETool/'+folder+'/';
   const base='https://raw.githubusercontent.com/BohemiaInteractive/DayZ-Central-Economy/'+revision+'/'+path;
   const fetchBytes=async url=>{const res=await fetch(url,{signal:AbortSignal.timeout(60000)});if(!res.ok)throw Error('HTTP '+res.status);return Buffer.from(await res.arrayBuffer());};
@@ -29,17 +30,31 @@ for(const [id,folder,size] of [['enoch','Enoch',12800],['sakhal','Sakhal',15360]
   if(pointer){
    console.log(id+' Git LFS pointer detected');
    const expectedSize=Number(pointer[2]);
-   if(expectedSize<33||expectedSize>64*1024*1024)throw Error('LFS size outside allowed range');
+   if(expectedSize<33||expectedSize>limit)throw Error('LFS size outside allowed range');
    png=await fetchBytes('https://media.githubusercontent.com/media/BohemiaInteractive/DayZ-Central-Economy/'+revision+'/'+path+'map.png');
    if(png.length!==expectedSize||createHash('sha256').update(png).digest('hex')!==pointer[1])throw Error('LFS integrity mismatch');
   }
-  if(png.length<33||png.length>64*1024*1024||!png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||png.toString('ascii',12,16)!=='IHDR')throw Error('invalid PNG: '+png.length+' bytes; header '+png.subarray(0,16).toString('hex'));
+  if(png.length<33||png.length>limit||!png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||png.toString('ascii',12,16)!=='IHDR')throw Error('invalid PNG: '+png.length+' bytes; header '+png.subarray(0,16).toString('hex'));
   const w=png.readUInt32BE(16),h=png.readUInt32BE(20);
   if(w!==h||w<256||w>16384)throw Error('invalid map dimensions');
+  const source={width:w,height:h,bytes:png.length,sha256:createHash('sha256').update(png).digest('hex')};
+  if(id==='enoch'){
+   // Astro's default image service uses sharp; resolve it from Astro's own dependency tree.
+   const {createRequire}=await import('node:module');
+   const require=createRequire(import.meta.url);
+   const astroRequire=createRequire(require.resolve('astro/package.json'));
+   const sharp=astroRequire('sharp');
+   const edge=Math.min(w,4096);
+   png=await sharp(png,{limitInputPixels:16384*16384,failOn:'warning'})
+    .resize(edge,edge,{fit:'inside',withoutEnlargement:true})
+    .png({compressionLevel:9}).toBuffer();
+   if(png.length>32*1024*1024||png.readUInt32BE(16)!==edge||png.readUInt32BE(20)!==edge)throw Error('optimized image exceeds delivery limits or dimensions mismatch');
+   console.log(id+' optimized '+source.width+'x'+source.height+' ('+source.bytes+' bytes) to '+edge+'x'+edge+' ('+png.length+' bytes)');
+  }
   const hash=createHash('sha256').update(png).digest('hex');
   await mkdir(out,{recursive:true});await writeFile(dest,png);
-  report.push({id,status:'verified',width:w,height:h,sha256:hash,revision});
-  console.log(id+' verified PNG '+w+' x '+h+'; SHA256 '+hash);
+  report.push({id,status:'verified',width:png.readUInt32BE(16),height:png.readUInt32BE(20),bytes:png.length,source,sha256:hash,revision});
+  console.log(id+' verified PNG '+png.readUInt32BE(16)+' x '+png.readUInt32BE(20)+'; SHA256 '+hash);
  } catch(error){
   const {rm}=await import('node:fs/promises');
   await rm(dest,{force:true});
