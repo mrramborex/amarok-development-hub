@@ -1,0 +1,88 @@
+---
+import '../../styles/global.css';
+import '../../styles/project-detail.css';
+import '../../styles/community.css';
+import TerrainMap from '../../components/TerrainMap.astro';
+import '../../styles/tools.css';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Experimental mapping workspace for evaluation."/>
+<title>Mapping Studio Evaluation | Amarok Development Hub</title>
+<link rel="icon" type="image/svg+xml" href={base + '/branding/favicon.svg'}/>
+<meta name="theme-color" content="#1c1f23"/>
+<meta property="og:title" content="Developer Tools"/>
+<meta property="og:description" content="Browser-local developer utility directory."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/updates/'}>Updates</a></nav>
+<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+</div></header>
+
+
+<style>
+.ams-page{max-width:1600px;width:calc(100% - 2rem)}.ams-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:1rem;align-items:start}.ams-grid>*{min-width:0}.ams-actions{display:flex;flex-wrap:wrap;gap:.5rem}.ams-page button{min-height:44px;white-space:normal}.ams-page label{display:block;margin:.4rem 0}.ams-page input,.ams-page select,.ams-page textarea{width:100%;min-width:0;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--border);padding:.55rem;border-radius:4px}.ams-page input[type=file]{max-width:100%}.ams-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.ams-page select option{max-width:100%}.ams-status{overflow-wrap:anywhere}.ams-map :global(.ate-map){margin:0}.ams-map :global(.ate-map:not(:fullscreen) svg){max-width:min(100%,70vh)}@media(max-width:900px){.ams-grid{grid-template-columns:minmax(0,1fr)}.ams-page{width:calc(100% - 1rem)}} 
+</style>
+<main id="main" class="shell project-detail ams-page" data-base={base}>
+<section class="detail-heading"><p class="eyebrow">AMAROK MAPPING STUDIO · EVALUATION ONLY</p><h1>Mapping Studio Preview</h1><p class="lead">Try a small placement project without opening DayZ Editor. This is a disposable 2D evaluation, not a complete editor.</p><a href={base+'/tools/'}>← Developer Tools</a></section>
+<section class="detail-panel"><h2>1. Open a project</h2><p>Four illustrative Amarok placements are loaded automatically. Their positions and heights are not game-tested. Import a small Object Spawner JSON file if desired; your original stays untouched.</p><div class="ams-actions"><button class="button secondary" id="ams-sample" type="button">Reset sample project</button><button class="button secondary" id="ams-undo" type="button" disabled>Undo last edit</button><button class="button primary" id="ams-export" type="button">Export working JSON</button></div><label for="ams-file">Local Object Spawner JSON (up to 5 MiB / 1,000 objects)</label><input id="ams-file" type="file" accept=".json,application/json"/><label for="ams-terrain">Terrain reference (coordinates unchanged)</label><select id="ams-terrain"><option value="chernarusplus">Chernarus</option><option value="enoch">Livonia</option><option value="sakhal">Sakhal</option><option value="nasdara">Nasdara</option></select><p id="ams-status" class="ams-status" role="status" aria-live="polite">Initializing preview…</p></section>
+<div class="ams-grid"><section class="ams-map"><h2>2. Inspect the map</h2><p>Select a marker or choose an object from the inspector. Drag to pan. The gold marker identifies your selection. The terrain component's XML legend is inherited; this preview edits JSON only.</p><label for="ams-mode">Map click action</label><select id="ams-mode"><option value="select">Select a placement</option><option value="move">Set proposed X/Z (then Apply)</option></select><TerrainMap/></section>
+<section class="detail-panel"><h2>3. Object inspector</h2><label for="ams-search">Filter placements by name</label><input id="ams-search" type="search"/><label for="ams-objects">Placements</label><select id="ams-objects" size="5"></select><p id="ams-count" aria-live="polite"></p><label for="ams-name">Classname or model path</label><input id="ams-name"/><div class="ams-fields">{['X','Y','Z','Yaw','Pitch','Roll','Scale'].map((n,i)=><label>{n}{i<3?' (m)':i<6?' (°)':''}<input id={'ams-v'+i} type="number" step="any"/></label>)}</div><p class="muted">Blank scale preserves omission. Overhead movement preserves Y. Terrain snapping is unavailable.</p><div class="ams-actions"><button type="button" class="button primary" id="ams-apply">Apply changes</button><button type="button" class="button secondary" id="ams-focus">Center on object</button><button type="button" class="button secondary" id="ams-discard">Discard proposed edits</button></div><p id="ams-reference"></p><a id="ams-classname" class="button secondary" target="_blank" rel="noopener" href={base+'/tools/classnames/'}>Inspect in Classname Management ↗</a><details><summary>Working object JSON</summary><pre id="ams-record" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details></section></div>
+<section class="detail-panel"><h2>What this preview is for</h2><p>Evaluate quick coordinate corrections, visual inspection and small placement-file edits away from DayZ Editor. No native DZE, 3D models, object creation, project autosave, terrain deletions, ground snapping or deployment validation. Working data is lost on refresh unless exported. JSON export reserializes the supported document; unsupported fields are retained, but exact numeric spelling and whitespace are not preserved. No game compatibility guarantee.</p></section></main>
+<script>
+import {mountTerrainMap} from '../../lib/terrain-map.mjs';
+import {inBounds} from '../../lib/terrain-engine.mjs';
+import {parsePreview,samplePreview,updatePreview,encodePreview} from '../../lib/ams-preview.mjs';
+const get=id=>document.getElementById('ams-'+id);
+const map=mountTerrainMap(document.getElementById('ate-map'));
+const terrains={chernarusplus:{id:'chernarusplus',width:15360,height:15360,imageWidth:2048},enoch:{id:'enoch',width:12800,height:12800,imageWidth:3072},sakhal:{id:'sakhal',width:15360,height:15360,imageWidth:2048},nasdara:{id:'nasdara',width:16384,height:16384,imageWidth:2048}};
+let terrain=terrains.chernarusplus,doc=samplePreview(),selected=0,history=[],dirty=false,reading=false;
+const fields=Array.from({length:7},(_,i)=>get('v'+i));
+const status=t=>get('status').textContent=t;
+const point=o=>({x:o.pos[0],z:o.pos[2]});
+const current=()=>doc.Objects[selected];
+const guard=()=>!dirty||confirm('Discard unapplied inspector changes?');
+function draw(){const o=current(),q=get('search').value.toLowerCase();get('objects').replaceChildren();doc.Objects.forEach((r,i)=>{if(r.name.toLowerCase().includes(q)||i===selected){const option=new Option((i+1)+'. '+r.name+(inBounds(point(r),terrain)?'':' (outside terrain)'),String(i));get('objects').append(option);}});get('objects').value=o?String(selected):'';get('count').textContent=doc.Objects.length+' placements · '+doc.Objects.filter(r=>!inBounds(point(r),terrain)).length+' outside terrain';map.setMarkers(doc.Objects.map((r,i)=>({p:point(r),kind:'existing',index:i,label:r.name,color:i===selected?'#d4b36b':'#b7b9b4'})));get('undo').disabled=!history.length;get('export').disabled=reading;}
+function loadFields(){const o=current();get('name').value=o?.name||'';fields.forEach((f,i)=>f.value=o?String(i<3?o.pos[i]:i<6?o.ypr[i-3]:o.scale??''):'');for(const k of ['name','apply','focus','discard'])get(k).disabled=!o;fields.forEach(f=>f.disabled=!o);get('reference').textContent=o?'Reference lookup available in Classname Management; not a compatibility guarantee.':'Select a placement.';get('classname').href=document.querySelector('main').dataset.base+'/tools/classnames/?q='+encodeURIComponent(o?.name||'');get('record').textContent=o?JSON.stringify(o,null,2):'';dirty=false;draw();}
+function select(i){if(!guard()){draw();return;}selected=i;loadFields();}
+function replace(next){doc=next;history=[];selected=doc.Objects.length?0:-1;get('search').value='';loadFields();}
+for(const f of [get('name'),...fields])f.addEventListener('input',()=>{dirty=true;status('Proposed edits not applied.');});
+get('search').oninput=draw;
+get('objects').onchange=()=>select(Number(get('objects').value));
+get('discard').onclick=()=>{loadFields();status('Proposed edits discarded.');};
+get('sample').onclick=()=>{if(reading||!confirm('Replace this working project with the sample? Export first if needed.'))return;replace(samplePreview());status('Sample project loaded.');};
+get('file').onchange=async()=>{const f=get('file').files?.[0];if(!f||reading)return;if(!confirm('Replace the current working project with this file? Export first if needed.')){get('file').value='';return;}reading=true;get('file').disabled=true;get('apply').disabled=true;get('export').disabled=true;get('undo').disabled=true;try{if(f.size>5*1024*1024)throw Error('File exceeds 5 MiB.');const next=parsePreview(await f.text());replace(next);status('Imported '+next.Objects.length+' placements. Original unchanged.');}catch(e){status('Import rejected: '+e.message);}finally{reading=false;get('file').disabled=false;get('file').value='';get('apply').disabled=!current();draw();}};
+get('terrain').onchange=()=>{if(!confirm('Change terrain reference only? Coordinates will not be converted.')){get('terrain').value=terrain.id;return;}terrain=terrains[get('terrain').value];map.setTerrain(terrain);draw();};
+get('apply').onclick=()=>{if(reading)return;try{if(fields.slice(0,6).some(f=>!f.value.trim()))throw Error('Enter all six position and rotation values.');const v=fields.map(f=>Number(f.value));const changes={name:get('name').value,pos:v.slice(0,3),ypr:v.slice(3,6)};if(fields[6].value.trim())changes.scale=v[6];else if('scale'in current())throw Error('Existing scale cannot be blank.');const next=updatePreview(doc,selected,changes);if(!inBounds(point(next.Objects[selected]),terrain)&&!confirm('Placement is outside terrain bounds. Keep it?'))return;history.push({doc,selected});if(history.length>10)history.shift();doc=next;loadFields();status('Applied. Export to save; undo is available.');}catch(e){status('Edit rejected: '+e.message);}};
+get('undo').onclick=()=>{if(reading||!history.length||!guard())return;const h=history.pop();doc=h.doc;selected=h.selected;loadFields();status('Last edit undone.');};
+get('focus').onclick=()=>{const o=current();if(!o||!inBounds(point(o),terrain)){status('Object outside terrain; cannot center.');return;}const p=point(o);map.setView({zoom:12,ox:p.x/terrain.width-1/24,oy:1-p.z/terrain.height-1/24});};
+map.setTapHandler((p,hit)=>{if(reading)return;if(get('mode').value==='select'){if(hit)select(hit.index);else status('No nearby placement. Zoom in or use the object list.');}else if(current()){fields[0].value=p.x.toFixed(2);fields[2].value=p.z.toFixed(2);dirty=true;status('Proposed X/Z updated. Y unchanged. Select Apply changes to commit.');}});
+get('export').onclick=()=>{if(reading||dirty){status('Apply or discard proposed edits before export.');return;}const url=URL.createObjectURL(new Blob([encodePreview(doc)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='amarok-mapping-preview.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status('Working JSON exported. Original unchanged.');};
+loadFields();status('Sample loaded. Select a placement or import JSON.');get('focus').click();
+</script>
+<footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.4.18</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/community/'}>Modders, mappers & server owners</a><a href={base+'/resources/'}>Planned developer tools</a><a href={base+'/docs/'}>Documentation center</a><a href={base+'/tools/'}>Developer Tools</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
+<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+<script>
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const group = document.querySelector<HTMLElement>('#mobile-navigation');
+const mobile = window.matchMedia('(max-width: 760px)');
+if(toggle && group){
+  const setOpen = (open:boolean) => {toggle.setAttribute('aria-expanded',String(open));group.hidden=mobile.matches&&!open;};
+  const sync = () => {toggle.hidden=!mobile.matches;setOpen(false);};
+  sync();
+  mobile.addEventListener('change',sync);
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  group.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)setOpen(false);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
+}
+</script>
+</body></html>

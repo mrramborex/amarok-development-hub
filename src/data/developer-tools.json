@@ -55,10 +55,12 @@
     "id": "mapping-studio",
     "projectId": "AMS",
     "title": "Mapping Studio",
-    "description": "Composition and placement workflow foundation.",
+    "description": "Experimental, limited 2D placement preview. Evaluate whether a browser companion is useful before full development.",
     "phase": "6F",
-    "status": "planned",
-    "formats": [],
+    "status": "development",
+    "formats": [
+      "JSON"
+    ],
     "localProcessing": true
   },
   {

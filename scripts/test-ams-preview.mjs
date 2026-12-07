@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {parsePreview,samplePreview,updatePreview,encodePreview} from '../src/lib/ams-preview.mjs';
+const a=samplePreview();assert.equal(a.Objects.length,4);assert.deepEqual(parsePreview(encodePreview(a)),a);
+const d=parsePreview('{"meta":{"keep":true},"Objects":[{"name":"CustomAsset","pos":[1,2,3],"ypr":[0,0,0],"custom":42}]}');const n=updatePreview(d,0,{pos:[4,2,6]});assert.equal(n.Objects[0].custom,42);assert.equal(n.meta.keep,true);assert.equal(d.Objects[0].pos[0],1);assert.equal(n.Objects[0].pos[1],2);assert.ok(!('scale' in n.Objects[0]));
+for(const s of ['{}','{"Objects":[{}]}','{"Objects":[],"Objects":[]}','{"Objects":[],"other":1e999}','{"Objects":[{"name":"x","pos":[1,2,3],"ypr":[0,0,0],"scale":0}]}'])assert.throws(()=>parsePreview(s));assert.throws(()=>updatePreview(d,0,{pos:[1,NaN,3]}));assert.throws(()=>updatePreview(d,-1,{}));console.log('Mapping preview core assertions passed');
