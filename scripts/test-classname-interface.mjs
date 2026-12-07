@@ -19,7 +19,7 @@ try{
    const readyPage=async()=>{await l('preview').waitFor({state:'attached'});await page.waitForFunction(()=>!document.querySelector('#cm-preview').disabled);};
    const fixture={version:1,sourceStatus:'test fixture',records:[{id:'dzobj_testapple',name:'Apple',kind:'config',label:'Apple',category:'gear',tags:'red fruit',imageCandidate:'https://samsobjectfinder.com/images/test-apple.png',provenance:'approved-for-display'},{id:'dzobj_testexternal',name:'ExternalTestAsset',kind:'config',label:'External asset',category:'gear',tags:'green fruit',imageCandidate:'https://samsobjectfinder.com/images/test-broken.png',provenance:'approved-for-display'},{id:'dzobj_testmodel',name:'wall.p3d',kind:'raw-model',label:'Wall',category:'structures',tags:'concrete wall',imageCandidate:null}]};
    await page.route('**/classnames/asset-candidates.json',r=>r.fulfill({json:fixture}));
-   const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64');
+   const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAY0lEQVR4nO3PQQ3AIADAQEAhctCEyongcVnSU9DOc/f4s6UDXjWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgff7DAfLiUrgbAAAAAElFTkSuQmCC','base64');
    await page.route('https://samsobjectfinder.com/images/test-apple.png',r=>r.fulfill({contentType:'image/png',body:png}));
    let brokenRequests=0;await page.route('https://samsobjectfinder.com/images/test-broken.png',r=>{brokenRequests++;return r.fulfill({status:404,body:''});});
    await page.goto(url+'?q=AMK_Bunker_Entrance');await readyPage();
@@ -47,7 +47,7 @@ try{
    await tab('gallery');await l('gallery-mode').selectOption('list');
    await l('gallery-query').fill('red fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-count').textContent.startsWith('1 matches'));
    assert.equal(await l('gallery-results').locator('img').count(),0);
-   await l('gallery-mode').selectOption('gallery');await l('gallery-results').getByRole('button',{name:'Enlarge Apple',exact:true}).click();
+   await l('gallery-mode').selectOption('gallery');const appleImage=l('gallery-results').locator('img[alt="Apple representative preview"]');await appleImage.scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const img=document.querySelector('#cm-gallery-results img[alt="Apple representative preview"]');return img?.complete&&img.naturalWidth===64&&img.naturalHeight===64;});await l('gallery-results').getByRole('button',{name:'Enlarge Apple',exact:true}).click();
    assert.ok(await l('asset-dialog').isVisible());await l('asset-plus').click();assert.equal(await l('asset-zoom').innerText(),'125%');await l('asset-reset').click();assert.equal(await l('asset-zoom').innerText(),'100%');await l('asset-close').click();
    await l('gallery-query').fill('green fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('ExternalTestAsset'));
    await l('gallery-results').getByRole('button',{name:'Add favorite',exact:true}).click();
