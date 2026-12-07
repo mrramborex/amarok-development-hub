@@ -1,0 +1,3 @@
+# Phase 6E.2B — Metadata acquisition
+
+Provider API metadata verified: v1 schema 1, generated 2026-10-26, 15653 records, 2132 in-game loot. Actual full schema sampled from upstream static/api/v1/objects.full.json: id, objectName, modelType, imageUrl, searchTags, inGameName, category. Raw P3D entries are not config classnames. Fetch metadata only with bounded responses, strict schema/count and ID uniqueness checks, approved same-origin image candidate paths. No image bytes fetched or rendered; contributor clearance remains pending. Coverage counts compare exact config names against generated vanilla catalog; report source completeness. Failures reported as unavailable, do not break existing tools. Counts pending CI. Eight unit assertions added.
