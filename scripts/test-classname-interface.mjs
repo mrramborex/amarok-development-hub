@@ -15,6 +15,7 @@ try{
    const errors=[];page.on('pageerror',e=>errors.push({page:page.url(),message:e.message}));
    page.on('requestfailed',r=>{if(r.resourceType()==='script')console.log(name+' script request failed: '+r.url()+' '+r.failure()?.errorText);});
    const l=id=>page.locator('#cm-'+id);
+   const tab=async key=>{await page.locator('[data-cm-tab="'+key+'"]').click();assert.equal(await page.locator('[data-cm-tab="'+key+'"]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-cm-workspace]:not([hidden])').count(),1);};
    const readyPage=async()=>{await l('preview').waitFor();await page.waitForFunction(()=>!document.querySelector('#cm-preview').disabled);};
    const fixture={version:1,sourceStatus:'test fixture',records:[{id:'dzobj_testapple',name:'Apple',kind:'config',label:'Apple',category:'gear',tags:'red fruit',imageCandidate:'https://samsobjectfinder.com/images/test-apple.png',provenance:'approved-for-display'},{id:'dzobj_testexternal',name:'ExternalTestAsset',kind:'config',label:'External asset',category:'gear',tags:'green fruit',imageCandidate:'https://samsobjectfinder.com/images/test-broken.png',provenance:'approved-for-display'},{id:'dzobj_testmodel',name:'wall.p3d',kind:'raw-model',label:'Wall',category:'structures',tags:'concrete wall',imageCandidate:null}]};
    await page.route('**/classnames/asset-candidates.json',r=>r.fulfill({json:fixture}));
@@ -27,30 +28,30 @@ try{
    assert.match(await l('detail').innerText(),/user-tested pilot/);
    await l('search').fill('Apple');await l('results').selectOption('Apple');
    await l('favorite').click();await l('pick').click();assert.match(await l('selected-count').innerText(),/1 selected/);
-   await l('collection-name').fill('Test loot');await l('save-collection').click();
-   await l('example').click();await l('preview').click();assert.match(await l('stats').innerText(),/4 valid entries/);assert.match(await l('stats').innerText(),/1 repeated/);
+   await tab('productivity');await l('collection-name').fill('Test loot');await l('save-collection').click();
+   await tab('import');await l('example').click();await l('preview').click();assert.match(await l('stats').innerText(),/4 valid entries/);assert.match(await l('stats').innerText(),/1 repeated/);
    await l('input').fill('CustomTestItem');assert.ok(await l('confirm').isDisabled());
    await l('preview').click();await l('confirm').click();
    await page.reload();await readyPage();await l('search').fill('CustomTestItem');await l('results').selectOption('CustomTestItem');assert.match(await l('detail').innerText(),/Imported: Practice example/);
    await l('search').fill('');await l('view').selectOption('favorites');assert.equal(await l('results').locator('option').count(),1);
-   await l('collections').selectOption('Test loot');await l('load-collection').click();assert.match(await l('selected-count').innerText(),/1 selected/);
+   await tab('productivity');await l('collections').selectOption('Test loot');await l('load-collection').click();assert.match(await l('selected-count').innerText(),/1 selected/);
    for(const fmt of ['txt','json','xml']){
-    await l('export-format').selectOption(fmt);const pending=page.waitForEvent('download');await l('export').click();const d=await pending;const content=await readFile(await d.path(),'utf8');assert.ok(content.includes('Apple'));assert.ok(d.suggestedFilename().endsWith('.'+fmt));
-    await l('file').setInputFiles({name:'roundtrip.'+fmt,mimeType:'text/plain',buffer:Buffer.from(content)});await page.waitForFunction(()=>document.querySelector('#cm-import-status').textContent.includes('File loaded locally'));await l('preview').click();assert.match(await l('stats').innerText(),/1 valid entries/);
+    await tab('productivity');await l('export-format').selectOption(fmt);const pending=page.waitForEvent('download');await l('export').click();const d=await pending;const content=await readFile(await d.path(),'utf8');assert.ok(content.includes('Apple'));assert.ok(d.suggestedFilename().endsWith('.'+fmt));
+    await tab('import');await l('file').setInputFiles({name:'roundtrip.'+fmt,mimeType:'text/plain',buffer:Buffer.from(content)});await page.waitForFunction(()=>document.querySelector('#cm-import-status').textContent.includes('File loaded locally'));await l('preview').click();assert.match(await l('stats').innerText(),/1 valid entries/);
    }
-   const backupPending=page.waitForEvent('download');await l('backup').click();const backup=await backupPending;const bytes=await readFile(await backup.path());await l('clear').click();await l('restore').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:bytes});await page.waitForFunction(()=>document.querySelector('#cm-productivity-status').textContent.includes('Backup restored'));
+   await tab('productivity');const backupPending=page.waitForEvent('download');await l('backup').click();const backup=await backupPending;const bytes=await readFile(await backup.path());await l('clear').click();await l('restore').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:bytes});await page.waitForFunction(()=>document.querySelector('#cm-productivity-status').textContent.includes('Backup restored'));
    await l('manage-source').selectOption('Imported: Practice example');await l('rename').fill('Renamed test');await l('rename-source').click();await l('manage-source').selectOption('Imported: Renamed test');
-   await l('replace-example').click();const original=await l('replace-input').inputValue();await l('replace-preview').click();assert.match(await l('replace-status').innerText(),/1 changes/);assert.ok(await l('replace-export').isDisabled());await l('replace-apply').click();assert.match(await l('replace-input').inputValue(),/name="WaterBottle"/);await l('replace-undo').click();assert.equal(await l('replace-input').inputValue(),original);await l('replace-redo').click();assert.match(await l('replace-input').inputValue(),/WaterBottle/);
+   await tab('replacement');await l('replace-example').click();const original=await l('replace-input').inputValue();await tab('library');await tab('replacement');assert.equal(await l('replace-input').inputValue(),original);await l('replace-preview').click();assert.match(await l('replace-status').innerText(),/1 changes/);assert.ok(await l('replace-export').isDisabled());await l('replace-apply').click();assert.match(await l('replace-input').inputValue(),/name="WaterBottle"/);await l('replace-undo').click();assert.equal(await l('replace-input').inputValue(),original);await l('replace-redo').click();assert.match(await l('replace-input').inputValue(),/WaterBottle/);
    await l('replace-reset').click();assert.equal(await l('replace-input').inputValue(),original);
-   await l('gallery-mode').selectOption('list');
+   await tab('gallery');await l('gallery-mode').selectOption('list');
    await l('gallery-query').fill('red fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-count').textContent.startsWith('1 matches'));
    assert.equal(await l('gallery-results').locator('img').count(),0);
    await l('gallery-mode').selectOption('gallery');await l('gallery-results').getByRole('button',{name:'Enlarge Apple',exact:true}).click();
    assert.ok(await l('asset-dialog').isVisible());await l('asset-plus').click();assert.equal(await l('asset-zoom').innerText(),'125%');await l('asset-reset').click();assert.equal(await l('asset-zoom').innerText(),'100%');await l('asset-close').click();
    await l('gallery-query').fill('green fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('ExternalTestAsset'));
    await l('gallery-results').getByRole('button',{name:'Add favorite',exact:true}).click();
-   await l('view').selectOption('favorites');await l('search').fill('ExternalTestAsset');await l('results').selectOption('ExternalTestAsset');assert.match(await l('detail').innerText(),/Saved external/);
-   await l('gallery-results').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('Image unavailable'));
+   await tab('library');await l('view').selectOption('favorites');await l('search').fill('ExternalTestAsset');await l('results').selectOption('ExternalTestAsset');assert.match(await l('detail').innerText(),/Saved external/);
+   await tab('gallery');await l('gallery-results').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('Image unavailable'));
    const before=brokenRequests;await l('gallery-mode').selectOption('list');await l('gallery-mode').selectOption('gallery');assert.equal(await l('gallery-results').locator('img').count(),0);assert.equal(brokenRequests,before);
    await l('gallery-kind').selectOption('raw-model');await l('gallery-query').fill('concrete wall');await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('wall.p3d'));assert.equal(await l('gallery-results').getByRole('button',{name:'Copy classname',exact:true}).count(),0);
    await l('gallery-kind').selectOption('config');await l('gallery-query').fill('red fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('Apple'));
