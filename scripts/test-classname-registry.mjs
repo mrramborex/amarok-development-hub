@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {buildRegistry,lookupClassname,registryDiagnostics,parseClassnameText,checkClassname} from '../src/lib/classname-registry.mjs';
+const input=parseClassnameText('# comment\nApple\nApple\napple\nLand_Test\nbad name\n','local');
+assert.equal(input.records.length,4);assert.equal(input.issues[0].line,6);
+const r=buildRegistry([...input.records,{name:'Apple',sourceId:'second'}]);
+assert.equal(lookupClassname(r,'Apple').status,'exact');
+assert.equal(lookupClassname(r,'APPLE').status,'case-variant');
+assert.equal(lookupClassname(r,'Unknown').status,'not-in-reference');
+assert.equal(lookupClassname(r,'bad name').status,'invalid-format');
+assert.equal(registryDiagnostics(r).duplicates.length,1);
+assert.equal(registryDiagnostics(r).sourceOverlaps.length,1);
+assert.equal(registryDiagnostics(r).caseVariants.length,1);
+assert.equal(checkClassname('AMK_Platform_Concrete_'),'');
+assert.throws(()=>buildRegistry([{name:'Apple'}]));
+console.log('Classname foundation: 11 assertions passed');

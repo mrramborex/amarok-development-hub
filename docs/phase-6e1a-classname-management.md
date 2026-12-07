@@ -1,0 +1,10 @@
+# Phase 6E.1A — Classname Management foundation
+Approved 2026-12-07: all 28 features. Baseline Globals Test 36 56/56; workflows 86/83/56 passed.
+## Architecture
+Registry entries retain exact spelling, source ID, category and kind. Exact matches, case variants, duplicates within a source, overlaps across sources and missing reference matches are separate concepts. A missing match is NOT proof of invalid DayZ classname. Syntax checks use conservative identifier rules; unusual source entries must be reported, not silently corrected. No inferred mod dependencies without explicit source evidence. Economy references are not a complete CfgVehicles or mapping inventory.
+## Approved scope
+1 searchable library; 2 vanilla references; 3 mod imports; 4 XML extraction; 5 JSON/TXT imports; 6 duplicates; 7 case mismatch; 8 unrecognized references; 9 categories; 10 dependency provenance; 11 comparison; 12 missing references; 13 replacement; 14 bulk preview; 15 favorites; 16 copy; 17 collections; 18 export; 19 existing editor integration; 20 mapping support; 21 Amarok assets; 22 compatibility assistance; 23 undo/redo; 24 local privacy; 25 mobile; 26 regression; 27 beginner explanations; 28 mistake prevention.
+## Proposed stages
+1A isolated registry foundation; 1B official reference acquisition and coverage audit; 1C structured imports and diagnostics; 1D website search and comparison; 1E collections/copy/export; 1F safe replacement previews and history; 1G editor and mapping integration; 1H regression and user acceptance.
+Use pinned official references with documented coverage, user-supplied mod catalogs, explicit source labels. No scraped or invented classname data. XML extraction is schema-aware, replacement modifies only supported attribute/element targets, with preview and explicit apply. All user files browser-local. Permanent universal usability gate applies.
+Foundation limits: 5 MiB text import, 100000 records, 255 character identifier policy. These are tool limits, not DayZ engine limits. No route or production reference catalog yet.
