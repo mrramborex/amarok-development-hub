@@ -1,0 +1,650 @@
+{
+  "version": 1,
+  "project": "AMS",
+  "approvedOn": "2026-12-07",
+  "approvedCount": 100,
+  "excludedCount": 0,
+  "additionalInstructions": "None",
+  "groups": [
+    {
+      "category": "Workspace and project management",
+      "features": [
+        {
+          "id": "AMS-001",
+          "title": "Dedicated Mapping Studio workspace",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-002",
+          "title": "Large interactive mapping area",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-003",
+          "title": "Responsive workspace navigation",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-004",
+          "title": "Custom mapping project files",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-005",
+          "title": "Multiple project management",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-006",
+          "title": "Project naming and descriptions",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-007",
+          "title": "Local project autosave",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-008",
+          "title": "Automatic project backups",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-009",
+          "title": "Project recovery and restoration",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-010",
+          "title": "Undo and redo history",
+          "approval": "approved",
+          "implementation": "planned"
+        }
+      ]
+    },
+    {
+      "category": "File imports and compatibility",
+      "features": [
+        {
+          "id": "AMS-011",
+          "title": "Object Spawner JSON imports",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-012",
+          "title": "Native DZE compatibility investigation",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-013",
+          "title": "Mapgrouppos XML inspection",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-014",
+          "title": "Multiple placement file imports",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-015",
+          "title": "Drag-and-drop file loading",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-016",
+          "title": "Import preview and object counts",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-017",
+          "title": "Invalid coordinate detection",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-018",
+          "title": "Duplicate placement detection",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-019",
+          "title": "Missing classname diagnostics",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-020",
+          "title": "Preserve original files and unsupported properties",
+          "approval": "approved",
+          "implementation": "planned"
+        }
+      ]
+    },
+    {
+      "category": "Terrain and map controls",
+      "features": [
+        {
+          "id": "AMS-021",
+          "title": "Chernarus terrain support",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-022",
+          "title": "Livonia terrain support",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-023",
+          "title": "Sakhal terrain support",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-024",
+          "title": "Nasdara terrain support",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-025",
+          "title": "Terrain selection",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-026",
+          "title": "Interactive map zoom and pan",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-027",
+          "title": "Fullscreen mapping view",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-028",
+          "title": "Live world coordinates",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-029",
+          "title": "Coordinate grid overlay",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-030",
+          "title": "Location labels",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-031",
+          "title": "Go-to-coordinate navigation",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-032",
+          "title": "Distance measurement",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-033",
+          "title": "Saved map views",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-034",
+          "title": "Map annotations and bookmarks",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-035",
+          "title": "Terrain image layer controls",
+          "approval": "approved",
+          "implementation": "planned"
+        }
+      ]
+    },
+    {
+      "category": "Object placement tools",
+      "features": [
+        {
+          "id": "AMS-036",
+          "title": "Display imported placements on the map",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-037",
+          "title": "Select individual objects",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-038",
+          "title": "Multi-object selection",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-039",
+          "title": "Object inspector panel",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-040",
+          "title": "Manual XYZ position editing",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-041",
+          "title": "Manual yaw, pitch and roll editing",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-042",
+          "title": "Object scale editing",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-043",
+          "title": "Direct map placement",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-044",
+          "title": "Drag objects across map",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-045",
+          "title": "Duplicate selected placements",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-046",
+          "title": "Delete selected placements with undo",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-047",
+          "title": "Copy and paste placements",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-048",
+          "title": "Bulk positional offsets",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-049",
+          "title": "Bulk rotation adjustments",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-050",
+          "title": "Bulk classname replacement",
+          "approval": "approved",
+          "implementation": "planned"
+        }
+      ]
+    },
+    {
+      "category": "Asset integration",
+      "features": [
+        {
+          "id": "AMS-051",
+          "title": "Integrated classname search",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-052",
+          "title": "Static asset preview panel",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-053",
+          "title": "Visual asset browser integration",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-054",
+          "title": "Vanilla reference filtering",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-055",
+          "title": "Custom mod classname support",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-056",
+          "title": "Favorites integration",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-057",
+          "title": "Reusable asset palettes",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-058",
+          "title": "Source and dependency indicators",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-059",
+          "title": "Raw model reference distinction",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-060",
+          "title": "One-click classname copying",
+          "approval": "approved",
+          "implementation": "planned"
+        }
+      ]
+    },
+    {
+      "category": "Advanced mapping productivity",
+      "features": [
+        {
+          "id": "AMS-061",
+          "title": "Object grouping",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-062",
+          "title": "Custom group naming",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-063",
+          "title": "Placement layers",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-064",
+          "title": "Layer visibility controls",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-065",
+          "title": "Layer locking",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-066",
+          "title": "Object visibility controls",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-067",
+          "title": "Object locking",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-068",
+          "title": "Placement search and filtering",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-069",
+          "title": "Selection by classname",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-070",
+          "title": "Selection by area",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-071",
+          "title": "Object alignment tools",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-072",
+          "title": "Grid snapping",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-073",
+          "title": "Equal spacing tools",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-074",
+          "title": "Linear object arrays",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-075",
+          "title": "Circular object arrays",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-076",
+          "title": "Composition pivot controls",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-077",
+          "title": "Move entire mapping compositions",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-078",
+          "title": "Rotate entire mapping compositions",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-079",
+          "title": "Coordinate precision controls",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-080",
+          "title": "Height preservation and explicit height offsets",
+          "approval": "approved",
+          "implementation": "planned"
+        }
+      ]
+    },
+    {
+      "category": "Export and deployment preparation",
+      "features": [
+        {
+          "id": "AMS-081",
+          "title": "Object Spawner JSON export",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-082",
+          "title": "Export selected objects only",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-083",
+          "title": "Export complete mapping project",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-084",
+          "title": "Export validation and diagnostics",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-085",
+          "title": "Placement count summary",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-086",
+          "title": "Dependency reference report",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-087",
+          "title": "Original versus modified comparison",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-088",
+          "title": "Server configuration guidance",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-089",
+          "title": "Reusable project backups",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-090",
+          "title": "Human-readable mapping reports",
+          "approval": "approved",
+          "implementation": "planned"
+        }
+      ]
+    },
+    {
+      "category": "Quality, performance and automation",
+      "features": [
+        {
+          "id": "AMS-091",
+          "title": "Large placement file performance safeguards",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-092",
+          "title": "Mobile-friendly inspection and planning",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-093",
+          "title": "Clear validation messages",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-094",
+          "title": "Non-destructive editing safeguards",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-095",
+          "title": "Explicit confirmation for destructive operations",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-096",
+          "title": "Automated format regression tests",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-097",
+          "title": "Automated browser interface tests",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-098",
+          "title": "Preflight validation before development commits",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-099",
+          "title": "Permanent compatibility documentation",
+          "approval": "approved",
+          "implementation": "planned"
+        },
+        {
+          "id": "AMS-100",
+          "title": "DayZ Editor round-trip acceptance testing",
+          "approval": "approved",
+          "implementation": "planned"
+        }
+      ]
+    }
+  ]
+}
