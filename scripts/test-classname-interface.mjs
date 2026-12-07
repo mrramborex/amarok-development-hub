@@ -52,10 +52,23 @@ try{
    await l('gallery-results').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('Image unavailable'));
    const before=brokenRequests;await l('gallery-mode').selectOption('list');await l('gallery-mode').selectOption('gallery');assert.equal(await l('gallery-results').locator('img').count(),0);assert.equal(brokenRequests,before);
    await l('gallery-kind').selectOption('raw-model');await l('gallery-query').fill('concrete wall');await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('wall.p3d'));assert.equal(await l('gallery-results').getByRole('button',{name:'Copy classname',exact:true}).count(),0);
+   await l('gallery-kind').selectOption('config');await l('gallery-query').fill('red fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('Apple'));
+   await l('gallery-source').selectOption('official');assert.match(await l('gallery-count').innerText(),/^1 matches/);
+   await l('gallery-source').selectOption('external');assert.match(await l('gallery-count').innerText(),/^0 matches/);
+   await l('gallery-source').selectOption('');await l('gallery-availability').selectOption('missing');assert.match(await l('gallery-count').innerText(),/^0 matches/);
+   await l('gallery-availability').selectOption('all');
    const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body, body *')].map(e=>({tag:e.tagName,id:e.id,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width,scroll:e.scrollWidth,client:e.clientWidth})).filter(e=>(e.right>innerWidth+2||e.scroll>e.client+2)&&e.width>0).slice(0,20)}));assert.ok(layout.scroll<=layout.width+2,'mobile overflow: '+JSON.stringify(layout));
    assert.deepEqual(errors,[]);
    for(const route of ['types-editor','events-editor','spawnable-editor','configuration-workshop','economy']){await page.goto('http://127.0.0.1:4328/tools/'+route+'/');const link=page.getByRole('link',{name:'Open Classname Management (new tab) ↗',exact:true});assert.equal(await link.getAttribute('target'),'_blank');assert.match(await link.getAttribute('href'),/\/tools\/classnames\//);}
-   console.log(name+': Classname interface acceptance assertions passed');
+   await page.unroute('**/classnames/asset-candidates.json');
+   await page.route('**/classnames/asset-candidates.json',r=>r.fulfill({status:503,body:'Unavailable'}));
+   await page.goto(url+'?q=Apple');await readyPage();
+   await page.waitForFunction(()=>document.querySelector('#cm-gallery-count').textContent.includes('unavailable'));
+   assert.equal(await l('results').inputValue(),'Apple');
+   assert.ok(!(await l('copy').isDisabled()));
+   assert.match(await l('asset-status').innerText(),/unavailable/);
+   assert.deepEqual(errors,[]);
+   console.log(name+': Classname and Asset Viewer interface acceptance assertions passed');
   }finally{await browser.close();}
  }
 }finally{server.kill();}
