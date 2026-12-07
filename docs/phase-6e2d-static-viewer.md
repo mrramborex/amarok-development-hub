@@ -1,0 +1,3 @@
+# Phase 6E.2D — Static asset viewer
+
+Integrated selected-name metadata panel, exact matching, missing/ambiguous/unavailable states, lazy static image, enlarged modal, fullscreen where supported, 100–400% zoom, pointer and native touch scrolling, reset and image error handling. Provider link retained. Display permission gate defaults closed: current provider records remain metadata-only; actual images not yet enabled. No additional angles or 3D. Six permission/URL unit assertions added; actual image UI tests pending approved fixtures. WebKit regression 67 identified native export select intrinsic overflow (380px content in 328px control); shortened XML label and moved explanation below. Original overflow assertion unchanged. CI verification pending.
