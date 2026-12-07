@@ -8,7 +8,7 @@ export function normalizeAssets(meta,rows){
   ids.add(row.id);
   let image=null;
   if(row.imageUrl){try{const u=new URL(row.imageUrl);if(u.origin!==provider||u.username||u.password||u.search||u.hash||!u.pathname.startsWith('/images/')||!/\.(jpg|jpeg|png|webp)$/i.test(u.pathname))throw Error('Unapproved image path');image=u.href;}catch{rejectedImages++;}}
-  records.push({id:row.id,name:row.objectName,kind:row.modelType==='Config'&&!checkClassname(row.objectName)?'config':row.modelType==='Raw P3D'?'raw-model':'other',label:typeof row.inGameName==='string'?row.inGameName.slice(0,200):'',category:typeof row.category==='string'?row.category.slice(0,100):'',tags:typeof row.searchTags==='string'?row.searchTags.slice(0,1000):'',imageCandidate:image,provenance:'provider-reuse-statement; contributor clearance pending'});
+  records.push({id:row.id,name:row.objectName,kind:row.modelType==='Config'&&!checkClassname(row.objectName)?'config':row.modelType==='Raw P3D'?'raw-model':'other',label:typeof row.inGameName==='string'?row.inGameName.slice(0,200):'',category:typeof row.category==='string'?row.category.slice(0,100):'',tags:typeof row.searchTags==='string'?row.searchTags.slice(0,1000):'',imageCandidate:image,provenance:'approved-for-display'});
  }
  return {records,rejectedImages};
 }

@@ -8,7 +8,7 @@ try{
  const normalized=normalizeAssets(meta,rows);
  const vanilla=JSON.parse(await readFile(new URL('vanilla.json',out),'utf8'));
  const stats=coverage(normalized.records,vanilla.records);
- const result={version:1,provider,generatedAt:meta.generatedAt,sourceStatus:'metadata-only; image display not approved',officialSourcesVerified:vanilla.report.filter(r=>r.status==='verified').length,stats,rejectedImages:normalized.rejectedImages,records:normalized.records};
+ const result={version:1,provider,generatedAt:meta.generatedAt,sourceStatus:'image display approved by project owner; provider attribution required',officialSourcesVerified:vanilla.report.filter(r=>r.status==='verified').length,stats,rejectedImages:normalized.rejectedImages,records:normalized.records};
  const file=new URL('asset-candidates.json',out),temp=new URL('asset-candidates.tmp',out);
  await writeFile(temp,JSON.stringify(result));await rename(temp,file);
  console.log('Asset catalog audit: '+JSON.stringify({...stats,rejectedImages:normalized.rejectedImages,officialSourcesVerified:result.officialSourcesVerified}));
