@@ -19,7 +19,13 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary"/>
 <script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
-</head>
+<style is:inline>
+main[data-catalog] .tool-workspace{grid-template-columns:minmax(0,1fr);min-width:0;overflow-wrap:anywhere}
+main[data-catalog] .tool-workspace>*{min-width:0;max-width:100%;box-sizing:border-box}
+main[data-catalog] .tool-workspace select,main[data-catalog] .tool-workspace input,main[data-catalog] .tool-workspace textarea{min-width:0;max-width:100%;box-sizing:border-box}
+main[data-catalog] .tool-workspace .actions>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+main[data-catalog] .tool-workspace pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
