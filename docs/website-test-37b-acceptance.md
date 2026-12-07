@@ -1,0 +1,3 @@
+# Website Test 37B — navigation acceptance and refinement
+
+User confirmed 14/14 PASS, no failures. Requested more defined and larger workspace buttons; requested all-pass button in future chat checklists. Phase 6E.2H.4: 76px minimum button height, centered text, inline icons, stronger selected treatment, spacing and keyboard focus. Build 103 and preview 100 passed. Regression 72 failed waiting for hidden import preview control; use attached state plus existing enabled assertion, preserve all tests, add touch target size checks. New workflows and focused visual acceptance pending. No production merge, no custom images.

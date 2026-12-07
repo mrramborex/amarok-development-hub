@@ -16,13 +16,14 @@ try{
    page.on('requestfailed',r=>{if(r.resourceType()==='script')console.log(name+' script request failed: '+r.url()+' '+r.failure()?.errorText);});
    const l=id=>page.locator('#cm-'+id);
    const tab=async key=>{await page.locator('[data-cm-tab="'+key+'"]').click();assert.equal(await page.locator('[data-cm-tab="'+key+'"]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-cm-workspace]:not([hidden])').count(),1);};
-   const readyPage=async()=>{await l('preview').waitFor();await page.waitForFunction(()=>!document.querySelector('#cm-preview').disabled);};
+   const readyPage=async()=>{await l('preview').waitFor({state:'attached'});await page.waitForFunction(()=>!document.querySelector('#cm-preview').disabled);};
    const fixture={version:1,sourceStatus:'test fixture',records:[{id:'dzobj_testapple',name:'Apple',kind:'config',label:'Apple',category:'gear',tags:'red fruit',imageCandidate:'https://samsobjectfinder.com/images/test-apple.png',provenance:'approved-for-display'},{id:'dzobj_testexternal',name:'ExternalTestAsset',kind:'config',label:'External asset',category:'gear',tags:'green fruit',imageCandidate:'https://samsobjectfinder.com/images/test-broken.png',provenance:'approved-for-display'},{id:'dzobj_testmodel',name:'wall.p3d',kind:'raw-model',label:'Wall',category:'structures',tags:'concrete wall',imageCandidate:null}]};
    await page.route('**/classnames/asset-candidates.json',r=>r.fulfill({json:fixture}));
    const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64');
    await page.route('https://samsobjectfinder.com/images/test-apple.png',r=>r.fulfill({contentType:'image/png',body:png}));
    let brokenRequests=0;await page.route('https://samsobjectfinder.com/images/test-broken.png',r=>{brokenRequests++;return r.fulfill({status:404,body:''});});
    await page.goto(url+'?q=AMK_Bunker_Entrance');await readyPage();
+   assert.equal(await page.locator('[data-cm-workspace]:not([hidden])').count(),1);for(const b of await page.locator('[data-cm-tab]').all()){const rect=await b.boundingBox();assert.ok(rect&&rect.height>=76&&rect.width>=44,'Workspace touch target too small');}
    assert.match(await l('status').innerText(),/8\/8 official sources/);
    assert.equal(await l('results').inputValue(),'AMK_Bunker_Entrance');
    assert.match(await l('detail').innerText(),/user-tested pilot/);
