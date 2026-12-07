@@ -44,12 +44,21 @@ for(const [id,folder,size] of [['enoch','Enoch',12800],['sakhal','Sakhal',15360]
    const require=createRequire(import.meta.url);
    const astroRequire=createRequire(require.resolve('astro/package.json'));
    const sharp=astroRequire('sharp');
-   const edge=Math.min(w,4096);
-   png=await sharp(png,{limitInputPixels:16384*16384,failOn:'warning'})
-    .resize(edge,edge,{fit:'inside',withoutEnlargement:true})
-    .png({compressionLevel:9}).toBuffer();
-   if(png.length>32*1024*1024||png.readUInt32BE(16)!==edge||png.readUInt32BE(20)!==edge)throw Error('optimized image exceeds delivery limits or dimensions mismatch');
-   console.log(id+' optimized '+source.width+'x'+source.height+' ('+source.bytes+' bytes) to '+edge+'x'+edge+' ('+png.length+' bytes)');
+   const original=png;
+   const edges=[...new Set([4096,3072,2048,1536,1024].map(edge=>Math.min(w,edge)))];
+   let accepted;
+   for(const edge of edges){
+    const {data,info}=await sharp(original,{limitInputPixels:16384*16384,failOn:'warning'})
+     .resize(edge,edge,{fit:'inside',withoutEnlargement:true})
+     .png({compressionLevel:9}).toBuffer({resolveWithObject:true});
+    const valid=data.length>=33&&data.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&data.toString('ascii',12,16)==='IHDR'&&data.readUInt32BE(16)===edge&&data.readUInt32BE(20)===edge&&info.width===edge&&info.height===edge;
+    console.log(id+' optimization candidate '+edge+'x'+edge+': '+data.length+' bytes; decoded '+info.width+'x'+info.height+'; valid='+valid);
+    if(!valid)throw Error('optimized PNG format or dimensions mismatch at '+edge);
+    if(data.length<=32*1024*1024){accepted=data;break;}
+   }
+   if(!accepted)throw Error('all optimized resolutions exceed 32 MiB delivery limit');
+   png=accepted;
+   console.log(id+' optimized '+source.width+'x'+source.height+' ('+source.bytes+' bytes) to '+png.readUInt32BE(16)+'x'+png.readUInt32BE(20)+' ('+png.length+' bytes)');
   }
   const hash=createHash('sha256').update(png).digest('hex');
   await mkdir(out,{recursive:true});await writeFile(dest,png);
