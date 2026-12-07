@@ -12,3 +12,7 @@ Website Test 27B reported 28/28 PASS. Original build 46 and deployment 43 failed
 
 ## Phase 6D.4B
 V0.4.16 corrective verification complete: build 47, deploy 44, browser 17 passed, 315 browser assertions and 20 management assertions. V0.4.17 bulk editing targets seven categories of existing numeric attributes only. Fixed range 0–1; relative range −100% to +10000%, six decimal rounding; out-of-range proposals rejected. Missing targets counted per parent, invalid existing fields counted per field. Explicit preview, confirmation, stale-check before mutation. Sliders and preset adjustment buttons are synchronized with the text value. No preset, marker, classname, or structural bulk changes. Fourteen new browser assertions per engine configured. Standalone Test 27 remains unconfirmed.
+
+
+## Universal usability acceptance gate (Phase 6D.6D)
+User requirement: every new website feature must be easy to use, difficult to misuse, easy to understand, and a meaningful quality-of-life improvement. Provide clear task order, plain-language explanations alongside technical names, units and reference values, sensible controls, visible validation, explicit application, reversible or recoverable changes, accessible feedback, responsive layouts, and safe handling of unknown data. Avoid unnecessary clicks and arbitrary sliders. Test realistic beginner mistakes and common workflows; distinguish implementation from verified acceptance. Apply to all future website features, not only XML editors.
