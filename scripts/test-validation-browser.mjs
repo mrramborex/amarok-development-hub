@@ -9,11 +9,12 @@ const spawn=await readFile(new URL('../src/lib/spawnable-editor.mjs',import.meta
 const visuals=await readFile(new URL('../src/lib/editor-visuals.mjs',import.meta.url),'utf8');
 const utility=await readFile(new URL('../src/lib/utility-visuals.mjs',import.meta.url),'utf8');
 const positionSource=await readFile(new URL('../src/lib/positions-editor.mjs',import.meta.url),'utf8');
+const globalsSource=await readFile(new URL('../src/lib/globals-editor.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility,positionSource})=>{
+  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
    const utilityUrl=URL.createObjectURL(new Blob([utility],{type:'text/javascript'}));
@@ -96,7 +97,51 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
     let rootP=false;try{openPositions('<events/>');}catch{rootP=true;}
     const transformP=plotTransform([{x:100,z:100},{x:200,z:200}]),p1=transformP.project({x:100,z:100}),p2=transformP.project({x:200,z:200});
     const posChecks=[['position groups',eventGroups(pd).length,1],['positions count',pp.length,3],['horizontal distance',distanceP,5],['overlap warning',warnP,1],['invalid angle atomic rejection',invalidP&&unchangedP==='100',true],['position edit count',countP,2],['decimal coordinate retained',positionSnapshot(pp[0]).x,'110.25'],['negative angle retained',positionSnapshot(pp[0]).a,'-45'],['missing elevation rejected',missingP,true],['existing elevation preserved',positionSnapshot(pp[1]).y,'12'],['wrong root rejected',rootP,true],['plot north up east right',p2.x>p1.x&&p2.y<p1.y,true],['group and custom attributes preserved',serializePositions(pd).includes('group="Keep"')&&serializePositions(pd).includes('custom="keep"'),true],['position XML valid',validateText(serializePositions(pd),'xml',browserXML).status,'valid']];
-    return [...posChecks,...sbChecks,...utilityChecks,...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
+    const globalsUrl=URL.createObjectURL(new Blob([globalsSource.replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
+    const globalChecks=[];
+    try{
+     const {reference,checkGlobal,openGlobals,globalEntries,applyGlobals,serializeGlobals}=await import(globalsUrl);
+     const check=(label,actual,expected=true)=>globalChecks.push(['globals '+label,actual,expected]);
+     const rejects=fn=>{try{fn();return false;}catch{return true;}};
+     check('reference count',reference.length,30);
+     check('unique reference names',new Set(reference.map(r=>r.name)).size,30);
+     check('all reference defaults valid',reference.every(r=>!checkGlobal(r.type,r.value)));
+     check('malformed XML rejected',rejects(()=>openGlobals('<variables>')));
+     check('wrong root rejected',rejects(()=>openGlobals('<types/>')));
+     check('namespaced root rejected',rejects(()=>openGlobals('<variables xmlns="urn:test"/>')));
+     check('DTD rejected',rejects(()=>openGlobals('<!DOCTYPE variables><variables/>')));
+     check('empty rejected',rejects(()=>openGlobals('')));
+     check('integer minimum accepted',checkGlobal('0','-2147483648'),'');
+     check('integer maximum accepted',checkGlobal('0','2147483647'),'');
+     check('integer overflow rejected',!!checkGlobal('0','2147483648'));
+     check('fractional integer rejected',!!checkGlobal('0','1.5'));
+     check('finite decimal accepted',checkGlobal('1','0.82'),'');
+     check('infinite decimal rejected',!!checkGlobal('1','1e999'));
+     check('unknown type rejected',!!checkGlobal('2','abc'));
+     const gd=openGlobals('<variables><!--keep--><var name="AnimalMaxCount" type="0" value="200" custom="keep"/><var name="LootDamageMax" type="1" value="0.82"/><var name="CustomMod" type="2" value="abc"/><var name="TimeLogin" type="0" value="15"/><var name="TimeLogin" type="0" value="20"/><var name="FoodDecay" type="1" value="1"/><var name="ZombieMaxCount" type="0" value="1000"><custom/></var><var name="TimeLogout" type="0"/><custom>keep</custom></variables>');
+     const ge=globalEntries(gd),change=(index,after)=>({index,name:ge[index].name,before:ge[index].value,after});
+     check('entry count',ge.length,8);
+     check('known editable',ge[0].editable);
+     check('unknown read only',!ge[2].editable);
+     check('duplicate read only',!ge[3].editable&&!ge[4].editable);
+     check('mismatched type read only',!ge[5].editable);
+     check('complex read only',!ge[6].editable);
+     check('missing value read only',!ge[7].editable);
+     check('invalid batch rejected',rejects(()=>applyGlobals(gd,[change(0,'300'),change(1,'1.1')])));
+     check('atomic rejection',globalEntries(gd)[0].value,'200');
+     check('duplicate change rejected',rejects(()=>applyGlobals(gd,[change(0,'300'),change(0,'400')])));
+     check('custom mutation rejected',rejects(()=>applyGlobals(gd,[change(2,'new')])));
+     check('valid edit count',applyGlobals(gd,[change(0,'300'),change(1,'0.5')]),2);
+     check('updated integer',globalEntries(gd)[0].value,'300');
+     check('updated decimal',globalEntries(gd)[1].value,'0.5');
+     check('stale edit rejected',rejects(()=>applyGlobals(gd,[change(0,'400')])));
+     const gx=serializeGlobals(gd);
+     check('unknown content preserved',gx.includes('name="CustomMod" type="2" value="abc"')&&gx.includes('<custom>keep</custom>'));
+     check('comment and attributes preserved',gx.includes('<!--keep-->')&&gx.includes('custom="keep"'));
+     check('serialized XML reload',globalEntries(openGlobals(gx)).length,8);
+     check('no-op edit',applyGlobals(gd,[{index:0,name:'AnimalMaxCount',before:'300',after:'300'}]),0);
+    }finally{URL.revokeObjectURL(globalsUrl);}
+    return [...globalChecks,...posChecks,...sbChecks,...utilityChecks,...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],
@@ -109,7 +154,7 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
    }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);URL.revokeObjectURL(positionUrl);URL.revokeObjectURL(visualUrl);URL.revokeObjectURL(utilityUrl);}
-  },{source,icons,types,events,spawn,visuals,utility,positionSource});
+  },{source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}
