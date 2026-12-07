@@ -1,9 +1,0 @@
-import {validateText} from './validation.mjs';
-export const maxObjects=1000;
-const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
-const vec=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
-export function validatePlacement(v){if(!object(v)||typeof v.name!=='string'||!v.name.trim()||v.name.length>512||!vec(v.pos)||!vec(v.ypr)||('scale'in v&&(!Number.isFinite(v.scale)||v.scale<=0)))throw Error('Expected a name, finite XYZ and YPR arrays, and positive scale if supplied.');return v;}
-export function parsePreview(text){const r=validateText(text,'json');if(r.status!=='valid')throw Error(r.diagnostics[0]?.message||'Invalid JSON.');const d=JSON.parse(text);if(!object(d)||!Array.isArray(d.Objects)||d.Objects.length>maxObjects)throw Error('Expected Object Spawner JSON with Objects array (maximum 1000 placements).');d.Objects.forEach((v,i)=>{try{validatePlacement(v)}catch(e){throw Error('Placement '+(i+1)+': '+e.message)}});const finite=v=>{if(typeof v==='number'&&!Number.isFinite(v))throw Error('Nonfinite JSON number.');if(v&&typeof v==='object')Object.values(v).forEach(finite);};finite(d);return d;}
-export function samplePreview(){return {Objects:[{name:'AMK_Platform_Concrete_',pos:[7500,120,7500],ypr:[0,0,0],scale:1},{name:'AMK_Island_Gravel_',pos:[7600,120,7500],ypr:[90,0,0],scale:1},{name:'AMK_Bunker_Entrance',pos:[7500,120,7600],ypr:[180,0,0],scale:1},{name:'AMK_Bunker_DoorWall',pos:[7600,120,7600],ypr:[0,0,0],scale:1}]};}
-export function updatePreview(doc,i,changes){if(!Number.isInteger(i)||i<0||i>=doc.Objects.length)throw Error('Select a placement.');const next=structuredClone(doc);next.Objects[i]={...next.Objects[i],...changes};validatePlacement(next.Objects[i]);return next;}
-export function encodePreview(doc){return JSON.stringify(doc,null,2)+'\n';}

@@ -52,18 +52,6 @@
     "localProcessing": true
   },
   {
-    "id": "mapping-studio",
-    "projectId": "AMS",
-    "title": "Mapping Studio",
-    "description": "Experimental, limited 2D placement preview. Evaluate whether a browser companion is useful before full development.",
-    "phase": "6F",
-    "status": "development",
-    "formats": [
-      "JSON"
-    ],
-    "localProcessing": true
-  },
-  {
     "id": "composition-manager",
     "projectId": "AMS",
     "title": "Composition Management",
