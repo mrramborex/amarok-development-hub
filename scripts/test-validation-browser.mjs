@@ -10,11 +10,13 @@ const visuals=await readFile(new URL('../src/lib/editor-visuals.mjs',import.meta
 const utility=await readFile(new URL('../src/lib/utility-visuals.mjs',import.meta.url),'utf8');
 const positionSource=await readFile(new URL('../src/lib/positions-editor.mjs',import.meta.url),'utf8');
 const globalsSource=await readFile(new URL('../src/lib/globals-editor.mjs',import.meta.url),'utf8');
+const classnameRegistry=await readFile(new URL('../src/lib/classname-registry.mjs',import.meta.url),'utf8');
+const classnameImport=await readFile(new URL('../src/lib/classname-import.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource})=>{
+  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource,classnameRegistry,classnameImport})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
    const utilityUrl=URL.createObjectURL(new Blob([utility],{type:'text/javascript'}));
@@ -141,7 +143,34 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      check('serialized XML reload',globalEntries(openGlobals(gx)).length,8);
      check('no-op edit',applyGlobals(gd,[{index:0,name:'AnimalMaxCount',before:'300',after:'300'}]),0);
     }finally{URL.revokeObjectURL(globalsUrl);}
-    return [...globalChecks,...posChecks,...sbChecks,...utilityChecks,...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
+    const registryUrl=URL.createObjectURL(new Blob([classnameRegistry],{type:'text/javascript'}));
+    const importUrl=URL.createObjectURL(new Blob([classnameImport.replace("'./classname-registry.mjs'",JSON.stringify(registryUrl)).replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
+    const classnameChecks=[];
+    try{
+     const {buildRegistry}=await import(registryUrl),{previewImport,diagnoseImport,detectFormat}=await import(importUrl);
+     const check=(label,actual,expected)=>classnameChecks.push(['classname '+label,actual,expected]);
+     const rejects=fn=>{try{fn();return false;}catch{return true;}};
+     const registry=buildRegistry([{name:'Apple',sourceId:'vanilla'}]);
+     const txt=previewImport('Apple\napple\nApple\nCustomThing\nbad name','mod');
+     const d=diagnoseImport(txt,registry);
+     check('TXT auto format',txt.format,'txt');check('TXT valid rows',txt.records.length,4);check('TXT invalid rows',txt.issues.length,1);
+     check('exact matches',d.exact,2);check('case mismatch',d.caseVariants,1);check('duplicate',d.duplicates,1);check('unknown',d.unrecognized,1);check('provenance',d.rows[0].sources[0],'vanilla');
+     check('JSON array',previewImport('["Apple",{"name":"Pear"}]','mod').records.length,2);
+     check('JSON wrapper',previewImport('{"classnames":["Apple"]}','mod').records.length,1);
+     check('JSON unsupported shape',rejects(()=>previewImport('{"name":"Apple"}','mod')),true);
+     check('JSON duplicate properties rejected',rejects(()=>previewImport('{"classnames":[],"classnames":["Apple"]}','mod')),true);
+     check('JSON malformed',rejects(()=>previewImport('[bad]','mod')),true);
+     check('types only named entries',previewImport('<types><type name="Apple"><category name="food"/></type></types>','mod').records.length,1);
+     check('event children only',previewImport('<events><event name="NotClass"><children><child type="Apple"/></children></event></events>','mod').records[0].name,'Apple');
+     check('spawnables',previewImport('<spawnabletypes><type name="Car"><attachments><item name="Battery"/></attachments><cargo><item name="Apple"/></cargo></type></spawnabletypes>','mod').records.length,3);
+     check('map groups',previewImport('<prototype><group name="Land_Test"/></prototype>','mod').records[0].kind,'map-group');
+     check('wrong root',rejects(()=>previewImport('<variables/>','mod')),true);
+     check('malformed XML',rejects(()=>previewImport('<types>','mod')),true);
+     check('DTD rejected',rejects(()=>previewImport('<!DOCTYPE types><types/>','mod')),true);
+     check('missing source',rejects(()=>previewImport('Apple','')),true);
+     check('empty input',rejects(()=>previewImport('','mod')),true);
+    }finally{URL.revokeObjectURL(importUrl);URL.revokeObjectURL(registryUrl);}
+    return [...classnameChecks,...globalChecks,...posChecks,...sbChecks,...utilityChecks,...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
      ['missing closing tag explicit',validateText('<types><type name="Apple"><nominal>10</nominal></types>','xml',browserXML).status,'invalid'],
@@ -154,7 +183,7 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
    }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);URL.revokeObjectURL(positionUrl);URL.revokeObjectURL(visualUrl);URL.revokeObjectURL(utilityUrl);}
-  },{source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource});
+  },{source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource,classnameRegistry,classnameImport});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}
