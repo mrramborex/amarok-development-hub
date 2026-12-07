@@ -15,6 +15,11 @@ try{
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    const l=id=>page.locator('#cm-'+id);
    const readyPage=async()=>{await l('preview').waitFor();await page.waitForFunction(()=>!document.querySelector('#cm-preview').disabled);};
+   const fixture={version:1,sourceStatus:'test fixture',records:[{id:'dzobj_testapple',name:'Apple',kind:'config',label:'Apple',category:'gear',tags:'red fruit',imageCandidate:'https://samsobjectfinder.com/images/test-apple.png',provenance:'approved-for-display'},{id:'dzobj_testexternal',name:'ExternalTestAsset',kind:'config',label:'External asset',category:'gear',tags:'green fruit',imageCandidate:'https://samsobjectfinder.com/images/test-broken.png',provenance:'approved-for-display'},{id:'dzobj_testmodel',name:'wall.p3d',kind:'raw-model',label:'Wall',category:'structures',tags:'concrete wall',imageCandidate:null}]};
+   await page.route('**/classnames/asset-candidates.json',r=>r.fulfill({json:fixture}));
+   const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jX1sAAAAASUVORK5CYII=','base64');
+   await page.route('https://samsobjectfinder.com/images/test-apple.png',r=>r.fulfill({contentType:'image/png',body:png}));
+   let brokenRequests=0;await page.route('https://samsobjectfinder.com/images/test-broken.png',r=>{brokenRequests++;return r.fulfill({status:404,body:''});});
    await page.goto(url+'?q=AMK_Bunker_Entrance');await readyPage();
    assert.match(await l('status').innerText(),/8\/8 official sources/);
    assert.equal(await l('results').inputValue(),'AMK_Bunker_Entrance');
@@ -36,6 +41,17 @@ try{
    await l('manage-source').selectOption('Imported: Practice example');await l('rename').fill('Renamed test');await l('rename-source').click();await l('manage-source').selectOption('Imported: Renamed test');
    await l('replace-example').click();const original=await l('replace-input').inputValue();await l('replace-preview').click();assert.match(await l('replace-status').innerText(),/1 changes/);assert.ok(await l('replace-export').isDisabled());await l('replace-apply').click();assert.match(await l('replace-input').inputValue(),/name="WaterBottle"/);await l('replace-undo').click();assert.equal(await l('replace-input').inputValue(),original);await l('replace-redo').click();assert.match(await l('replace-input').inputValue(),/WaterBottle/);
    await l('replace-reset').click();assert.equal(await l('replace-input').inputValue(),original);
+   await l('gallery-mode').selectOption('list');
+   await l('gallery-query').fill('red fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-count').textContent.startsWith('1 matches'));
+   assert.equal(await l('gallery-results').locator('img').count(),0);
+   await l('gallery-mode').selectOption('gallery');await l('gallery-results').getByRole('button',{name:'Enlarge Apple',exact:true}).click();
+   assert.ok(await l('asset-dialog').isVisible());await l('asset-plus').click();assert.equal(await l('asset-zoom').innerText(),'125%');await l('asset-reset').click();assert.equal(await l('asset-zoom').innerText(),'100%');await l('asset-close').click();
+   await l('gallery-query').fill('green fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('ExternalTestAsset'));
+   await l('gallery-results').getByRole('button',{name:'Add favorite',exact:true}).click();
+   await l('view').selectOption('favorites');await l('search').fill('ExternalTestAsset');await l('results').selectOption('ExternalTestAsset');assert.match(await l('detail').innerText(),/Saved external/);
+   await l('gallery-results').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('Image unavailable'));
+   const before=brokenRequests;await l('gallery-mode').selectOption('list');await l('gallery-mode').selectOption('gallery');assert.equal(await l('gallery-results').locator('img').count(),0);assert.equal(brokenRequests,before);
+   await l('gallery-kind').selectOption('raw-model');await l('gallery-query').fill('concrete wall');await page.waitForFunction(()=>document.querySelector('#cm-gallery-results').textContent.includes('wall.p3d'));assert.equal(await l('gallery-results').getByRole('button',{name:'Copy classname',exact:true}).count(),0);
    const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body, body *')].map(e=>({tag:e.tagName,id:e.id,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width,scroll:e.scrollWidth,client:e.clientWidth})).filter(e=>(e.right>innerWidth+2||e.scroll>e.client+2)&&e.width>0).slice(0,20)}));assert.ok(layout.scroll<=layout.width+2,'mobile overflow: '+JSON.stringify(layout));
    assert.deepEqual(errors,[]);
    for(const route of ['types-editor','events-editor','spawnable-editor','configuration-workshop','economy']){await page.goto('http://127.0.0.1:4328/tools/'+route+'/');const link=page.getByRole('link',{name:'Open Classname Management (new tab) ↗',exact:true});assert.equal(await link.getAttribute('target'),'_blank');assert.match(await link.getAttribute('href'),/\/tools\/classnames\//);}

@@ -1,0 +1,20 @@
+name: Asset catalog maintenance audit
+on:
+  schedule:
+    - cron: '17 10 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/prepare-classnames.mjs
+      - run: node scripts/prepare-asset-catalog.mjs
+      - run: node scripts/audit-asset-images.mjs
