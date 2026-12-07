@@ -12,7 +12,8 @@ try{
   try{
    const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
    page.on('dialog',d=>d.accept());
-   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const errors=[];page.on('pageerror',e=>errors.push({page:page.url(),message:e.message}));
+   page.on('requestfailed',r=>{if(r.resourceType()==='script')console.log(name+' script request failed: '+r.url()+' '+r.failure()?.errorText);});
    const l=id=>page.locator('#cm-'+id);
    const readyPage=async()=>{await l('preview').waitFor();await page.waitForFunction(()=>!document.querySelector('#cm-preview').disabled);};
    const fixture={version:1,sourceStatus:'test fixture',records:[{id:'dzobj_testapple',name:'Apple',kind:'config',label:'Apple',category:'gear',tags:'red fruit',imageCandidate:'https://samsobjectfinder.com/images/test-apple.png',provenance:'approved-for-display'},{id:'dzobj_testexternal',name:'ExternalTestAsset',kind:'config',label:'External asset',category:'gear',tags:'green fruit',imageCandidate:'https://samsobjectfinder.com/images/test-broken.png',provenance:'approved-for-display'},{id:'dzobj_testmodel',name:'wall.p3d',kind:'raw-model',label:'Wall',category:'structures',tags:'concrete wall',imageCandidate:null}]};
@@ -59,7 +60,7 @@ try{
    await l('gallery-availability').selectOption('all');
    const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body, body *')].map(e=>({tag:e.tagName,id:e.id,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width,scroll:e.scrollWidth,client:e.clientWidth})).filter(e=>(e.right>innerWidth+2||e.scroll>e.client+2)&&e.width>0).slice(0,20)}));assert.ok(layout.scroll<=layout.width+2,'mobile overflow: '+JSON.stringify(layout));
    assert.deepEqual(errors,[]);
-   for(const route of ['types-editor','events-editor','spawnable-editor','configuration-workshop','economy']){await page.goto('http://127.0.0.1:4328/tools/'+route+'/');const link=page.getByRole('link',{name:'Open Classname Management (new tab) ↗',exact:true});assert.equal(await link.getAttribute('target'),'_blank');assert.match(await link.getAttribute('href'),/\/tools\/classnames\//);}
+   for(const route of ['types-editor','events-editor','spawnable-editor','configuration-workshop','economy']){await page.goto('http://127.0.0.1:4328/tools/'+route+'/',{waitUntil:'networkidle'});const menu=page.locator('.menu-toggle');await menu.waitFor({state:'visible'});await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'false');assert.deepEqual(errors,[],'Browser errors after loading '+route);const link=page.getByRole('link',{name:'Open Classname Management (new tab) ↗',exact:true});assert.equal(await link.getAttribute('target'),'_blank');assert.match(await link.getAttribute('href'),/\/tools\/classnames\//);}
    await page.unroute('**/classnames/asset-candidates.json');
    await page.route('**/classnames/asset-candidates.json',r=>r.fulfill({status:503,body:'Unavailable'}));
    await page.goto(url+'?q=Apple');await readyPage();
