@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {chromium,firefox,webkit} from 'playwright';
+import {readFile} from 'node:fs/promises';
+const server=spawn(process.execPath,['node_modules/astro/astro.js','dev','--host','127.0.0.1','--port','4328'],{env:{...process.env,ADH_BASE:'/'},stdio:'inherit'});
+try{
+ const url='http://127.0.0.1:4328/tools/classnames/';
+ let ready=false;for(let i=0;i<90;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(ready,'Astro server ready');
+ const response=await fetch('http://127.0.0.1:4328/classnames/vanilla.json');assert.ok(response.ok);const catalog=await response.json();assert.equal(catalog.report.filter(r=>r.status==='verified').length,8);assert.equal(catalog.records.length,11801);assert.equal(new Set(catalog.records.map(r=>r.name)).size,3188);
+ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+  const browser=await engine.launch();
+  try{
+   const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
+   page.on('dialog',d=>d.accept());
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const l=id=>page.locator('#cm-'+id);
+   const readyPage=async()=>{await l('preview').waitFor();await page.waitForFunction(()=>!document.querySelector('#cm-preview').disabled);};
+   await page.goto(url+'?q=AMK_Bunker_Entrance');await readyPage();
+   assert.match(await l('status').innerText(),/8\/8 official sources/);
+   assert.equal(await l('results').inputValue(),'AMK_Bunker_Entrance');
+   assert.match(await l('detail').innerText(),/user-tested pilot/);
+   await l('search').fill('Apple');await l('results').selectOption('Apple');
+   await l('favorite').click();await l('pick').click();assert.match(await l('selected-count').innerText(),/1 selected/);
+   await l('collection-name').fill('Test loot');await l('save-collection').click();
+   await l('example').click();await l('preview').click();assert.match(await l('stats').innerText(),/4 valid entries/);assert.match(await l('stats').innerText(),/1 repeated/);
+   await l('input').fill('CustomTestItem');assert.ok(await l('confirm').isDisabled());
+   await l('preview').click();await l('confirm').click();
+   await page.reload();await readyPage();await l('search').fill('CustomTestItem');await l('results').selectOption('CustomTestItem');assert.match(await l('detail').innerText(),/Imported: Practice example/);
+   await l('search').fill('');await l('view').selectOption('favorites');assert.equal(await l('results').locator('option').count(),1);
+   await l('collections').selectOption('Test loot');await l('load-collection').click();assert.match(await l('selected-count').innerText(),/1 selected/);
+   for(const fmt of ['txt','json','xml']){
+    await l('export-format').selectOption(fmt);const pending=page.waitForEvent('download');await l('export').click();const d=await pending;const content=await readFile(await d.path(),'utf8');assert.ok(content.includes('Apple'));assert.ok(d.suggestedFilename().endsWith('.'+fmt));
+    await l('file').setInputFiles({name:'roundtrip.'+fmt,mimeType:'text/plain',buffer:Buffer.from(content)});await page.waitForFunction(()=>document.querySelector('#cm-import-status').textContent.includes('File loaded locally'));await l('preview').click();assert.match(await l('stats').innerText(),/1 valid entries/);
+   }
+   const backupPending=page.waitForEvent('download');await l('backup').click();const backup=await backupPending;const bytes=await readFile(await backup.path());await l('clear').click();await l('restore').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:bytes});await page.waitForFunction(()=>document.querySelector('#cm-productivity-status').textContent.includes('Backup restored'));
+   await l('manage-source').selectOption('Imported: Practice example');await l('rename').fill('Renamed test');await l('rename-source').click();await l('manage-source').selectOption('Imported: Renamed test');
+   await l('replace-example').click();const original=await l('replace-input').inputValue();await l('replace-preview').click();assert.match(await l('replace-status').innerText(),/1 changes/);assert.ok(await l('replace-export').isDisabled());await l('replace-apply').click();assert.match(await l('replace-input').inputValue(),/name="WaterBottle"/);await l('replace-undo').click();assert.equal(await l('replace-input').inputValue(),original);await l('replace-redo').click();assert.match(await l('replace-input').inputValue(),/WaterBottle/);
+   await l('replace-reset').click();assert.equal(await l('replace-input').inputValue(),original);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile overflow');
+   assert.deepEqual(errors,[]);
+   for(const route of ['types-editor','events-editor','spawnable-editor','configuration-workshop','economy']){await page.goto('http://127.0.0.1:4328/tools/'+route+'/');const link=page.getByRole('link',{name:'Open Classname Management (new tab) ↗',exact:true});assert.equal(await link.getAttribute('target'),'_blank');assert.match(await link.getAttribute('href'),/\/tools\/classnames\//);}
+   console.log(name+': Classname interface acceptance assertions passed');
+  }finally{await browser.close();}
+ }
+}finally{server.kill();}
