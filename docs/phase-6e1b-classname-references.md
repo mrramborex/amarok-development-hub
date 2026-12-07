@@ -1,0 +1,3 @@
+# Phase 6E.1B — Official reference acquisition
+
+Eight pinned official source files: four terrain db/types.xml and four mapgroupproto.xml. Verify byte lengths and Git blob SHA-1 before extracting named type/group tags. Generated public/classnames/vanilla.json includes source report, revision, coverage and exact case-preserving records. Independent failure handling reports unavailable sources; no claim of full coverage if missing. Narrow extraction for trusted pinned XML only, not a general user XML parser. Map group names are evidence of CE map group definitions, not a complete list of placeable CfgVehicles. No invented dependency attribution or complete game classname claims. Full mapping/config export acquisition deferred. Counts pending CI logs.
