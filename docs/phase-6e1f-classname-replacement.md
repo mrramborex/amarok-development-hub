@@ -1,0 +1,3 @@
+# Phase 6E.1F — Replacement
+
+Exact case-sensitive simultaneous rules in TXT Old => New format, import/export reusable presets. Separate working copy, structured supported XML/JSON and line-based TXT, preview counts and warnings, explicit confirmation, ten snapshot undo steps, redo, restore, export. Unknown destinations and possible duplicate definitions are warnings; no automatic compatibility claims. XML/JSON serialization may normalize formatting. No DZE or arbitrary JSON structure support. Twelve new assertions per browser pending CI; real-page tests pending. First 200 diagnostic rows and 20000 output characters displayed; full output exported.

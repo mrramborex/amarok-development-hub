@@ -11,12 +11,13 @@ const utility=await readFile(new URL('../src/lib/utility-visuals.mjs',import.met
 const positionSource=await readFile(new URL('../src/lib/positions-editor.mjs',import.meta.url),'utf8');
 const globalsSource=await readFile(new URL('../src/lib/globals-editor.mjs',import.meta.url),'utf8');
 const classnameRegistry=await readFile(new URL('../src/lib/classname-registry.mjs',import.meta.url),'utf8');
+const classnameReplacement=await readFile(new URL('../src/lib/classname-replacement.mjs',import.meta.url),'utf8');
 const classnameImport=await readFile(new URL('../src/lib/classname-import.mjs',import.meta.url),'utf8');
 for(const [name,type] of Object.entries({chromium,firefox,webkit})){
  const browser=await type.launch({headless:true});
  try{
   const page=await browser.newPage();
-  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource,classnameRegistry,classnameImport})=>{
+  const results=await page.evaluate(async ({source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource,classnameRegistry,classnameImport,classnameReplacement})=>{
    const iconUrl=URL.createObjectURL(new Blob([icons],{type:'text/javascript'}));
    const url=URL.createObjectURL(new Blob([source.replace("'./result-icons.mjs'",JSON.stringify(iconUrl))],{type:'text/javascript'}));
    const utilityUrl=URL.createObjectURL(new Blob([utility],{type:'text/javascript'}));
@@ -170,6 +171,27 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      check('missing source',rejects(()=>previewImport('Apple','')),true);
      check('empty input',rejects(()=>previewImport('','mod')),true);
     }finally{URL.revokeObjectURL(importUrl);URL.revokeObjectURL(registryUrl);}
+    const replacementRegistryUrl=URL.createObjectURL(new Blob([classnameRegistry],{type:'text/javascript'}));
+    const replacementImportUrl=URL.createObjectURL(new Blob([classnameImport.replace("'./classname-registry.mjs'",JSON.stringify(replacementRegistryUrl)).replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
+    const replacementUrl=URL.createObjectURL(new Blob([classnameReplacement.replace("'./classname-registry.mjs'",JSON.stringify(replacementRegistryUrl)).replace("'./classname-import.mjs'",JSON.stringify(replacementImportUrl)).replace("'./validation.mjs'",JSON.stringify(url))],{type:'text/javascript'}));
+    try{
+     const {planReplacement,parseRules}=await import(replacementUrl);
+     const check=(label,actual,expected)=>classnameChecks.push(['replacement '+label,actual,expected]);
+     const rejects=fn=>{try{fn();return false;}catch{return true;}};
+     const p=planReplacement('Apple\nApplePie\napple\nPear','Apple => Pear\nPear => WaterBottle',null);
+     check('exact simultaneous',p.output,'Pear\nApplePie\napple\nWaterBottle');
+     check('count',p.rows.length,2);check('chain warning',p.warnings.some(w=>w.includes('never chained')),true);
+     check('duplicate rule',rejects(()=>parseRules('Apple => Pear\nApple => Banana')),true);
+     check('invalid rule',rejects(()=>parseRules('Apple => bad name')),true);
+     const x=planReplacement('<types><!--keep--><type name="Apple"><category name="Apple"/></type></types>','Apple => Pear',null);
+     check('XML target only',x.output.includes('type name="Pear"')&&x.output.includes('category name="Apple"')&&x.output.includes('<!--keep-->'),true);
+     check('unsupported root',rejects(()=>planReplacement('<variables/>','Apple => Pear',null)),true);
+     check('malformed XML',rejects(()=>planReplacement('<types>','Apple => Pear',null)),true);
+     check('JSON fields only',JSON.parse(planReplacement('{"classnames":[{"name":"Apple","note":"Apple"}]}','Apple => Pear',null).output).classnames[0].note,'Apple');
+     check('case preserved',planReplacement('apple','Apple => Pear',null).output,'apple');
+     check('collision warning',planReplacement('Apple\nPear','Apple => Pear',null).warnings.some(w=>w.includes('already exists')),true);
+     check('no-op preserves text',planReplacement('<types />','Apple => Pear',null).output,'<types />');
+    }finally{URL.revokeObjectURL(replacementUrl);URL.revokeObjectURL(replacementImportUrl);URL.revokeObjectURL(replacementRegistryUrl);}
     return [...classnameChecks,...globalChecks,...posChecks,...sbChecks,...utilityChecks,...visualChecks,...spawnAdvancedChecks,...spawnChecks,...ebChecks,...advancedChecks,...eventChecks,...bulkChecks,...typesChecks,...iconChecks,
      ['valid XML',validateText('<types><type name="Apple"><nominal>10</nominal></type></types>','auto',browserXML).status,'valid'],
      ['missing closing tag auto',validateText('<types><type name="Apple"><nominal>10</nominal></types>','auto',browserXML).status,'invalid'],
@@ -183,7 +205,7 @@ for(const [name,type] of Object.entries({chromium,firefox,webkit})){
      ['empty input',validateText('','auto',browserXML).status,'blocked']
     ];
    }finally{URL.revokeObjectURL(url);URL.revokeObjectURL(iconUrl);URL.revokeObjectURL(typesUrl);URL.revokeObjectURL(eventsUrl);URL.revokeObjectURL(spawnUrl);URL.revokeObjectURL(positionUrl);URL.revokeObjectURL(visualUrl);URL.revokeObjectURL(utilityUrl);}
-  },{source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource,classnameRegistry,classnameImport});
+  },{source,icons,types,events,spawn,visuals,utility,positionSource,globalsSource,classnameRegistry,classnameImport,classnameReplacement});
   for(const [label,actual,expected] of results)assert.equal(actual,expected,name+': '+label);
   console.log(name+': '+results.length+' real-browser assertions passed');
  }finally{await browser.close();}
