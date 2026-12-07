@@ -1,0 +1,3 @@
+# Phase 6E.1E — Collections and productivity
+
+Local browser persistence for imported sources, favorites, 100 named collections, 50 recent names. Exact case preserved; selection across filters, copy, TXT/JSON/generic XML exports, source rename/removal, validated versioned backup and explicit replacement restore. XML list is not a deployable DayZ economy file. Storage failures retain active session and show backup warning; recovery requires explicit valid backup restore. No account sync. Eleven new Node regression assertions; dedicated interface tests pending. Identical source/name/kind records deduplicated on import and backup validation. Selection and display capped separately; first 200 displayed.
