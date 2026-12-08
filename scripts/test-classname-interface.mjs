@@ -28,13 +28,13 @@ try{
    assert.equal(await l('results').inputValue(),'AMK_Bunker_Entrance');
    assert.match(await l('detail').innerText(),/user-tested pilot/);
    await l('search').fill('Apple');await l('results').selectOption('Apple');
-   await l('favorite').click();await l('pick').click();assert.match(await l('selected-count').innerText(),/1 selected/);
+   await l('favorite').click();assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('adh-classnames-v1')).favorites),['Apple']);await l('pick').click();assert.match(await l('selected-count').innerText(),/1 selected/);
    await tab('productivity');await l('collection-name').fill('Test loot');await l('save-collection').click();
    await tab('import');await l('example').click();await l('preview').click();assert.match(await l('stats').innerText(),/4 valid entries/);assert.match(await l('stats').innerText(),/1 repeated/);
    await l('input').fill('CustomTestItem');assert.ok(await l('confirm').isDisabled());
    await l('preview').click();await l('confirm').click();
    await page.reload();await readyPage();await l('search').fill('CustomTestItem');await l('results').selectOption('CustomTestItem');assert.match(await l('detail').innerText(),/Imported: Practice example/);
-   await l('search').fill('');await l('view').selectOption('favorites');assert.equal(await l('results').locator('option').count(),1);
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('adh-classnames-v1')).favorites),['Apple']);await l('search').fill('');await l('view').selectOption('favorites');await page.waitForFunction(()=>{const s=document.querySelector('#cm-results');return s.options.length===1&&s.options[0].value==='Apple';});assert.equal(await l('results').locator('option').count(),1);assert.equal(await l('results').locator('option').first().getAttribute('value'),'Apple');
    await tab('productivity');await l('collections').selectOption('Test loot');await l('load-collection').click();assert.match(await l('selected-count').innerText(),/1 selected/);
    for(const fmt of ['txt','json','xml']){
     await tab('productivity');await l('export-format').selectOption(fmt);const pending=page.waitForEvent('download');await l('export').click();const d=await pending;const content=await readFile(await d.path(),'utf8');assert.ok(content.includes('Apple'));assert.ok(d.suggestedFilename().endsWith('.'+fmt));
