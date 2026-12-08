@@ -1,0 +1,2 @@
+# Phase 7B.2A — Global navigation standardization
+Baseline ba5774f: build 131, deploy 128, regression 100 passed. Add missing Developer Tools links to 20 page templates (9 general and 11 tool pages), preserve current page indicators and identify current tools section, replace stale footer labels, improve focus and responsive seven-link header styling. Extend prebuild checks to every page template. Existing tools and their underlying engines unchanged. No production merge. New workflows pending; next batch actual browser navigation and related-utility discovery.

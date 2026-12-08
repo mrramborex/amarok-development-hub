@@ -59,3 +59,9 @@ html .scenic-hero,html[data-theme=midnight] .scenic-hero{background-image:linear
 
 /* Phase 3E: expandable, keyboard-accessible project galleries. */
 .project-gallery{border-top:1px solid var(--border);margin:16px 0;padding-top:8px}.project-gallery summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;color:var(--accent);font-weight:700;list-style:none}.project-gallery summary::-webkit-details-marker{display:none}.project-gallery summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.project-gallery[open] summary span{transform:rotate(45deg)}.gallery-content{display:grid;gap:12px;padding:8px 0}.gallery-content figure{margin:0}.gallery-content a{display:block!important;min-height:0!important}.gallery-content img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--bg)}.gallery-content figcaption,.gallery-note{color:var(--muted);font-size:.75rem;margin:6px 0 0}
+
+/* Phase 7B.2A: current section and seven-link navigation */
+.main-nav a[aria-current="location"]{color:var(--accent);border-bottom:2px solid var(--accent)}
+.menu-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(min-width:1051px){.header-inner .main-nav{gap:clamp(10px,1.15vw,18px)}.header-inner .navigation-group{display:flex;flex:1;min-width:0;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px}}
+@media(max-width:760px){.main-nav a[aria-current="location"]{border-color:var(--accent)}}
