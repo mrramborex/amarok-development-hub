@@ -55,7 +55,7 @@
     "id": "composition-manager",
     "projectId": "AMS",
     "title": "Mapping File Toolkit",
-    "description": "Object Spawner JSON diagnostics and comparison, plus read-only observed binary DZE v8 deletion inspection. Format conversion planned.",
+    "description": "Object Spawner JSON diagnostics and comparison, observed binary DZE v8 deletion inspection and guarded placements-only conversion.",
     "phase": "6G",
     "status": "development",
     "formats": [
