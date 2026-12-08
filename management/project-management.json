@@ -283,10 +283,15 @@
     },
     {
       "projectId": "AMS",
-      "milestones": [],
+      "milestones": [
+        {
+          "title": "Six Mapping File Toolkit utilities and 18 usability improvements",
+          "state": "accepted"
+        }
+      ],
       "dependencyReview": "unverified",
       "dependencies": [],
-      "note": "",
+      "note": "Accepted development preview; Test 44 36/36. Universal DZE compatibility and in-game conversion equivalence remain unverified.",
       "releaseChecks": {
         "package": "unverified",
         "installation": "unverified",
@@ -450,7 +455,7 @@
         },
         {
           "title": "Advanced spawnable equipment configuration",
-          "state": "active"
+          "state": "accepted"
         },
         {
           "title": "Interactive editor visualization foundation",
@@ -466,7 +471,23 @@
         },
         {
           "title": "Event spawn positions editor",
-          "state": "active"
+          "state": "accepted"
+        },
+        {
+          "title": "Amarok Terrain Engine and multi-terrain reference imagery",
+          "state": "accepted"
+        },
+        {
+          "title": "Globals XML Editor",
+          "state": "accepted"
+        },
+        {
+          "title": "Classname Management and static Asset Viewer",
+          "state": "accepted"
+        },
+        {
+          "title": "Mapping File Toolkit and final usability optimization",
+          "state": "accepted"
         }
       ],
       "dependencyReview": "unverified",
@@ -711,6 +732,139 @@
       "phase": "6D.4B",
       "passed": 37,
       "total": 37
+    },
+    {
+      "projectId": "ADH",
+      "test": 30,
+      "phase": "6D.5A",
+      "passed": 18,
+      "total": 18
+    },
+    {
+      "projectId": "ADH",
+      "test": 31,
+      "phase": "6D.5A",
+      "passed": 24,
+      "total": 24
+    },
+    {
+      "projectId": "ADH",
+      "test": 32,
+      "phase": "6D.5A",
+      "passed": 36,
+      "total": 36
+    },
+    {
+      "projectId": "ADH",
+      "test": "32B",
+      "phase": "6D.5A",
+      "passed": 16,
+      "total": 16
+    },
+    {
+      "projectId": "ADH",
+      "test": "33A",
+      "phase": "6D.5A",
+      "passed": 40,
+      "total": 40
+    },
+    {
+      "projectId": "ADH",
+      "test": "33B",
+      "phase": "6D.5A",
+      "passed": 38,
+      "total": 38
+    },
+    {
+      "projectId": "ADH",
+      "test": "33C",
+      "phase": "6D.5A",
+      "passed": 49,
+      "total": 49
+    },
+    {
+      "projectId": "ADH",
+      "test": 35,
+      "phase": "6D.5B",
+      "passed": 32,
+      "total": 32
+    },
+    {
+      "projectId": "ADH",
+      "test": 36,
+      "phase": "6D.6",
+      "passed": 56,
+      "total": 56
+    },
+    {
+      "projectId": "ADH",
+      "test": 37,
+      "phase": "6E",
+      "passed": 79,
+      "total": 79
+    },
+    {
+      "projectId": "ADH",
+      "test": "37B",
+      "phase": "6E",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "projectId": "ADH",
+      "test": "37C",
+      "phase": "6E",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "projectId": "ADH",
+      "test": 38,
+      "phase": "6G.2",
+      "passed": 20,
+      "total": 20
+    },
+    {
+      "projectId": "ADH",
+      "test": 39,
+      "phase": "6G.3",
+      "passed": 22,
+      "total": 22
+    },
+    {
+      "projectId": "ADH",
+      "test": "40A",
+      "phase": "6G.4A",
+      "passed": 26,
+      "total": 26
+    },
+    {
+      "projectId": "ADH",
+      "test": 41,
+      "phase": "6G.5",
+      "passed": 27,
+      "total": 27
+    },
+    {
+      "projectId": "ADH",
+      "test": "42C",
+      "phase": "6G.6C.3",
+      "passed": 17,
+      "total": 17
+    },
+    {
+      "projectId": "ADH",
+      "test": 43,
+      "phase": "6G.7",
+      "passed": 31,
+      "total": 31
+    },
+    {
+      "projectId": "ADH",
+      "test": 44,
+      "phase": "6G.8",
+      "passed": 36,
+      "total": 36
     }
   ]
 }

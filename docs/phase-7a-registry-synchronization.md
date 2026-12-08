@@ -1,0 +1,3 @@
+# Phase 7A — Development registry synchronization
+
+Verified baseline 1a31d8e: build 128, deployment 125, regression 97 passed. Owner explicitly accepted Test 44 36/36; Phase 6G accepted cumulative 179/179 including repeated checks. Record confirmed exact counts from repository acceptance documents and user-submitted tests. Tests 29 and 34-series not entered because exact counts were not established in this review. No invented results. Keep historical records and unresolved carryovers unchanged; no release certification or production merge. Update accepted ADH milestones and AMS toolkit milestone; mark Classname Manager and Mapping File Toolkit available in development preview registry. Next: website-wide integration and usability review. New workflows pending.

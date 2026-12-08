@@ -43,7 +43,7 @@
     "title": "Classname Management",
     "description": "Search official economy and map group references, import custom classname lists and preview diagnostics locally.",
     "phase": "6E",
-    "status": "development",
+    "status": "available",
     "formats": [
       "TXT",
       "JSON",
@@ -57,7 +57,7 @@
     "title": "Mapping File Toolkit",
     "description": "Object Spawner JSON diagnostics and comparison, observed binary DZE v8 deletion inspection and guarded placements-only conversion.",
     "phase": "6G",
-    "status": "development",
+    "status": "available",
     "formats": [
       "JSON",
       "DZE"
