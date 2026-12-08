@@ -55,11 +55,12 @@
     "id": "composition-manager",
     "projectId": "AMS",
     "title": "Mapping File Toolkit",
-    "description": "Object Spawner JSON validation, dependency inspection, duplicate detection and mapping comparison. Two additional utilities planned.",
+    "description": "Object Spawner JSON diagnostics and comparison, plus read-only observed binary DZE v8 deletion inspection. Format conversion planned.",
     "phase": "6G",
     "status": "development",
     "formats": [
-      "JSON"
+      "JSON",
+      "DZE"
     ],
     "localProcessing": true
   }
