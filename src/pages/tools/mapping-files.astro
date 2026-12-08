@@ -1,0 +1,71 @@
+---
+import '../../styles/global.css';
+import '../../styles/project-detail.css';
+import '../../styles/community.css';
+import '../../styles/tools.css';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Browser-local developer utility directory."/>
+<title>Mapping File Toolkit | Amarok Development Hub</title>
+<link rel="icon" type="image/svg+xml" href={base + '/branding/favicon.svg'}/>
+<meta name="theme-color" content="#1c1f23"/>
+<meta property="og:title" content="Developer Tools"/>
+<meta property="og:description" content="Browser-local developer utility directory."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/updates/'}>Updates</a></nav>
+<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+</div></header>
+
+
+<style>
+.mft-page{max-width:1200px}.mft-page input,.mft-page select,.mft-page textarea{width:100%;box-sizing:border-box;min-width:0;padding:.7rem;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:5px}.mft-page textarea{min-height:140px;font: .9rem monospace}.mft-actions{display:flex;flex-wrap:wrap;gap:.6rem}.mft-page button{min-height:44px;white-space:normal}.mft-drop{border:2px dashed var(--border);padding:1rem;border-radius:8px}.mft-drop[data-drag=true]{border-color:var(--accent)}.mft-page label{display:block;margin:.6rem 0}.mft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.65rem}.mft-tile{border:2px solid var(--border);border-radius:8px;padding:1rem;min-width:0}.mft-tile.active{border-color:var(--accent)}.mft-tile h3{font-size:1rem;margin:.25rem 0}.mft-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.mft-metrics div{border:1px solid var(--border);padding:.8rem;border-radius:6px}.mft-metrics strong{display:block;font-size:1.4rem}.mft-diagnostics li{overflow-wrap:anywhere;margin:.6rem 0}.mft-page [hidden]{display:none!important}
+</style>
+<main id="main" class="shell project-detail mft-page"><section class="detail-heading"><p class="eyebrow">AMAROK MAPPING FILE TOOLKIT · PHASE 6G.2</p><h1>Mapping File Toolkit</h1><p class="lead">Inspect mapping files before deployment. No uploads, no automatic changes, no replacement for DayZ Editor.</p><a href={base+'/tools/'}>← Developer Tools</a></section>
+<section class="detail-panel"><h2>1. Load a mapping file</h2><p>Object Spawner JSON only at this stage. Native DZE and mapgrouppos XML support are not available yet. Up to 5 MiB and 10,000 placements.</p><div id="mft-drop" class="mft-drop"><label for="mft-file">Choose or drop a local JSON file</label><input id="mft-file" type="file" accept=".json,application/json"/><p id="mft-source" aria-live="polite">No file loaded.</p></div><label for="mft-text">Or paste placement JSON</label><textarea id="mft-text" spellcheck="false" placeholder='{"Objects": [...]}'></textarea><div class="mft-actions"><button id="mft-example" class="button secondary" type="button">Load practice example</button><button id="mft-clear" class="button secondary" type="button">Clear</button></div><label for="mft-terrain">Terrain reference (optional)</label><select id="mft-terrain"><option value="">No bounds check</option><option value="chernarusplus">Chernarus</option><option value="enoch">Livonia</option><option value="sakhal">Sakhal</option><option value="nasdara">Nasdara</option></select></section>
+<section class="detail-panel"><h2>2. Choose a utility</h2><div class="mft-grid"><div class="mft-tile active"><h3>Mapping File Validator</h3><p>Available preview</p><button id="mft-validate" class="button primary" type="button">Validate file</button></div>{['Dependency Inspector','Duplicate Detector','Mapping Comparison','Terrain Deletion Inspector','Format Converter'].map(n=><div class="mft-tile"><h3>{n}</h3><p class="muted">Planned · not available yet</p></div>)}</div></section>
+<section class="detail-panel"><h2>3. Validation results</h2><p id="mft-status" role="status" aria-live="polite">Load or paste a file, then select Validate file.</p><div id="mft-results" hidden><div class="mft-metrics">{['Placements','Structurally valid records','Errors','Warnings'].map((n,i)=><div>{n}<strong id={'mft-count'+i}>0</strong></div>)}</div><ol id="mft-diagnostics" class="mft-diagnostics"></ol><p id="mft-omitted"></p><button id="mft-export" class="button secondary" type="button">Export diagnostic report</button></div><p class="muted">Structural and reference-bound checks only. No installed-mod, collision, terrain elevation or in-game deployment certification. Unknown fields are not modified. The example deliberately contains an invalid scale and an out-of-bounds placement.</p><a href="https://community.bistudio.com/wiki/DayZ:Object_Spawner">Official Object Spawner documentation ↗</a></section></main>
+<script>
+import {inspectMapping,sample} from '../../lib/mapping-file-validator.mjs';
+const get=id=>document.getElementById('mft-'+id);
+let report=null,source='Pasted JSON',generation=0,reading=false;
+const text=get('text'),file=get('file'),results=get('results'),status=get('status');
+const reset=message=>{report=null;results.hidden=true;status.textContent=message;};
+function invalidate(message){generation++;reading=false;get('validate').disabled=false;reset(message);}
+async function load(f){if(!f)return;if(text.value&&!confirm('Replace the current working text?')){file.value='';return;}const token=++generation;reading=true;get('validate').disabled=true;reset('Reading local file…');try{if(f.size>5*1024*1024)throw Error('File exceeds 5 MiB.');const value=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());if(token!==generation)return;text.value=value;source=f.name;get('source').textContent='Loaded locally: '+f.name;reset('File loaded. Select Validate file.');}catch(e){if(token===generation)reset('File rejected: '+e.message);}finally{if(token===generation){reading=false;get('validate').disabled=false;file.value='';}}}
+file.onchange=()=>load(file.files?.[0]);
+const drop=get('drop');drop.ondragover=e=>{e.preventDefault();drop.dataset.drag='true';};drop.ondragleave=()=>{drop.dataset.drag='false';};drop.ondrop=e=>{e.preventDefault();drop.dataset.drag='false';if(e.dataTransfer.files.length!==1){invalidate('Drop one file at a time.');return;}load(e.dataTransfer.files[0]);};
+text.oninput=()=>{source='Pasted or edited working JSON';get('source').textContent=source;invalidate('Working text changed. Validate again.');};
+get('terrain').onchange=()=>{reset('Terrain reference changed. Validate again.');};
+get('example').onclick=()=>{if(text.value&&!confirm('Replace working text with the practice example?'))return;invalidate('Practice example loaded. Select Validate file.');text.value=sample;source='Practice example';get('source').textContent=source;get('terrain').value='chernarusplus';};
+get('clear').onclick=()=>{if(text.value&&!confirm('Clear working text?'))return;invalidate('Working text cleared.');text.value='';file.value='';source='Pasted JSON';get('source').textContent='No file loaded.';};
+get('validate').onclick=()=>{if(reading)return;try{const r=inspectMapping(text.value,get('terrain').value);report={...r,source,terrain:get('terrain').value};status.textContent=r.status==='valid'?'Structural validation passed.':r.status==='warnings'?'Review warnings before deployment.':'Validation failed. Review errors.';[r.count,r.validRecords,r.errors,r.warnings].forEach((n,i)=>get('count'+i).textContent=String(n));const list=get('diagnostics');list.replaceChildren();for(const d of r.diagnostics){const li=document.createElement('li');li.textContent=d.severity.toUpperCase()+' · '+d.path+' — '+d.message;list.append(li);}get('omitted').textContent=r.omitted?r.omitted+' additional diagnostics omitted from display and report. Counts include all detected issues.':'';results.hidden=false;}catch(e){reset('Validation could not complete: '+e.message);}};
+get('export').onclick=()=>{if(!report)return;const {records,...diagnostics}=report;const url=URL.createObjectURL(new Blob([JSON.stringify(diagnostics,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='amarok-mapping-diagnostics.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);};
+</script>
+<footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.4.18</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/community/'}>Modders, mappers & server owners</a><a href={base+'/resources/'}>Planned developer tools</a><a href={base+'/docs/'}>Documentation center</a><a href={base+'/tools/'}>Developer Tools</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
+<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+<script>
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+const group = document.querySelector<HTMLElement>('#mobile-navigation');
+const mobile = window.matchMedia('(max-width: 760px)');
+if(toggle && group){
+  const setOpen = (open:boolean) => {toggle.setAttribute('aria-expanded',String(open));group.hidden=mobile.matches&&!open;};
+  const sync = () => {toggle.hidden=!mobile.matches;setOpen(false);};
+  sync();
+  mobile.addEventListener('change',sync);
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  group.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches)setOpen(false);}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});
+}
+</script>
+</body></html>

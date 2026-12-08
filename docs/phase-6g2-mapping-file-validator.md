@@ -1,0 +1,2 @@
+# Phase 6G.2 — Mapping File Validator
+Previous regression 80 passed. First utility: local file/paste/drop session, sample, terrain bounds, structural diagnostics and JSON report export. Object Spawner JSON only. 5 MiB, 10000 placements, depth 64, display cap 500. No DZE/XML, auto-corrections or deployment certification. Unknown properties untouched. Core tests added to prebuild; new page manual/browser verification pending. No production merge.
