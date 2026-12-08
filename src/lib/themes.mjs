@@ -220,6 +220,14 @@ export const themes=[
     "#b3b5bc"
   ],
   [
+    "midnight-pink",
+    "Midnight Pink",
+    "#0b080d",
+    "#1d1520",
+    "#f76bb5",
+    "#c2afc0"
+  ],
+  [
     "silver-blue",
     "Silver & Blue",
     "#aab5c0",

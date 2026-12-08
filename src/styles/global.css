@@ -110,3 +110,6 @@ html{--on-accent:#101214;--result-error:#f28b8b;--result-warning:#efc36b;--resul
 
 /* Metallic mid-tone refinements: retain imagery; keep large chrome surfaces visibly silver/grey. */
 html:is([data-theme="silver-blue"],[data-theme="grey-red"]) :is(.site-header,footer){background:linear-gradient(115deg,var(--raised),var(--panel) 58%,var(--raised))}
+
+/* Midnight Pink — near-black with vivid rose accents */
+html[data-theme="midnight-pink"]{--bg:#0b080d;--panel:#1d1520;--raised:#281e2b;--accent:#f76bb5;--text:#f1f3f5;--muted:#c2afc0;--border:#403044}

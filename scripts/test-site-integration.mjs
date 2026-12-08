@@ -23,7 +23,7 @@ console.log('Related utility graph and safe new-tab links verified');
 
 import {themes} from '../src/lib/themes.mjs';
 assert.equal(new Set(themes.map(t=>t[0])).size,themes.length,'Unique theme IDs');
-assert.ok(themes.length===40,'Expanded palette catalog');
+assert.ok(themes.length===41,'Expanded palette catalog');
 assert.equal(themes[0][0],'midnight','Default unchanged');
 for(const path of pages('src/pages')){const source=read(path);assert.equal((source.match(/<ThemeSelector\/>/g)||[]).length,1,path+' shared selector');assert.equal((source.match(/<ThemeBootstrap\/>/g)||[]).length,1,path+' shared persistence');assert.match(source,/data-theme="midnight"/);}
 for(const t of themes.filter(t=>t.length>2)){assert.ok(read('src/styles/global.css').includes('html[data-theme="'+t[0]+'"]'),t[0]+' CSS palette');}
