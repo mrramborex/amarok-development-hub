@@ -3,7 +3,6 @@ import {spawn} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {chromium,firefox,webkit} from 'playwright';
 import {relatedTools} from '../src/lib/related-tools.mjs';
-import {themes,lightThemeIds} from '../src/lib/themes.mjs';
 const data=name=>JSON.parse(readFileSync(new URL('../src/data/'+name+'.json',import.meta.url),'utf8'));
 const base='/amarok-development-hub';
 const origin='http://127.0.0.1:4330';
@@ -21,6 +20,7 @@ try{
    for(const viewport of dimensions){
     const page=await browser.newPage({viewport});
     page.setDefaultTimeout(8000);
+    await page.addInitScript(()=>{try{localStorage.setItem('adh-theme-v2','orange')}catch{}}); // Legacy preferences must not override selected identity.
     try{
      for(const path of paths){
       const label=name+' '+viewport.width+' '+path;
@@ -36,11 +36,10 @@ try{
         await nav.waitFor({state:'visible'});
         assert.equal(await menu.getAttribute('aria-expanded'),'true');
        }else{assert.ok(await nav.isVisible());assert.ok(!(await menu.isVisible()));}
-       const theme=page.locator('#theme');assert.deepEqual(await theme.locator('option').evaluateAll(os=>os.map(o=>o.value)),themes.map(t=>t[0]));
-       if(path==='/'){
-        for(const t of themes){await theme.selectOption(t[0]);await page.waitForFunction(id=>document.documentElement.dataset.theme===id,t[0]);assert.equal(await page.evaluate(()=>localStorage.getItem('adh-theme-v2')),t[0]);if(t.length>2)assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()),t[2]);assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),lightThemeIds.includes(t[0])?'light':'dark');}
-        await theme.selectOption('obsidian-ember');await page.waitForFunction(()=>localStorage.getItem('adh-theme-v2')==='obsidian-ember');
-       }else{assert.equal(await theme.inputValue(),'obsidian-ember');assert.equal(await page.locator('html').getAttribute('data-theme'),'obsidian-ember');}
+       assert.equal(await page.locator('#theme').count(),0,'Theme selector retired');
+       assert.equal(await page.locator('html').getAttribute('data-theme'),'blue');
+       assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()),'#29bddf');
+       assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark');
        const links=await nav.locator('a').evaluateAll(as=>as.map(a=>({text:a.textContent.trim(),href:a.getAttribute('href')})));
        assert.deepEqual(links.map(a=>a.text),['Home','Mods','Roadmap','Community','Resources','Developer Tools','Updates']);
        assert.deepEqual(links.map(a=>a.href),['/','/mods/','/roadmap/','/community/','/resources/','/tools/','/updates/'].map(p=>base+p));

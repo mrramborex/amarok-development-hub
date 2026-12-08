@@ -1,6 +1,4 @@
 ---
-import ThemeSelector from '../../components/ThemeSelector.astro';
-import ThemeBootstrap from '../../components/ThemeBootstrap.astro';
 import '../../styles/global.css';
 import '../../styles/library.css';
 import '../../styles/project-detail.css';
@@ -30,7 +28,7 @@ const guide = documentation[project.id as keyof typeof documentation];
 const related = originalProjects.filter(p=>p.id!==project.id && p.category===project.category).slice(0,3);
 ---
 <!doctype html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="blue">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content={project.description}/>
@@ -41,14 +39,14 @@ const related = originalProjects.filter(p=>p.id!==project.id && p.category===pro
 <meta property="og:description" content={project.description}/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary"/>
-<ThemeBootstrap/>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
 <a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'} aria-current="location">Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/tools/'}>Developer Tools</a><a href={base+'/updates/'}>Updates</a></nav>
-<ThemeSelector/></div>
+</div>
 </div></header>
 <main id="main" class="shell project-detail">
 <nav class="detail-breadcrumb" aria-label="Breadcrumb"><a href={base+'/'}>Home</a><span aria-hidden="true">/</span><a href={base+'/mods/'}>Mod library</a><span aria-hidden="true">/</span><span aria-current="page">{project.name}</span></nav>

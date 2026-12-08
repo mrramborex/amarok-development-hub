@@ -1,6 +1,4 @@
 ---
-import ThemeSelector from '../components/ThemeSelector.astro';
-import ThemeBootstrap from '../components/ThemeBootstrap.astro';
 import '../styles/global.css';
 import originalProjects from '../data/projects.json';
 import news from '../data/announcements.json';
@@ -15,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 ---
 <!doctype html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="blue">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="Amarok Development Hub — custom DayZ assets and developer resources."/>
@@ -26,14 +24,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <meta property="og:description" content="Custom DayZ assets, immersive systems and practical tools for modders, mappers and server owners."/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary"/>
-<ThemeBootstrap/>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
 <a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'} aria-current="page">Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/tools/'}>Developer Tools</a><a href={base+'/updates/'}>Updates</a></nav>
-<ThemeSelector/></div>
+</div>
 </div></header>
 <main id="main">
 <section class="hero scenic-hero" style={`--scenic-image:url("${base}/${heroPath}")`}><div class="shell hero-inner"><div><p class="eyebrow">INDEPENDENT DAYZ DEVELOPMENT</p><h1>Build better worlds <span>for DayZ.</span></h1><p class="lead">Custom assets, immersive systems and practical tools for modders, mappers and server owners.</p><div class="actions"><a class="button primary" href={base+'/mods/'}>Explore mods <span aria-hidden="true">→</span></a><a class="button secondary" href={base+'/roadmap/'}>Development roadmap</a></div><small class="hero-art-credit">{realHero ? 'Chernarus · DayZ Editor capture' : 'Atmospheric illustration · Chernarus-inspired'}</small></div><aside class="hero-panel"><p class="eyebrow">FIELD NOTES / RELEASED ASSETS</p><h2>Amarok Mapping Assets</h2><p>Custom structures and world-building assets for your next DayZ mapping project.</p><div class="panel-rule"></div><p class="status">RELEASED · V1.0.0</p><a class="button secondary" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">View on Steam Workshop ↗</a></aside></div></section>

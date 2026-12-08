@@ -1,6 +1,4 @@
 ---
-import ThemeSelector from '../../components/ThemeSelector.astro';
-import ThemeBootstrap from '../../components/ThemeBootstrap.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
 import FileGuide from '../../components/FileGuide.astro';
 import '../../styles/global.css';
@@ -10,7 +8,7 @@ import '../../styles/tools.css';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
 <!doctype html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="blue">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="Search and compare DayZ classname references locally."/>
@@ -21,7 +19,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 <meta property="og:description" content="Search and compare DayZ classname references locally."/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary"/>
-<ThemeBootstrap/>
+
 <style is:inline>
 main[data-catalog] .tool-workspace{grid-template-columns:minmax(0,1fr);min-width:0;overflow-wrap:anywhere}
 main[data-catalog] .tool-workspace>*{min-width:0;max-width:100%;box-sizing:border-box}
@@ -37,7 +35,7 @@ main[data-catalog] .tool-workspace pre{white-space:pre-wrap;overflow-wrap:anywhe
 <header class="site-header"><div class="shell header-inner">
 <a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/tools/'} aria-current="location">Developer Tools</a><a href={base+'/updates/'}>Updates</a></nav>
-<ThemeSelector/></div>
+</div>
 </div></header>
 
 

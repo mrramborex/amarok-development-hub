@@ -1,6 +1,4 @@
 ---
-import ThemeSelector from '../../components/ThemeSelector.astro';
-import ThemeBootstrap from '../../components/ThemeBootstrap.astro';
 import '../../styles/global.css';
 import '../../styles/library.css';
 import originalProjects from '../../data/projects.json';
@@ -14,7 +12,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 ---
 <!doctype html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="blue">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="Amarok Development Hub — custom DayZ assets and developer resources."/>
@@ -25,14 +23,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <meta property="og:description" content="Custom DayZ assets, immersive systems and practical tools for modders, mappers and server owners."/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary"/>
-<ThemeBootstrap/>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
 <a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'} aria-current="page">Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/tools/'}>Developer Tools</a><a href={base+'/updates/'}>Updates</a></nav>
-<ThemeSelector/></div>
+</div>
 </div></header>
 <main id="main" class="shell library"><section class="section library-heading"><p class="eyebrow">AMAROK PROJECT REGISTRY</p><h1>Mod library</h1><p class="lead">Explore released DayZ assets, active development and planned tools across the Amarok ecosystem.</p><a href={base+'/'}>← Back to homepage</a></section>
 <section aria-label="Project filters" class="library-filters"><label>Search projects<input id="lib-search" type="search" placeholder="Name, ID or keyword"/></label><label>Category<select id="lib-category"><option value="">All categories</option>{categories.map(c=><option value={c}>{c}</option>)}</select></label><label>Status<select id="lib-status"><option value="">All statuses</option><option value="released">Released</option><option value="milestone">Milestone complete</option><option value="development">In development</option><option value="planned">Planned</option></select></label><label>Type<select id="lib-type"><option value="">All types</option><option value="mod">Mods</option><option value="resource">Resources</option><option value="platform">Platforms</option></select></label><label>Sort by<select id="lib-sort"><option value="featured">Registry order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="status">Development status</option></select></label><button id="lib-reset" type="button" class="button secondary">Clear filters</button></section><p id="lib-count" role="status" aria-live="polite">Showing {projects.length} of {projects.length} projects</p><p id="lib-empty" hidden>No matching projects. Try clearing your filters.</p>

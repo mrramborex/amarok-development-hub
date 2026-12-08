@@ -21,10 +21,6 @@ for(const id of toolIds){const targets=relatedTools[id];assert.ok(targets.length
 const related=read('src/components/RelatedTools.astro');assert.match(related,/target="_blank" rel="noopener"/);assert.match(related,/Files are not automatically transferred/);
 console.log('Related utility graph and safe new-tab links verified');
 
-import {themes} from '../src/lib/themes.mjs';
-assert.equal(new Set(themes.map(t=>t[0])).size,themes.length,'Unique theme IDs');
-assert.ok(themes.length===41,'Expanded palette catalog');
-assert.equal(themes[0][0],'midnight','Default unchanged');
-for(const path of pages('src/pages')){const source=read(path);assert.equal((source.match(/<ThemeSelector\/>/g)||[]).length,1,path+' shared selector');assert.equal((source.match(/<ThemeBootstrap\/>/g)||[]).length,1,path+' shared persistence');assert.match(source,/data-theme="midnight"/);}
-for(const t of themes.filter(t=>t.length>2)){assert.ok(read('src/styles/global.css').includes('html[data-theme="'+t[0]+'"]'),t[0]+' CSS palette');}
-console.log('Shared theme catalog integration passed');
+for(const path of pages('src/pages')){const source=read(path);assert.match(source,/data-theme="blue"/,path+' Glacier Blue identity');assert.doesNotMatch(source,/ThemeSelector|ThemeBootstrap|adh-theme-v2/,path+' retired theme switcher');}
+assert.match(read('src/styles/global.css'),/--accent:#29bddf/);
+console.log('Fixed Glacier Blue identity checks passed');

@@ -1,0 +1,3 @@
+# Phase 7B.3 — Owner visual identity selection
+
+Owner selected Glacier Blue as the sole active website theme, with future changes allowed. Preserve the exact existing blue palette (#101214 background, #1c1f23 panel, #29bddf accent), logo assets, content and all editing functions. Remove 40 alternative palettes, dropdown and preference scripts from all 23 templates; ignore legacy stored theme choices without deleting unrelated browser data. Retain shared CSS variables for future palette changes; prior themes recoverable from Git history. Baseline build 144, deployment 141 and regression 113 passed. Source and browser regression verify fixed blue identity and absence of theme selector including legacy preference. New CI pending. No production merge or domain activation.
