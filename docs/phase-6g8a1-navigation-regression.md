@@ -1,0 +1,2 @@
+# Phase 6G.8A.1 — navigation regression correction
+Build 125 and deployment 122 passed; regression 94 failed at panel-dependency visibility after reloading a URL with explicit utility=deletion. The test contradicted the documented explicit URL precedence. Retain application behavior; assert direct URL precedence on reload, localStorage value after manual selection, remembered selection on clean URL and subsequent reload, and explicit override. No tests removed, no production merge. Batch B remains gated by new CI.
