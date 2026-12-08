@@ -40,6 +40,14 @@ try{
        assert.equal(await page.locator('html').getAttribute('data-theme'),'blue');
        assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()),'#29bddf');
        assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark');
+       const logo=page.locator('.brand img.logo');
+       await logo.waitFor({state:'visible'});
+       await page.waitForFunction(()=>{const img=document.querySelector('.brand img.logo');return img?.complete&&img.naturalWidth>0;});
+       assert.equal(await logo.evaluate(img=>img.naturalWidth),1402);
+       assert.equal(await logo.evaluate(img=>img.naturalHeight),1122);
+       assert.equal(new URL(await logo.getAttribute('src'),origin).pathname,base+'/branding/amarok-development.png');
+       assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),base+'/branding/amarok-development.png');
+       const logoSize=await logo.boundingBox();assert.ok(logoSize&&logoSize.width>0&&Math.abs(logoSize.height/logoSize.width-1122/1402)<0.03,'Logo aspect ratio');
        const links=await nav.locator('a').evaluateAll(as=>as.map(a=>({text:a.textContent.trim(),href:a.getAttribute('href')})));
        assert.deepEqual(links.map(a=>a.text),['Home','Mods','Roadmap','Community','Resources','Developer Tools','Updates']);
        assert.deepEqual(links.map(a=>a.href),['/','/mods/','/roadmap/','/community/','/resources/','/tools/','/updates/'].map(p=>base+p));

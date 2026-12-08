@@ -24,3 +24,10 @@ console.log('Related utility graph and safe new-tab links verified');
 for(const path of pages('src/pages')){const source=read(path);assert.match(source,/data-theme="blue"/,path+' Glacier Blue identity');assert.doesNotMatch(source,/ThemeSelector|ThemeBootstrap|adh-theme-v2/,path+' retired theme switcher');}
 assert.match(read('src/styles/global.css'),/--accent:#29bddf/);
 console.log('Fixed Glacier Blue identity checks passed');
+
+const logoBytes=readFileSync(new URL('../public/branding/amarok-development.png',import.meta.url));
+assert.equal(logoBytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a','PNG signature');
+assert.equal(logoBytes.readUInt32BE(16),1402,'Logo width');assert.equal(logoBytes.readUInt32BE(20),1122,'Logo height');
+assert.equal(logoBytes[25],6,'RGBA logo');
+for(const path of pages('src/pages')){const source=read(path);assert.match(source,/<img class="logo"[^>]*\/branding\/amarok-development\.png/);assert.match(source,/<link rel="icon" type="image\/png"[^>]*\/branding\/amarok-development\.png/);assert.doesNotMatch(source,/\/branding\/(?:amarok-field|amarok-ember|amarok-glacier|favicon)\.svg/);}
+console.log('Approved PNG branding source checks passed');
