@@ -23,7 +23,7 @@
     "slug": "mappers",
     "name": "Mappers",
     "tag": "WORLD BUILDING",
-    "description": "Explore mapping assets, Editor workflows and planned composition utilities.",
+    "description": "Explore mapping assets, Editor workflows and planned mapping file diagnostics.",
     "projects": [
       "AMA",
       "AET",
@@ -37,7 +37,7 @@
     "guidance": [
       "Use the Mapping Assets project page for the official Workshop listing and available documentation.",
       "Review Editor Tools' recorded workflow features and test placements before deployment.",
-      "Composition management utilities are planned and not yet available."
+      "The Mapping File Toolkit is planned and not yet available."
     ]
   },
   {

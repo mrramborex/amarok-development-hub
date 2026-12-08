@@ -54,11 +54,14 @@
   {
     "id": "composition-manager",
     "projectId": "AMS",
-    "title": "Composition Management",
-    "description": "Organize and validate supported composition formats.",
+    "title": "Mapping File Toolkit",
+    "description": "Six planned local file utilities: placement validation, dependency inspection, duplicate detection, comparison, terrain deletion inspection and format conversion. No mapping editor.",
     "phase": "6G",
     "status": "planned",
-    "formats": [],
+    "formats": [
+      "JSON",
+      "XML"
+    ],
     "localProcessing": true
   }
 ]

@@ -273,7 +273,7 @@
   },
   {
     "id": "AMS",
-    "name": "Amarok Composition Management",
+    "name": "Amarok Mapping File Toolkit",
     "category": "Developer tools",
     "slug": "composition-management",
     "status": "Planned",
@@ -282,7 +282,7 @@
     "featured": false,
     "version": "",
     "url": "",
-    "description": "Planned composition organization and validation utilities; separate from the retired Mapping Studio evaluation.",
+    "description": "Approved lightweight mapping diagnostics and conversion utilities; no replacement for DayZ Editor.",
     "media": [],
     "showcase": ""
   },
