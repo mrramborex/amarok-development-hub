@@ -1,0 +1,22 @@
+---
+import {toolCatalog,relatedTools} from '../lib/related-tools.mjs';
+const {current,base}=Astro.props;
+const ids=relatedTools[current]||[];
+---
+<details class="related-tools" data-related-tools={current}>
+  <summary>Related utilities <span class="related-count">({ids.length})</span></summary>
+  <p>Open a related workspace in a new tab to keep this working file and its results intact. Files are not automatically transferred between pages.</p>
+  <div class="related-grid">
+    {ids.map(id=><a class="related-link" href={base+'/tools/'+id+'/'} target="_blank" rel="noopener" data-related-id={id}><strong>{toolCatalog[id][0]} <span aria-hidden="true">↗</span></strong><small>{toolCatalog[id][1]}</small><span class="related-new">New tab</span></a>)}
+  </div>
+</details>
+<style>
+.related-tools{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:10px 14px;margin:0 0 16px;min-width:0}
+.related-tools summary{cursor:pointer;color:var(--accent);font-weight:750;min-height:44px;display:list-item;align-content:center;padding:8px 2px}
+.related-tools summary:focus-visible,.related-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.related-count{font-size:.8rem;color:var(--muted);font-weight:500}
+.related-tools p{font-size:.9rem;color:var(--muted);margin:0 0 12px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.related-link{display:flex;flex-direction:column;gap:4px;min-height:64px;min-width:0;overflow-wrap:anywhere;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);text-decoration:none}
+.related-link:hover{border-color:var(--accent)}.related-link strong{color:var(--accent);font-size:.95rem}.related-link small{color:var(--muted)}.related-new{font-size:.7rem;color:var(--muted)}
+</style>
