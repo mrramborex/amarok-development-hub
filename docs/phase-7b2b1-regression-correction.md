@@ -1,0 +1,3 @@
+# Phase 7B.2B.1 — Related utility regression correction
+
+Regression 104 failed in classname interface test after the related utility shortcuts were consolidated. All three browser health checks, 603 validation assertions and Globals browser checks passed. The old exact-name selector for the removed standalone classname shortcut timed out; mapping tests were not reached. Update the existing five-route check to expand Related Utilities and locate the current classname shortcut, retaining destination and new-tab assertions and adding visibility and noopener checks. No application code or coverage removed. Baseline build 135 and deployment 132 passed. New CI pending; Phase 7B.2C remains gated.
