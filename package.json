@@ -11,7 +11,7 @@
     "management:report": "node scripts/management-report.mjs",
     "management:validate": "node scripts/validate-management.mjs",
     "test:validation": "node scripts/test-validation.mjs",
-    "test:validation:browser": "node scripts/test-validation-browser.mjs && node scripts/test-globals-interface.mjs && node scripts/prepare-classnames.mjs && node scripts/test-classname-interface.mjs",
+    "test:validation:browser": "node scripts/test-validation-browser.mjs && node scripts/test-globals-interface.mjs && node scripts/prepare-classnames.mjs && node scripts/test-classname-interface.mjs && node scripts/test-mapping-toolkit-interface.mjs",
     "test:terrain": "node scripts/test-terrain-engine.mjs",
     "terrain:prepare": "node scripts/prepare-terrain.mjs"
   },
