@@ -1,0 +1,3 @@
+# Phase 7B.2B.2 — Firefox favorite regression synchronization
+
+Regression 105: build 136 and deployment 133 passed. All browser health checks, XML/JSON and Globals tests passed. Chromium classname suite including five related shortcuts passed. Firefox failed at immediate favorite storage assertion (empty array instead of Apple); later suites not reached. Exact root cause not established. Synchronize test on selected detail and Add favorite label, explicitly dispatch native selection change, then wait for actual persisted favorite before retaining exact assertion. No favorite action retry, mocked storage, or application change. New CI pending; if failure persists investigate application event handling. No production merge.

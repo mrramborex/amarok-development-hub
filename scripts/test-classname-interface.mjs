@@ -27,8 +27,9 @@ try{
    assert.match(await l('status').innerText(),/8\/8 official sources/);
    assert.equal(await l('results').inputValue(),'AMK_Bunker_Entrance');
    assert.match(await l('detail').innerText(),/user-tested pilot/);
-   await l('search').fill('Apple');await l('results').selectOption('Apple');
-   await l('favorite').click();assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('adh-classnames-v1')).favorites),['Apple']);await l('pick').click();assert.match(await l('selected-count').innerText(),/1 selected/);
+   await l('search').fill('Apple');await l('results').selectOption('Apple');await l('results').dispatchEvent('change');
+   await page.waitForFunction(()=>document.querySelector('#cm-detail h3')?.textContent==='Apple'&&document.querySelector('#cm-favorite')?.textContent==='Add favorite');
+   await l('favorite').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('adh-classnames-v1')||'{}').favorites?.includes('Apple'));assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('adh-classnames-v1')).favorites),['Apple']);await l('pick').click();assert.match(await l('selected-count').innerText(),/1 selected/);
    await tab('productivity');await l('collection-name').fill('Test loot');await l('save-collection').click();
    await tab('import');await l('example').click();await l('preview').click();assert.match(await l('stats').innerText(),/4 valid entries/);assert.match(await l('stats').innerText(),/1 repeated/);
    await l('input').fill('CustomTestItem');assert.ok(await l('confirm').isDisabled());
