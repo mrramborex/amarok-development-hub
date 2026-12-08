@@ -491,7 +491,7 @@
         },
         {
           "title": "Website-wide integration and responsive usability",
-          "state": "active"
+          "state": "accepted"
         }
       ],
       "dependencyReview": "unverified",
@@ -869,6 +869,13 @@
       "phase": "6G.8",
       "passed": 36,
       "total": 36
+    },
+    {
+      "projectId": "ADH",
+      "test": 45,
+      "phase": "7B.2D",
+      "passed": 34,
+      "total": 34
     }
   ]
 }

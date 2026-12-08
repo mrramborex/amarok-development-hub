@@ -10,40 +10,40 @@ Preview: https://mrramborex.github.io/amarok-development-hub/
 
 Use disposable example data, not production configuration. Check each item actually observed; unchecked means not confirmed. Use browser resize for mobile menu if testing on desktop, or test on phone. Do not mark unavailable checks passed. Report failures and observations separately. No required downloads.
 
-- [ ] Homepage loads in Midnight Brass
-- [ ] Developer Tools link visible in desktop navigation or expanded mobile menu
-- [ ] Mobile menu opens and closes correctly (if testing on desktop, resize browser)
-- [ ] Mod Library opens from navigation
-- [ ] Project detail opens and retains Developer Tools navigation
-- [ ] Roadmap opens
-- [ ] Community opens
-- [ ] Resources opens
-- [ ] Documentation Center opens from resource/footer link
-- [ ] Changelog opens from relevant link
-- [ ] Development Updates opens
-- [ ] Developer Tools directory opens
-- [ ] Local Text Workspace opens
-- [ ] Configuration Workshop opens
-- [ ] XML & JSON Validator opens
-- [ ] Economy Inspector opens
-- [ ] Types.xml Editor opens
-- [ ] Events.xml Editor opens
-- [ ] Spawnable Types Editor opens
-- [ ] Event Spawn Positions Editor opens
-- [ ] Globals.xml Editor opens
-- [ ] Classname Management opens
-- [ ] Mapping File Toolkit opens
-- [ ] Related Utilities panel starts collapsed
-- [ ] Related Utilities expands and collapses
-- [ ] Events Editor links to Event Spawn Positions Editor
-- [ ] Related Classname Management link opens a separate tab
-- [ ] Original workspace text remains intact after opening related tab
-- [ ] Mapping File Toolkit retains all six utilities
-- [ ] Event Spawn Positions Editor retains terrain and coordinate controls
-- [ ] Classname Management retains library and Asset Viewer
-- [ ] No horizontal page overflow at tested screen size
-- [ ] Navigation and controls remain readable and touch-friendly
-- [ ] No unexpected errors or loss of existing functionality
+- [x] Homepage loads in Midnight Brass
+- [x] Developer Tools link visible in desktop navigation or expanded mobile menu
+- [x] Mobile menu opens and closes correctly (if testing on desktop, resize browser)
+- [x] Mod Library opens from navigation
+- [x] Project detail opens and retains Developer Tools navigation
+- [x] Roadmap opens
+- [x] Community opens
+- [x] Resources opens
+- [x] Documentation Center opens from resource/footer link
+- [x] Changelog opens from relevant link
+- [x] Development Updates opens
+- [x] Developer Tools directory opens
+- [x] Local Text Workspace opens
+- [x] Configuration Workshop opens
+- [x] XML & JSON Validator opens
+- [x] Economy Inspector opens
+- [x] Types.xml Editor opens
+- [x] Events.xml Editor opens
+- [x] Spawnable Types Editor opens
+- [x] Event Spawn Positions Editor opens
+- [x] Globals.xml Editor opens
+- [x] Classname Management opens
+- [x] Mapping File Toolkit opens
+- [x] Related Utilities panel starts collapsed
+- [x] Related Utilities expands and collapses
+- [x] Events Editor links to Event Spawn Positions Editor
+- [x] Related Classname Management link opens a separate tab
+- [x] Original workspace text remains intact after opening related tab
+- [x] Mapping File Toolkit retains all six utilities
+- [x] Event Spawn Positions Editor retains terrain and coordinate controls
+- [x] Classname Management retains library and Asset Viewer
+- [x] No horizontal page overflow at tested screen size
+- [x] Navigation and controls remain readable and touch-friendly
+- [x] No unexpected errors or loss of existing functionality
 
 ## Known observations and carryovers
 
@@ -52,3 +52,7 @@ Responsive dev-server log included a 404 for `/classnames/asset-candidates.json`
 ## Acceptance gate
 
 Record actual owner-submitted Test 45 counts only after feedback; then mark the integration milestone accepted and proceed to Phase 7C. This commit prepares acceptance, not owner sign-off.
+
+## Owner sign-off — December 8, 2026
+
+Owner submitted Test 45: 34/34 PASS, no failures or observations. Navigation 11/11, utility access 12/12, related utility integration 5/5, functionality and usability 6/6. Acceptance preparation commit f1e2286 verified: build 139, deployment 136, regression 108 passed. Mark integration milestone accepted and add Test 45 to the registry. Phase 7B complete for development preview; next Phase 7C.1 performance audit. Existing carryovers and release checks remain unchanged. Closeout commit CI pending.
