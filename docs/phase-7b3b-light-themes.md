@@ -1,0 +1,3 @@
+# Phase 7B.3B — Light and mid-tone palettes
+
+Owner requested ten non-dark options, including silver/blue and grey/red. Add ten distinct light or mid-tone themes, preserve all 30 dark options, group the shared dropdown, retain Midnight Brass default and stored theme key. Set light native control scheme, dark foreground text, white primary button labels and darker semantic validation text for these palettes only. Expand existing theme regression to 40 options and verify native color scheme. These are exploratory palettes; full visual/contrast acceptance across every utility is pending. Baseline build 141 and deployment 138 passed, regression 110 was running at initial check; new commit triggers fresh CI. No production merge.

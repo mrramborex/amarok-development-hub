@@ -218,5 +218,86 @@ export const themes=[
     "#191a1d",
     "#ff6862",
     "#b3b5bc"
+  ],
+  [
+    "silver-blue",
+    "Silver & Blue",
+    "#dce3ea",
+    "#f2f5f8",
+    "#175b9b",
+    "#45586b"
+  ],
+  [
+    "grey-red",
+    "Grey & Red",
+    "#d1d3d6",
+    "#e9eaec",
+    "#a92331",
+    "#50535a"
+  ],
+  [
+    "industrial-concrete",
+    "Industrial Concrete",
+    "#d7d5d0",
+    "#eeece7",
+    "#995018",
+    "#59554e"
+  ],
+  [
+    "field-khaki",
+    "Field Khaki",
+    "#d9d6bd",
+    "#efeddb",
+    "#4d612d",
+    "#555b43"
+  ],
+  [
+    "alpine-white",
+    "Alpine White",
+    "#f3f5f6",
+    "#ffffff",
+    "#266d87",
+    "#465763"
+  ],
+  [
+    "soviet-sand",
+    "Soviet Sand",
+    "#dfd3bd",
+    "#f3e9d7",
+    "#8c4430",
+    "#625448"
+  ],
+  [
+    "brushed-titanium",
+    "Brushed Titanium",
+    "#c9d0d4",
+    "#e3e8eb",
+    "#3e6375",
+    "#48565f"
+  ],
+  [
+    "sage-stone",
+    "Sage & Stone",
+    "#d5ded5",
+    "#edf2eb",
+    "#386b50",
+    "#4a5c50"
+  ],
+  [
+    "ivory-brass",
+    "Ivory & Brass",
+    "#f2eddf",
+    "#fffaf0",
+    "#80601b",
+    "#655b48"
+  ],
+  [
+    "slate-amber",
+    "Slate & Amber",
+    "#c3c9d0",
+    "#e0e4e9",
+    "#8c4b0b",
+    "#43505e"
   ]
 ];
+export const lightThemeIds=["silver-blue","grey-red","industrial-concrete","field-khaki","alpine-white","soviet-sand","brushed-titanium","sage-stone","ivory-brass","slate-amber"];
