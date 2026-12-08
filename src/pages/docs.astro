@@ -1,4 +1,6 @@
 ---
+import ThemeSelector from '../components/ThemeSelector.astro';
+import ThemeBootstrap from '../components/ThemeBootstrap.astro';
 import '../styles/global.css';
 import '../styles/library.css';
 import '../styles/project-detail.css';
@@ -18,19 +20,19 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 <meta property="og:description" content="Installation and configuration guides"/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary"/>
-<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+<ThemeBootstrap/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
 <a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/tools/'}>Developer Tools</a><a href={base+'/updates/'}>Updates</a></nav>
-<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+<ThemeSelector/></div>
 </div></header>
 
 
 <main id="main" class="shell project-detail"><section class="detail-heading"><p class="eyebrow">AMAROK DEVELOPER RESOURCES</p><h1>Documentation center</h1><p class="lead">Installation, configuration, mapping workflows and project requirements. Guides are published only as information becomes available.</p><a href={base+'/mods/'}>← Mod library</a></section><section class="detail-panel"><h2>Documentation status</h2><p><strong>Partial documentation</strong> includes confirmed information or clearly labeled general guidance. <strong>Pending</strong> means project-specific instructions are not yet published.</p></section><p class="muted">{projects.length} project documentation records</p><div class="project-grid">{projects.map(p=>{const g=documentation[p.id as keyof typeof documentation];return <article class="project"><div class="project-body"><p class="status">{g.status==='published'?'Published guide':g.status==='partial'?'Partial documentation':'Documentation pending'}</p><h2 style="font-size:1.2rem">{p.name}</h2><p>{p.category} · {p.status}</p><a href={base+'/mods/'+p.slug+'/#documentation'}>View documentation →</a></div></article>})}</div></main><footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.4.18</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/community/'}>Modders, mappers & server owners</a><a href={base+'/resources/'}>Resource directory</a><a href={base+'/docs/'}>Documentation center</a><a href={base+'/tools/'}>Developer Tools</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
-<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+
 <script>
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const group = document.querySelector<HTMLElement>('#mobile-navigation');

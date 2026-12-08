@@ -1,0 +1,5 @@
+---
+import {themes} from '../lib/themes.mjs';
+---
+<label class="theme-label" for="theme">Theme<select id="theme">{themes.map(t=><option value={t[0]}>{t[1]}</option>)}</select></label>
+<script>import {themes} from '../lib/themes.mjs';const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const ids=new Set(themes.map(t=>t[0]));const current=document.documentElement.dataset.theme;if(current&&ids.has(current))select.value=current;select.addEventListener('change',()=>{if(!ids.has(select.value))return;document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>

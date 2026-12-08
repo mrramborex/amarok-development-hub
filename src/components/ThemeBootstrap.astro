@@ -1,0 +1,5 @@
+---
+import {themes} from '../lib/themes.mjs';
+const ids=themes.map(t=>t[0]);
+---
+<script is:inline define:vars={{ids}}>try{const t=localStorage.getItem('adh-theme-v2');if(ids.includes(t))document.documentElement.dataset.theme=t}catch{}</script>

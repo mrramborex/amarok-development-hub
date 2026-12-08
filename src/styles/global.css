@@ -65,3 +65,31 @@ html .scenic-hero,html[data-theme=midnight] .scenic-hero{background-image:linear
 .menu-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(min-width:1051px){.header-inner .main-nav{gap:clamp(10px,1.15vw,18px)}.header-inner .navigation-group{display:flex;flex:1;min-width:0;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px}}
 @media(max-width:760px){.main-nav a[aria-current="location"]{border-color:var(--accent)}}
+
+/* Phase 7B.3 — expanded dark palettes */
+html[data-theme="olive-ember"]{--bg:#141812;--panel:#252c21;--raised:#2e352a;--accent:#e88a3c;--text:#f1f3f5;--muted:#b5bdab;--border:#42493e}
+html[data-theme="ash-copper"]{--bg:#191b1d;--panel:#282b2e;--raised:#313437;--accent:#c98256;--text:#f1f3f5;--muted:#b7bcbf;--border:#45484b}
+html[data-theme="wasteland-sand"]{--bg:#1b1a16;--panel:#2b2922;--raised:#34322b;--accent:#c5b28a;--text:#f1f3f5;--muted:#b8b2a3;--border:#48463f}
+html[data-theme="blackened-bronze"]{--bg:#10110f;--panel:#20231e;--raised:#292c27;--accent:#b98b4d;--text:#f1f3f5;--muted:#b4b7ad;--border:#3d403b}
+html[data-theme="chernarus-dusk"]{--bg:#1b201e;--panel:#29322e;--raised:#323b37;--accent:#d3a76b;--text:#f1f3f5;--muted:#b2c0b8;--border:#464f4b}
+html[data-theme="obsidian-ember"]{--bg:#08090b;--panel:#151719;--raised:#1e2022;--accent:#ff6d24;--text:#f1f3f5;--muted:#a3a7ad;--border:#323436}
+html[data-theme="volcanic-ash"]{--bg:#101113;--panel:#1c1e21;--raised:#25272a;--accent:#e14b32;--text:#f1f3f5;--muted:#aaaeb5;--border:#393b3e}
+html[data-theme="tactical-black"]{--bg:#090c0a;--panel:#171b17;--raised:#202420;--accent:#99ad65;--text:#f1f3f5;--muted:#acb5a8;--border:#343834}
+html[data-theme="blackout-gold"]{--bg:#080809;--panel:#181819;--raised:#212122;--accent:#d9b45c;--text:#f1f3f5;--muted:#adadaf;--border:#353536}
+html[data-theme="reactor-amber"]{--bg:#0c0e10;--panel:#191c20;--raised:#222529;--accent:#ffb020;--text:#f1f3f5;--muted:#a8afb8;--border:#36393d}
+html[data-theme="phantom-steel"]{--bg:#090d12;--panel:#151d26;--raised:#1e262f;--accent:#7da8cf;--text:#f1f3f5;--muted:#9baaba;--border:#323a43}
+html[data-theme="crimson-night"]{--bg:#0c090a;--panel:#1c1518;--raised:#251e21;--accent:#d84b52;--text:#f1f3f5;--muted:#b5a7ab;--border:#393235}
+html[data-theme="ghost-recon"]{--bg:#0a0d0c;--panel:#171d1b;--raised:#202624;--accent:#63b49a;--text:#f1f3f5;--muted:#a5b5ae;--border:#343a38}
+html[data-theme="burnt-titanium"]{--bg:#0d0e10;--panel:#1e2023;--raised:#27292c;--accent:#ce895b;--text:#f1f3f5;--muted:#a9acb1;--border:#3b3d40}
+html[data-theme="midnight-violet"]{--bg:#0b0911;--panel:#1b1725;--raised:#24202e;--accent:#a68be5;--text:#f1f3f5;--muted:#b1a9c1;--border:#383442}
+html[data-theme="nuclear-olive"]{--bg:#0b0d08;--panel:#191e14;--raised:#22271d;--accent:#c0d35b;--text:#f1f3f5;--muted:#adb69d;--border:#363b31}
+html[data-theme="blackforge"]{--bg:#080909;--panel:#191b1c;--raised:#222425;--accent:#ed9847;--text:#f1f3f5;--muted:#a5aaad;--border:#363839}
+html[data-theme="iron-wolf"]{--bg:#090b0a;--panel:#191d19;--raised:#222622;--accent:#bd9b5c;--text:#f1f3f5;--muted:#a7afa7;--border:#363a36}
+html[data-theme="afterburner"]{--bg:#080a0e;--panel:#151a21;--raised:#1e232a;--accent:#ff8c32;--text:#f1f3f5;--muted:#a1abba;--border:#32373e}
+html[data-theme="monochrome"]{--bg:#080808;--panel:#191919;--raised:#222222;--accent:#d9d9d9;--text:#f1f3f5;--muted:#a5a5a5;--border:#363636}
+html[data-theme="carbon-flame"]{--bg:#080808;--panel:#161616;--raised:#1f1f1f;--accent:#ff944d;--text:#f1f3f5;--muted:#b5b5b5;--border:#333333}
+html[data-theme="black-forest"]{--bg:#070b09;--panel:#141d18;--raised:#1d2621;--accent:#81b28a;--text:#f1f3f5;--muted:#a9b8af;--border:#313a35}
+html[data-theme="arctic-night"]{--bg:#070b10;--panel:#141c26;--raised:#1d252f;--accent:#9bd4eb;--text:#f1f3f5;--muted:#aab8c8;--border:#313943}
+html[data-theme="smoked-brass"]{--bg:#090909;--panel:#1a1917;--raised:#232220;--accent:#c3a678;--text:#f1f3f5;--muted:#b8b2a7;--border:#373634}
+html[data-theme="signal-red"]{--bg:#090a0b;--panel:#191a1d;--raised:#222326;--accent:#ff6862;--text:#f1f3f5;--muted:#b3b5bc;--border:#36373a}
+.theme-label select{min-width:0;max-width:100%}

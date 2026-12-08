@@ -1,4 +1,6 @@
 ---
+import ThemeSelector from '../../components/ThemeSelector.astro';
+import ThemeBootstrap from '../../components/ThemeBootstrap.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
 import FileGuide from '../../components/FileGuide.astro';
 import '../../styles/global.css';
@@ -19,14 +21,14 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 <meta property="og:description" content="Browser-local text editing and export foundation."/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary"/>
-<script is:inline>try{const t=localStorage.getItem('adh-theme-v2');if(['midnight','field','orange','blue','steel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+<ThemeBootstrap/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
 <a class="brand" href={base+'/'} aria-label="Amarok Development home"><img class="logo" src={base + "/branding/amarok-field.svg"} alt="" width="128" height="128"/><span class="brand-wordmark">AMAROK<small>DEVELOPMENT HUB</small></span></a>
 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" hidden>Menu <span aria-hidden="true">☰</span></button><div class="navigation-group" id="mobile-navigation"><nav class="main-nav" aria-label="Main navigation"><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mods</a><a href={base+'/roadmap/'}>Roadmap</a><a href={base+'/community/'}>Community</a><a href={base+'/resources/'}>Resources</a><a href={base+'/tools/'} aria-current="location">Developer Tools</a><a href={base+'/updates/'}>Updates</a></nav>
-<label class="theme-label" for="theme">Theme<select id="theme"><option value="midnight">Midnight brass</option><option value="field">Field olive & brass</option><option value="orange">Ember orange</option><option value="blue">Glacier blue</option><option value="steel">Neutral steel</option></select></label></div>
+<ThemeSelector/></div>
 </div></header>
 
 
@@ -63,7 +65,7 @@ if(file&&editor&&name&&stats&&status&&restore){
  measure();
 }
 </script><footer><div class="shell footer-grid"><div class="footer-brand"><strong>AMAROK DEVELOPMENT</strong><p>Independent DayZ modding studio. Building assets, tools and resources for creators.</p><small>Development preview · V0.4.18</small></div><div><h2>Explore</h2><a href={base+'/'}>Home</a><a href={base+'/mods/'}>Mod library</a><a href={base+'/#projects'}>Featured mods</a><a href={base+'/roadmap/'}>Development roadmap</a><a href={base+'/updates/'}>Development updates</a></div><div><h2>Resources</h2><a href={base+'/community/'}>Modders, mappers & server owners</a><a href={base+'/resources/'}>Resource directory</a><a href={base+'/docs/'}>Documentation center</a><a href={base+'/tools/'}>Developer Tools</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848334513">Mapping Assets on Workshop ↗</a><a href="https://github.com/mrramborex/amarok-development-hub">GitHub ↗</a></div></div><div class="shell footer-bottom"><small>© 2026 Amarok Development · Independent community project, not affiliated with Bohemia Interactive.</small><a href="#main">Back to top ↑</a></div></footer>
-<script>const select=document.querySelector<HTMLSelectElement>('#theme');if(select){const current=document.documentElement.dataset.theme;if(current)select.value=current;select.addEventListener('change',()=>{document.documentElement.dataset.theme=select.value;try{localStorage.setItem('adh-theme-v2',select.value)}catch{}});}</script>
+
 <script>
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const group = document.querySelector<HTMLElement>('#mobile-navigation');

@@ -3,6 +3,7 @@ import {spawn} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {chromium,firefox,webkit} from 'playwright';
 import {relatedTools} from '../src/lib/related-tools.mjs';
+import {themes} from '../src/lib/themes.mjs';
 const data=name=>JSON.parse(readFileSync(new URL('../src/data/'+name+'.json',import.meta.url),'utf8'));
 const base='/amarok-development-hub';
 const origin='http://127.0.0.1:4330';
@@ -35,6 +36,11 @@ try{
         await nav.waitFor({state:'visible'});
         assert.equal(await menu.getAttribute('aria-expanded'),'true');
        }else{assert.ok(await nav.isVisible());assert.ok(!(await menu.isVisible()));}
+       const theme=page.locator('#theme');assert.deepEqual(await theme.locator('option').evaluateAll(os=>os.map(o=>o.value)),themes.map(t=>t[0]));
+       if(path==='/'){
+        for(const t of themes){await theme.selectOption(t[0]);await page.waitForFunction(id=>document.documentElement.dataset.theme===id,t[0]);assert.equal(await page.evaluate(()=>localStorage.getItem('adh-theme-v2')),t[0]);if(t.length>2)assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()),t[2]);}
+        await theme.selectOption('obsidian-ember');await page.waitForFunction(()=>localStorage.getItem('adh-theme-v2')==='obsidian-ember');
+       }else{assert.equal(await theme.inputValue(),'obsidian-ember');assert.equal(await page.locator('html').getAttribute('data-theme'),'obsidian-ember');}
        const links=await nav.locator('a').evaluateAll(as=>as.map(a=>({text:a.textContent.trim(),href:a.getAttribute('href')})));
        assert.deepEqual(links.map(a=>a.text),['Home','Mods','Roadmap','Community','Resources','Developer Tools','Updates']);
        assert.deepEqual(links.map(a=>a.href),['/','/mods/','/roadmap/','/community/','/resources/','/tools/','/updates/'].map(p=>base+p));
