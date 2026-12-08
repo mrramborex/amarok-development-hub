@@ -55,7 +55,7 @@
     "id": "composition-manager",
     "projectId": "AMS",
     "title": "Mapping File Toolkit",
-    "description": "Object Spawner JSON validation and dependency inspection. Four additional utilities planned.",
+    "description": "Object Spawner JSON validation, dependency inspection and duplicate detection. Three additional utilities planned.",
     "phase": "6G",
     "status": "development",
     "formats": [
