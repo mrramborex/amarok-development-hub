@@ -24,6 +24,8 @@ jobs:
         timeout-minutes: 5
         run: npm install --no-audit --no-fund
       - name: Verify preinstalled browser environment
+        env:
+          HOME: /root
         timeout-minutes: 3
         shell: bash
         run: |
@@ -45,5 +47,7 @@ jobs:
           }
           NODE
       - name: Run cross-browser regression tests
+        env:
+          HOME: /root
         timeout-minutes: 15
         run: npm run test:validation:browser
