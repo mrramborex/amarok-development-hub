@@ -222,18 +222,18 @@ export const themes=[
   [
     "silver-blue",
     "Silver & Blue",
-    "#dce3ea",
-    "#f2f5f8",
-    "#175b9b",
-    "#45586b"
+    "#aab5c0",
+    "#c4cdd5",
+    "#12477c",
+    "#344453"
   ],
   [
     "grey-red",
     "Grey & Red",
-    "#d1d3d6",
-    "#e9eaec",
-    "#a92331",
-    "#50535a"
+    "#969ba1",
+    "#b5b8bd",
+    "#821625",
+    "#30353b"
   ],
   [
     "industrial-concrete",

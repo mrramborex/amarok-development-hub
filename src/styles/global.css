@@ -95,8 +95,8 @@ html[data-theme="signal-red"]{--bg:#090a0b;--panel:#191a1d;--raised:#222326;--ac
 .theme-label select{min-width:0;max-width:100%}
 
 /* Phase 7B.3 — light and mid-tone alternatives */
-html[data-theme="silver-blue"]{color-scheme:light;--bg:#dce3ea;--panel:#f2f5f8;--raised:#e8ebee;--accent:#175b9b;--text:#20272e;--muted:#45586b;--border:#b2b9c0;--on-accent:#fff;--result-error:#982b32;--result-warning:#79500b;--result-success:#226641}
-html[data-theme="grey-red"]{color-scheme:light;--bg:#d1d3d6;--panel:#e9eaec;--raised:#dfe0e2;--accent:#a92331;--text:#20272e;--muted:#50535a;--border:#a7a9ac;--on-accent:#fff;--result-error:#982b32;--result-warning:#79500b;--result-success:#226641}
+html[data-theme="silver-blue"]{color-scheme:light;--bg:#aab5c0;--panel:#c4cdd5;--raised:#b8c2cb;--accent:#12477c;--text:#171e25;--muted:#344453;--border:#778695;--on-accent:#fff;--result-error:#781d25;--result-warning:#583800;--result-success:#164a2c}
+html[data-theme="grey-red"]{color-scheme:light;--bg:#969ba1;--panel:#b5b8bd;--raised:#a7abb1;--accent:#821625;--text:#171e25;--muted:#30353b;--border:#666d76;--on-accent:#fff;--result-error:#781d25;--result-warning:#583800;--result-success:#164a2c}
 html[data-theme="industrial-concrete"]{color-scheme:light;--bg:#d7d5d0;--panel:#eeece7;--raised:#e4e2dd;--accent:#995018;--text:#20272e;--muted:#59554e;--border:#adaba6;--on-accent:#fff;--result-error:#982b32;--result-warning:#79500b;--result-success:#226641}
 html[data-theme="field-khaki"]{color-scheme:light;--bg:#d9d6bd;--panel:#efeddb;--raised:#e5e3d1;--accent:#4d612d;--text:#20272e;--muted:#555b43;--border:#afac93;--on-accent:#fff;--result-error:#982b32;--result-warning:#79500b;--result-success:#226641}
 html[data-theme="alpine-white"]{color-scheme:light;--bg:#f3f5f6;--panel:#ffffff;--raised:#f5f5f5;--accent:#266d87;--text:#20272e;--muted:#465763;--border:#c9cbcc;--on-accent:#fff;--result-error:#982b32;--result-warning:#79500b;--result-success:#226641}
@@ -107,3 +107,6 @@ html[data-theme="ivory-brass"]{color-scheme:light;--bg:#f2eddf;--panel:#fffaf0;-
 html[data-theme="slate-amber"]{color-scheme:light;--bg:#c3c9d0;--panel:#e0e4e9;--raised:#d6dadf;--accent:#8c4b0b;--text:#20272e;--muted:#43505e;--border:#999fa6;--on-accent:#fff;--result-error:#982b32;--result-warning:#79500b;--result-success:#226641}
 html{--on-accent:#101214;--result-error:#f28b8b;--result-warning:#efc36b;--result-success:#79c99a}
 .primary{color:var(--on-accent)}
+
+/* Metallic mid-tone refinements: retain imagery; keep large chrome surfaces visibly silver/grey. */
+html:is([data-theme="silver-blue"],[data-theme="grey-red"]) :is(.site-header,footer){background:linear-gradient(115deg,var(--raised),var(--panel) 58%,var(--raised))}
