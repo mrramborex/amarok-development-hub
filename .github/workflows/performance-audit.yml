@@ -1,0 +1,45 @@
+name: Website performance audit
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'scripts/audit-performance.mjs'
+      - '.github/workflows/performance-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: performance-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.51.1-noble
+      options: --ipc=host
+    env:
+      ADH_BASE: /amarok-development-hub/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        timeout-minutes: 5
+        run: npm install --no-audit --no-fund
+      - name: Build preview
+        timeout-minutes: 8
+        run: npm run build
+      - name: Measure static website
+        timeout-minutes: 5
+        env:
+          HOME: /root
+        run: npm run performance:audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adh-performance-audit
+          path: performance-report/
+          if-no-files-found: warn
+          retention-days: 30
