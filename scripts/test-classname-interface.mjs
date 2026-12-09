@@ -44,7 +44,12 @@ try{
    await tab('productivity');const backupPending=page.waitForEvent('download');await l('backup').click();const backup=await backupPending;const bytes=await readFile(await backup.path());await tab('import');await l('clear').click();await tab('productivity');await l('restore').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:bytes});await page.waitForFunction(()=>document.querySelector('#cm-productivity-status').textContent.includes('Backup restored'));
    await l('manage-source').selectOption('Imported: Practice example');await l('rename').fill('Renamed test');await l('rename-source').click();await l('manage-source').selectOption('Imported: Renamed test');
    await tab('replacement');await l('replace-example').click();const original=await l('replace-input').inputValue();await tab('library');await tab('replacement');assert.equal(await l('replace-input').inputValue(),original);await l('replace-preview').click();assert.match(await l('replace-status').innerText(),/1 changes/);assert.ok(await l('replace-export').isDisabled());await l('replace-apply').click();assert.match(await l('replace-input').inputValue(),/name="WaterBottle"/);await l('replace-undo').click();assert.equal(await l('replace-input').inputValue(),original);await l('replace-redo').click();assert.match(await l('replace-input').inputValue(),/WaterBottle/);
-   await l('replace-reset').click();assert.equal(await l('replace-input').inputValue(),original);
+   await l('replace-reset').click();
+   // Native confirmation can finish after click resolves in Firefox; wait for the actual reset state.
+   await page.waitForFunction(expected=>document.querySelector('#cm-replace-input')?.value===expected,original);
+   assert.equal(await l('replace-input').inputValue(),original);
+   assert.ok(await l('replace-undo').isDisabled(),'Reset must clear undo history');
+   assert.ok(await l('replace-redo').isDisabled(),'Reset must clear redo history');
    await tab('gallery');await l('gallery-mode').selectOption('list');
    await l('gallery-query').fill('red fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-count').textContent.startsWith('1 matches'));
    assert.equal(await l('gallery-results').locator('img').count(),0);
