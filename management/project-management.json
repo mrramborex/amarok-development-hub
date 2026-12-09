@@ -492,6 +492,10 @@
         {
           "title": "Website-wide integration and responsive usability",
           "state": "accepted"
+        },
+        {
+          "title": "Glacier Blue visual identity and transparent Amarok Development branding",
+          "state": "accepted"
         }
       ],
       "dependencyReview": "unverified",
@@ -876,6 +880,13 @@
       "phase": "7B.2D",
       "passed": 34,
       "total": 34
+    },
+    {
+      "projectId": "ADH",
+      "test": 46,
+      "phase": "7B.3I",
+      "passed": 12,
+      "total": 12
     }
   ]
 }
