@@ -29,5 +29,8 @@ const logoBytes=readFileSync(new URL('../public/branding/amarok-development.png'
 assert.equal(logoBytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a','PNG signature');
 assert.equal(logoBytes.readUInt32BE(16),1402,'Logo width');assert.equal(logoBytes.readUInt32BE(20),1122,'Logo height');
 assert.equal(logoBytes[25],6,'RGBA logo');
-for(const path of pages('src/pages')){const source=read(path);assert.match(source,/<img class="logo"[^>]*\/branding\/amarok-development\.png/);assert.match(source,/<link rel="icon" type="image\/png"[^>]*\/branding\/amarok-development\.png/);assert.doesNotMatch(source,/\/branding\/(?:amarok-field|amarok-ember|amarok-glacier|favicon)\.svg/);}
+for(const path of pages('src/pages')){const source=read(path);assert.match(source,/<img class="logo"[^>]*\/branding\/amarok-header\.webp/);assert.match(source,/<link rel="icon" type="image\/png"[^>]*\/branding\/amarok-favicon\.png/);assert.doesNotMatch(source,/\/branding\/(?:amarok-field|amarok-ember|amarok-glacier|favicon)\.svg/);}
 console.log('Approved PNG branding source checks passed');
+
+assert.ok(readFileSync(new URL('../public/branding/amarok-header.webp',import.meta.url)).length<=50000);
+assert.ok(readFileSync(new URL('../public/branding/amarok-favicon.png',import.meta.url)).length<=20000);

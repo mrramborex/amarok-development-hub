@@ -1,0 +1,5 @@
+# Phase 7C.2A — Branding image optimization
+
+Baseline 811f3ed: build 150, deploy 147, regression 119 and performance audit 1 all passed. Audit measured 16 samples, zero local HTTP errors, 102 built files and 51,388,925 bytes. Cold uncompressed page resource baselines (same reported bytes at both viewport sizes): homepage 2,088,533; mods 1,666,835; mapping-assets project 1,745,403; tools 1,180,604; types 1,248,156; positions 13,992,986; classnames 7,807,581; mapping-files 1,266,448. Audit run 48369552484, artifact 16316013706.
+
+Generate header WebP 256x205 and padded transparent favicon PNG 64x64 from approved master using existing Astro sharp dependency. Verify exact Git blob hash, dimensions, alpha and byte budgets (50,000 and 20,000 bytes). Master unchanged. Update all 23 templates; retain current CSS display dimensions and original proportions. Preparation runs before build, dev and regression suite. Extend audit triggers for asset/UI changes. New CI must confirm generation and measured savings; no claimed measured improvement until then. Terrain and catalog work follow separate batches. No production merge.

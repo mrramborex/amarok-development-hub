@@ -4,6 +4,11 @@ on:
     branches: [develop]
     paths:
       - 'scripts/audit-performance.mjs'
+      - 'scripts/prepare-branding.mjs'
+      - 'src/pages/**'
+      - 'src/components/**'
+      - 'src/styles/**'
+      - 'public/branding/**'
       - '.github/workflows/performance-audit.yml'
   workflow_dispatch:
 permissions:
