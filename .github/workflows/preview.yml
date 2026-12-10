@@ -4,8 +4,7 @@ on:
     branches: [develop]
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  actions: read
 concurrency:
   group: adh-pages
   cancel-in-progress: false
@@ -13,22 +12,32 @@ jobs:
   build:
     if: github.ref == 'refs/heads/develop' && vars.ADH_PREVIEW_ENABLED == 'true'
     runs-on: ubuntu-latest
-    env:
-      ADH_BASE: /amarok-development-hub/
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      pages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # Cache npm tarballs only; npm still resolves and installs dependencies each run.
-      - name: Restore npm download cache
-        uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/adh-npm-cache
-          key: adh-npm-v1-${{ runner.os }}-${{ runner.arch }}-node22-${{ hashFiles('package.json', 'package-lock.json') }}
       - uses: actions/configure-pages@v5
-      - run: npm ci --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
-      - run: npm run build
+      - name: Find successful validation for this commit
+        id: validated
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/validated-build.mjs resolve
+      - name: Download exact-commit validated preview
+        uses: actions/download-artifact@v4
+        with:
+          name: adh-validated-preview
+          path: dist
+          run-id: ${{ steps.validated.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify downloaded artifact inventory and commit
+        run: node scripts/validated-build.mjs verify
       - name: Verify preview output
         run: |
           test -s dist/index.html
@@ -41,10 +50,23 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Reject superseded preview before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/develop" --jq '.object.sha')
+          test "$current" = "$GITHUB_SHA" || { echo "::error::Preview commit superseded; refusing stale deployment"; exit 1; }
       - name: Deploy preview
         id: deployment
         uses: actions/deploy-pages@v4
