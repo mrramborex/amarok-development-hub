@@ -28,6 +28,36 @@ jobs:
           path: ${{ runner.temp }}/adh-npm-cache
           key: adh-npm-v1-${{ runner.os }}-${{ runner.arch }}-node22-${{ hashFiles('package.json', 'package-lock.json') }}
       - run: npm install --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
+      - name: Capture resolved dependency lockfile
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const raw=readFileSync('package-lock.json');
+          const lock=JSON.parse(raw);
+          assert.equal(lock.lockfileVersion,3);
+          assert.equal(lock.packages['node_modules/playwright'].version,'1.51.1');
+          assert.equal(lock.packages['node_modules/astro'].version,'5.18.2','Review changed Astro version before locking');
+          for(const [name,p] of Object.entries(lock.packages)){
+            if(!name)continue;
+            assert.ok(p.integrity&&p.resolved,'Missing registry integrity: '+name);
+            const u=new URL(p.resolved);
+            assert.ok(u.protocol==='https:'&&u.hostname==='registry.npmjs.org'&&!u.username&&!u.password&&!u.search&&!u.hash,'Unexpected dependency origin: '+name);
+          }
+          console.log('ADH_LOCK_SHA256 '+createHash('sha256').update(raw).digest('hex'));
+          console.log('ADH_LOCK_BYTES '+raw.length);
+          const encoded=raw.toString('base64');
+          for(let i=0;i<encoded.length;i+=3000)console.log('ADH_LOCK_CHUNK '+String(i/3000).padStart(4,'0')+' '+encoded.slice(i,i+3000));
+          NODE
+      - name: Upload resolved lockfile for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: adh-resolved-lockfile
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Build and validate website
         shell: bash
         run: |
