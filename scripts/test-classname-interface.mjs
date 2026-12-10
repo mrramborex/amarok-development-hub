@@ -27,9 +27,23 @@ try{
    assert.match(await l('status').innerText(),/8\/8 official sources/);
    assert.equal(await l('results').inputValue(),'AMK_Bunker_Entrance');
    assert.match(await l('detail').innerText(),/user-tested pilot/);
-   await l('search').fill('Apple');await l('results').selectOption('Apple');await l('results').dispatchEvent('change');
+   await l('search').fill('Apple');await l('results').selectOption('Apple');
    await page.waitForFunction(()=>document.querySelector('#cm-detail h3')?.textContent==='Apple'&&document.querySelector('#cm-favorite')?.textContent==='Add favorite');
-   await l('favorite').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('adh-classnames-v1')||'{}').favorites?.includes('Apple'));assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('adh-classnames-v1')).favorites),['Apple']);await l('pick').click();assert.match(await l('selected-count').innerText(),/1 selected/);
+   // Favorite actions must remain above asynchronous preview content.
+   assert.ok(await l('favorite').evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('#cm-asset-panel'))&Node.DOCUMENT_POSITION_FOLLOWING)),'Favorite action precedes image preview');
+   const expectFavorites=async(expected,action)=>{
+    try{await page.waitForFunction(names=>JSON.stringify(JSON.parse(localStorage.getItem('adh-classnames-v1')||'{}').favorites||[])===JSON.stringify(names),expected,{timeout:10000});}
+    catch(e){const state=await page.evaluate(()=>({selection:document.querySelector('#cm-results')?.value,detail:document.querySelector('#cm-detail h3')?.textContent,button:document.querySelector('#cm-favorite')?.textContent,disabled:document.querySelector('#cm-favorite')?.disabled,storage:document.querySelector('#cm-storage-status')?.textContent,preview:document.querySelector('#cm-asset-status')?.textContent,favorites:JSON.parse(localStorage.getItem('adh-classnames-v1')||'{}').favorites,clicks:window.__adhFavoriteClicks}));throw Error(name+' '+action+' failed: '+JSON.stringify(state),{cause:e});}
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('adh-classnames-v1')).favorites),expected);
+   };
+   await page.evaluate(()=>{window.__adhFavoriteClicks=0;document.querySelector('#cm-favorite').addEventListener('click',()=>window.__adhFavoriteClicks++);});
+   await l('favorite').click();await expectFavorites(['Apple'],'mouse add favorite');
+   assert.equal(await l('favorite').innerText(),'Remove favorite');
+   await l('favorite').focus();await page.keyboard.press('Enter');await expectFavorites([],'keyboard remove favorite');
+   assert.equal(await l('favorite').innerText(),'Add favorite');
+   await l('favorite').click();await expectFavorites(['Apple'],'mouse re-add favorite');
+   assert.equal(await page.evaluate(()=>window.__adhFavoriteClicks),3,'Exactly three favorite clicks');
+   await l('pick').click();assert.match(await l('selected-count').innerText(),/1 selected/);
    await tab('productivity');await l('collection-name').fill('Test loot');await l('save-collection').click();
    await tab('import');await l('example').click();await l('preview').click();assert.match(await l('stats').innerText(),/4 valid entries/);assert.match(await l('stats').innerText(),/1 repeated/);
    await l('input').fill('CustomTestItem');assert.ok(await l('confirm').isDisabled());
