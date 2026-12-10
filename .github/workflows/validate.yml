@@ -21,7 +21,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      # Cache npm tarballs only; npm still resolves and installs dependencies each run.
+      - name: Restore npm download cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/adh-npm-cache
+          key: adh-npm-v1-${{ runner.os }}-${{ runner.arch }}-node22-${{ hashFiles('package.json', 'package-lock.json') }}
+      - run: npm install --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
       - name: Build and validate website
         shell: bash
         run: |
