@@ -55,6 +55,8 @@ jobs:
           test -s dist/index.html
           grep -q 'Amarok Development Hub' dist/index.html
           grep -q 'DEVELOPMENT PREVIEW' dist/index.html
+      - name: Generate validated artifact manifest
+        run: node scripts/validated-build.mjs write
       - uses: actions/upload-artifact@v4
         with:
           name: adh-validated-preview
