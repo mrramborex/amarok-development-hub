@@ -64,8 +64,18 @@ try{
    assert.equal(await l('replace-input').inputValue(),original);
    assert.ok(await l('replace-undo').isDisabled(),'Reset must clear undo history');
    assert.ok(await l('replace-redo').isDisabled(),'Reset must clear redo history');
-   await tab('gallery');await l('gallery-mode').selectOption('list');
+   await tab('gallery');
+   assert.equal(await l('gallery-mode').inputValue(),'list','List-first browsing is the default');
+   await l('gallery-query').fill('fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-count').textContent.startsWith('2 matches'));
+   assert.equal(await l('gallery-results').locator('.acav-list-picker button').count(),2);
+   assert.equal(await l('gallery-results').locator('.acav-card').count(),0,'No expanded cards before selection');
+   assert.equal(await l('gallery-results').locator('img').count(),0,'No list thumbnails before selection');
+   await l('gallery-results').locator('.acav-list-picker').getByRole('button',{name:'Apple',exact:true}).click();
+   assert.equal(await l('gallery-results').locator('.acav-card').count(),1);
+   assert.equal(await l('gallery-results').locator('.acav-card img').count(),1);
+   assert.equal(await l('gallery-results').locator('.acav-list-picker button[aria-pressed="true"]').innerText(),'Apple');
    await l('gallery-query').fill('red fruit');await page.waitForFunction(()=>document.querySelector('#cm-gallery-count').textContent.startsWith('1 matches'));
+   assert.equal(await l('gallery-results').locator('.acav-card').count(),0,'Search clears selected preview');
    assert.equal(await l('gallery-results').locator('img').count(),0);
    await l('gallery-mode').selectOption('gallery');const appleImage=l('gallery-results').locator('img[alt="Apple representative preview"]');await appleImage.scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const img=document.querySelector('#cm-gallery-results img[alt="Apple representative preview"]');return img?.complete&&img.naturalWidth===64&&img.naturalHeight===64;});await l('gallery-results').getByRole('button',{name:'Enlarge Apple',exact:true}).click();
    assert.ok(await l('asset-dialog').isVisible());await l('asset-plus').click();assert.equal(await l('asset-zoom').innerText(),'125%');await l('asset-reset').click();assert.equal(await l('asset-zoom').innerText(),'100%');await l('asset-close').click();
@@ -80,6 +90,14 @@ try{
    await l('gallery-source').selectOption('external');assert.match(await l('gallery-count').innerText(),/^0 matches/);
    await l('gallery-source').selectOption('');await l('gallery-availability').selectOption('missing');assert.match(await l('gallery-count').innerText(),/^0 matches/);
    await l('gallery-availability').selectOption('all');
+   await l('gallery-mode').selectOption('list');
+   await page.setViewportSize({width:1440,height:900});
+   assert.equal(await l('gallery-results').locator('.acav-card').count(),0,'Desktop list has no expanded cards before selection');
+   await l('gallery-results').locator('.acav-list-picker').getByRole('button',{name:'Apple',exact:true}).focus();
+   await page.keyboard.press('Enter');
+   assert.equal(await l('gallery-results').locator('.acav-card').count(),1,'Desktop keyboard selection opens one card');
+   await page.setViewportSize({width:390,height:844});
+   assert.equal(await l('gallery-results').locator('.acav-card').count(),1,'Mobile resize preserves selected card');
    const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body, body *')].map(e=>({tag:e.tagName,id:e.id,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width,scroll:e.scrollWidth,client:e.clientWidth})).filter(e=>(e.right>innerWidth+2||e.scroll>e.client+2)&&e.width>0).slice(0,20)}));assert.ok(layout.scroll<=layout.width+2,'mobile overflow: '+JSON.stringify(layout));
    assert.deepEqual(errors,[]);
    for(const route of ['types-editor','events-editor','spawnable-editor','configuration-workshop','economy']){await page.goto('http://127.0.0.1:4328/tools/'+route+'/',{waitUntil:'networkidle'});const menu=page.locator('.menu-toggle');await menu.waitFor({state:'visible'});await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'false');assert.deepEqual(errors,[],'Browser errors after loading '+route);const related=page.locator('[data-related-tools="'+route+'"]');await related.locator('summary').click();const link=related.locator('[data-related-id="classnames"]');assert.ok(await link.isVisible());assert.equal(await link.getAttribute('rel'),'noopener');assert.equal(await link.getAttribute('target'),'_blank');assert.match(await link.getAttribute('href'),/\/tools\/classnames\//);}
