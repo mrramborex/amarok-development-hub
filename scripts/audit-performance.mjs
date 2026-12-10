@@ -36,8 +36,17 @@ try{
   }
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
-const report={schemaVersion:1,commit:process.env.GITHUB_SHA||null,method:'Cold browser contexts; local static dist server, uncompressed HTTP, external requests blocked, no network/CPU throttling. Observed LCP and layout shift are lab samples, not field Core Web Vitals.',inventory:{fileCount:files.length,totalBytes:files.reduce((s,f)=>s+f.bytes,0),groups,largest:files.sort((a,b)=>b.bytes-a.bytes).slice(0,30)},results};
+// Track actual encoded JS/CSS resource bytes separately; inline code stays in document bytes.
+const assetKind=p=>/\.(?:m?js)$/.test(p)?'javascript':/\.css$/.test(p)?'stylesheet':null;
+for(const r of results){
+ r.codeResources={javascriptBytes:0,stylesheetBytes:0,javascriptCount:0,stylesheetCount:0};
+ for(const asset of r.resources){const kind=assetKind(asset.path);if(kind){r.codeResources[kind+'Bytes']+=asset.bytes;r.codeResources[kind+'Count']++;}}
+}
+const codeInventory={javascriptBytes:0,stylesheetBytes:0,javascriptCount:0,stylesheetCount:0};
+for(const file of files){const kind=assetKind(file.path);if(kind){codeInventory[kind+'Bytes']+=file.bytes;codeInventory[kind+'Count']++;}}
+const report={schemaVersion:2,codeInventory,commit:process.env.GITHUB_SHA||null,method:'Cold browser contexts; local static dist server, uncompressed HTTP, external requests blocked, no network/CPU throttling. Observed LCP and layout shift are lab samples, not field Core Web Vitals.',inventory:{fileCount:files.length,totalBytes:files.reduce((s,f)=>s+f.bytes,0),groups,largest:files.sort((a,b)=>b.bytes-a.bytes).slice(0,30)},results};
 await mkdir(out,{recursive:true});await writeFile(join(out,'baseline.json'),JSON.stringify(report,null,2)+'\n');
 const md=['# Amarok performance audit','',report.method,'','Built files: '+report.inventory.fileCount,'Built bytes: '+report.inventory.totalBytes,'','| Viewport | Route | Document + resource bytes | Load ms | Local HTTP errors |','|---|---|---:|---:|---:|',...results.map(r=>'| '+r.viewport+' | '+r.route+' | '+(r.documentBytes+r.resourceBytes)+' | '+r.loadMs.toFixed(1)+' | '+r.httpErrors.length+' |')].join('\n')+'\n';
-await writeFile(join(out,'summary.md'),md);console.log(md);
+const codeSummary=['','## JavaScript and stylesheet resources','','External code resources only; inline script/style bytes are included in the document total.','', '| Viewport | Route | JS bytes | CSS bytes | JS requests | CSS requests |','|---|---|---:|---:|---:|---:|',...results.map(r=>'| '+r.viewport+' | '+r.route+' | '+r.codeResources.javascriptBytes+' | '+r.codeResources.stylesheetBytes+' | '+r.codeResources.javascriptCount+' | '+r.codeResources.stylesheetCount+' |'),'','Built JavaScript bytes: '+codeInventory.javascriptBytes,'Built stylesheet bytes: '+codeInventory.stylesheetBytes,''].join('\n');
+await writeFile(join(out,'summary.md'),md+codeSummary);console.log(md+codeSummary);
 assert.equal(results.length,16,'All audit samples recorded');
