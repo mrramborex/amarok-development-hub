@@ -27,7 +27,7 @@ jobs:
           path: ${{ runner.temp }}/adh-npm-cache
           key: adh-npm-v1-${{ runner.os }}-${{ runner.arch }}-node22-${{ hashFiles('package.json', 'package-lock.json') }}
       - uses: actions/configure-pages@v5
-      - run: npm install --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
+      - run: npm ci --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
       - run: npm run build
       - name: Verify preview output
         run: |

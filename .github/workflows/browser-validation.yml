@@ -28,7 +28,7 @@ jobs:
           key: adh-npm-v1-${{ runner.os }}-${{ runner.arch }}-node22-${{ hashFiles('package.json', 'package-lock.json') }}
       - name: Install npm dependencies
         timeout-minutes: 5
-        run: npm install --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
+        run: npm ci --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
       - name: Verify preinstalled browser environment
         env:
           HOME: /root
