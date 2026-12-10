@@ -73,3 +73,46 @@ for(const [id,folder,size] of [['enoch','Enoch',12800],['sakhal','Sakhal',15360]
 }
 await writeFile(new URL('../public/terrain/acquisition-report.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
 console.log('Terrain acquisition summary: '+report.map(r=>r.id+'='+r.status).join(', '));
+
+
+ // Phase 7C.2B: optimize only the already accepted delivery PNGs.
+ // Never alter source PNGs, dimensions, or world calibration.
+ const {createRequire:makeRequire}=await import('node:module');
+ const {rm:remove,rename:move}=await import('node:fs/promises');
+ const requireSharp=makeRequire(makeRequire(import.meta.url).resolve('astro/package.json'));
+ const sharpOpt=requireSharp('sharp');
+ sharpOpt.cache(false);
+ sharpOpt.concurrency(1);
+ const optimization=[];
+ const pixelLimit=64*1024*1024;
+ const digest=b=>createHash('sha256').update(b).digest('hex');
+ const decoded=async b=>{
+  const {data,info}=await sharpOpt(b,{limitInputPixels:pixelLimit,failOn:'warning'}).toColourspace('srgb').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  return {width:info.width,height:info.height,channels:info.channels,hash:digest(data)};
+ };
+ for(const [id,file] of [['chernarusplus','official-1.23.png'],['enoch','official-ce.png'],['sakhal','official-ce.png'],['nasdara','official-ce.png']]){
+  const folder=new URL('../public/terrain/'+id+'/',import.meta.url);
+  const webp=file.replace(/\.png$/,'.webp');
+  const output=new URL(webp,folder),temp=new URL(webp+'.tmp',folder);
+  let original;
+  try{
+   await remove(output,{force:true});await remove(temp,{force:true});
+   original=await readFile(new URL(file,folder));
+   const width=original.readUInt32BE(16),height=original.readUInt32BE(20);
+   const entry={id,source:file,width,height,sourceBytes:original.length,sourceSha256:digest(original)};
+   if(width>16383||height>16383||width*height>pixelLimit){
+    optimization.push({...entry,status:'png',reason:'Safe WebP dimension or memory limit'});continue;
+   }
+   const candidate=await sharpOpt(original,{limitInputPixels:pixelLimit,failOn:'warning'}).toColourspace('srgb').webp({lossless:true,effort:6}).toBuffer();
+   if(candidate.length>=original.length){optimization.push({...entry,status:'png',reason:'WebP not smaller'});continue;}
+   const before=await decoded(original),after=await decoded(candidate);
+   if(before.width!==width||before.height!==height||before.width!==after.width||before.height!==after.height||before.channels!==after.channels||before.hash!==after.hash)throw Error('Decoded RGBA pixel comparison failed');
+   await writeFile(temp,candidate);await move(temp,output);
+   optimization.push({...entry,status:'verified',file:webp,bytes:candidate.length,sha256:digest(candidate),pixelSha256:before.hash,savingsPercent:Number((100*(1-candidate.length/original.length)).toFixed(2))});
+  }catch(error){
+   await remove(temp,{force:true});await remove(output,{force:true});
+   optimization.push({id,source:file,status:original?'png':'unavailable',sourceBytes:original?.length,reason:String(error.message)});
+  }
+ }
+ await writeFile(new URL('../public/terrain/optimization-report.json',import.meta.url),JSON.stringify({version:1,terrains:optimization},null,2)+'\n');
+ console.log('Terrain optimization: '+JSON.stringify(optimization));
