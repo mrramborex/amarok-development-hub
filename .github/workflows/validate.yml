@@ -6,9 +6,14 @@ on:
     branches: [main]
 permissions:
   contents: read
+# Isolate push validation from pull requests; cancel only superseded develop pushes.
+concurrency:
+  group: validate-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/develop' }}
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       ADH_BASE: /amarok-development-hub/
     steps:
@@ -17,7 +22,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
-      - run: npm run build
+      - name: Build and validate website
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          trap 'printf "Build and validation elapsed: %s seconds\\n" "$((SECONDS-start))" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          npm run build
       - name: Verify preview output
         run: |
           test -s dist/index.html
