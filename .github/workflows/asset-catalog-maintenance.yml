@@ -12,6 +12,9 @@ on:
       - 'scripts/monitor-classnames.mjs'
       - 'scripts/test-monitor-classnames.mjs'
       - 'scripts/prepare-classnames.mjs'
+      - 'scripts/audit-terrain-integrity.mjs'
+      - 'scripts/test-audit-terrain-integrity.mjs'
+      - 'scripts/prepare-terrain.mjs'
 permissions:
   contents: read
 concurrency:
@@ -20,7 +23,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +69,27 @@ jobs:
         if: always() && steps.classnames.outcome == 'success'
         timeout-minutes: 10
         run: node scripts/monitor-classnames.mjs
+      - name: Test terrain integrity assessment
+        if: always() && !cancelled()
+        run: node scripts/test-audit-terrain-integrity.mjs
+      - name: Install locked terrain preparation dependencies
+        if: always() && !cancelled()
+        id: terrain-deps
+        timeout-minutes: 5
+        run: npm ci --no-audit --no-fund
+      - name: Prepare terrain resources in isolated checkout
+        if: always() && steps.terrain-deps.outcome == 'success'
+        id: terrain-prepare
+        timeout-minutes: 8
+        run: |
+          rm -rf public/terrain
+          node scripts/prepare-terrain.mjs
+      - name: Verify terrain resource integrity
+        if: always() && !cancelled()
+        timeout-minutes: 5
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          node scripts/audit-terrain-integrity.mjs
       - name: Retain maintenance diagnostics
         if: always()
         uses: actions/upload-artifact@v4
