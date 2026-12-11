@@ -15,6 +15,10 @@ on:
       - 'scripts/audit-terrain-integrity.mjs'
       - 'scripts/test-audit-terrain-integrity.mjs'
       - 'scripts/prepare-terrain.mjs'
+      - 'scripts/audit-asset-images.mjs'
+      - 'scripts/resource-probe.mjs'
+      - 'scripts/test-resource-probe.mjs'
+      - 'scripts/audit-site-links.mjs'
 permissions:
   contents: read
 concurrency:
@@ -36,6 +40,8 @@ jobs:
         run: node scripts/test-asset-maintenance-report.mjs
       - name: Test classname revision monitoring
         run: node scripts/test-monitor-classnames.mjs
+      - name: Test resource monitoring
+        run: node scripts/test-resource-probe.mjs
       - name: Initialize report workspace
         run: |
           mkdir -p maintenance-report
@@ -68,6 +74,8 @@ jobs:
       - name: Monitor official classname revisions
         if: always() && steps.classnames.outcome == 'success'
         timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/monitor-classnames.mjs
       - name: Test terrain integrity assessment
         if: always() && !cancelled()

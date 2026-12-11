@@ -84,6 +84,21 @@ jobs:
           test -s dist/index.html
           grep -q 'Amarok Development Hub' dist/index.html
           grep -q 'DEVELOPMENT PREVIEW' dist/index.html
+      - name: Test website resource monitoring
+        run: node scripts/test-resource-probe.mjs
+      - name: Audit built website links
+        timeout-minutes: 4
+        env:
+          ADH_EXTERNAL_LINK_AUDIT: ${{ github.event_name == 'push' }}
+        run: node scripts/audit-site-links.mjs
+      - name: Retain website link diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adh-site-links
+          path: maintenance-report/site-links.*
+          if-no-files-found: warn
+          retention-days: 30
       - name: Generate validated artifact manifest
         id: manifest
         run: node scripts/validated-build.mjs write

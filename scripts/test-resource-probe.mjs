@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {probe,rotatingSample} from './resource-probe.mjs';
+import {classify,references} from './audit-site-links.mjs';
+const urls=Array.from({length:200},(_,i)=>'url'+i);
+assert.equal(rotatingSample(urls,96,0).length,96);
+assert.equal(new Set(rotatingSample(urls,96,604800000)).size,96);
+assert.notDeepEqual(rotatingSample(urls,96,0),rotatingSample(urls,96,604800000));
+const response=(status,type='image/png')=>new Response(null,{status,headers:{'content-type':type}});
+assert.equal((await probe('https://example.com',{image:true,fetcher:async()=>response(200)})).method,'HEAD');
+assert.equal((await probe('https://example.com',{image:true,fetcher:async(_,o)=>response(o.method==='HEAD'?405:206)})).method,'GET');
+assert.equal((await probe('https://example.com',{fetcher:async()=>response(404)})).state,'missing');
+assert.equal((await probe('https://example.com',{fetcher:async()=>response(503)})).state,'transient');
+assert.equal((await probe('https://example.com',{image:true,fetcher:async()=>response(200,'text/html')})).state,'unverified');
+assert.equal(classify('/amarok-development-hub/tools/','index.html').path,'tools/');
+assert.equal(classify('/wrong/','index.html').kind,'outside-base');
+assert.equal(classify('https://github.com/','index.html').kind,'external');
+assert.deepEqual(references('<a href="tools/"><img src="x.png">'),['tools/','x.png']);
+console.log('Resource monitoring tests: 12/12 PASS');

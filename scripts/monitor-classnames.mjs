@@ -25,8 +25,9 @@ export function parseNames(bytes,file){
  return {names,invalid};
 }
 async function request(url,max,json=false){
- const res=await fetch(url,{headers:{Accept:json?'application/vnd.github+json':'application/octet-stream','User-Agent':'Amarok-Development-Hub-maintenance'},redirect:'error',signal:AbortSignal.timeout(45000)});
- if(!res.ok)throw Error('HTTP '+res.status+' for '+url);
+ const auth=json&&new URL(url).origin==='https://api.github.com'&&process.env.GITHUB_TOKEN?{Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{};
+ const res=await fetch(url,{headers:{...auth,Accept:json?'application/vnd.github+json':'application/octet-stream','User-Agent':'Amarok-Development-Hub-maintenance'},redirect:'error',signal:AbortSignal.timeout(45000)});
+ if(!res.ok)throw Error('HTTP '+res.status+' for '+url+(res.headers.get('x-ratelimit-remaining')==='0'?' (API quota exhausted)':''));
  const reader=res.body.getReader();let size=0;const chunks=[];
  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max)throw Error('Response exceeds limit');chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}
  const bytes=Buffer.concat(chunks);return json?JSON.parse(bytes.toString('utf8')):bytes;
