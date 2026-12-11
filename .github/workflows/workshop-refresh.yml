@@ -3,15 +3,20 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: adh-workshop-refresh
+  cancel-in-progress: false
 jobs:
   refresh:
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/test-workshop-health.mjs
       - run: node scripts/sync-workshop.mjs
       - name: Save verified snapshot
         run: |

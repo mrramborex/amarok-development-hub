@@ -21,6 +21,12 @@ on:
       - 'scripts/audit-site-links.mjs'
       - 'scripts/audit-dependency-health.mjs'
       - 'scripts/test-dependency-health.mjs'
+      - 'scripts/workshop-health.mjs'
+      - 'scripts/audit-workshop.mjs'
+      - 'scripts/test-workshop-health.mjs'
+      - 'scripts/sync-workshop.mjs'
+      - 'src/data/workshop-registry.json'
+      - 'src/data/workshop-cache.json'
       - 'package.json'
       - 'package-lock.json'
 permissions:
@@ -31,7 +37,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -113,6 +119,15 @@ jobs:
         run: |
           export GITHUB_SHA="$(git rev-parse HEAD)"
           node scripts/audit-dependency-health.mjs
+      - name: Test Workshop maintenance assessment
+        if: always() && !cancelled()
+        run: node scripts/test-workshop-health.mjs
+      - name: Audit Workshop metadata
+        if: always() && !cancelled()
+        timeout-minutes: 5
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          node scripts/audit-workshop.mjs
       - name: Retain maintenance diagnostics
         if: always()
         uses: actions/upload-artifact@v4
