@@ -1,10 +1,11 @@
 name: Deploy development preview
 on:
-  push:
-    branches: [develop]
+  workflow_call:
 permissions:
   contents: read
   actions: read
+  pages: write
+  id-token: write
 concurrency:
   group: adh-pages
   cancel-in-progress: false
@@ -23,19 +24,11 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/configure-pages@v5
-      - name: Find successful validation for this commit
-        id: validated
-        timeout-minutes: 10
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/validated-build.mjs resolve
       - name: Download exact-commit validated preview
         uses: actions/download-artifact@v4
         with:
           name: adh-validated-preview
           path: dist
-          run-id: ${{ steps.validated.outputs.run_id }}
-          github-token: ${{ github.token }}
       - name: Verify downloaded artifact inventory and commit
         id: artifact-verify
         run: node scripts/validated-build.mjs verify
