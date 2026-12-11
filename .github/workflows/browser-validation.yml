@@ -22,6 +22,7 @@ jobs:
           node-version: '22'
       # Cache npm tarballs only; npm still resolves and installs dependencies each run.
       - name: Restore npm download cache
+        id: npm-cache
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/adh-npm-cache
@@ -30,6 +31,7 @@ jobs:
         timeout-minutes: 5
         run: npm ci --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
       - name: Verify preinstalled browser environment
+        id: browser-smoke
         env:
           HOME: /root
         timeout-minutes: 3
@@ -53,7 +55,30 @@ jobs:
           }
           NODE
       - name: Run cross-browser regression tests
+        id: browser-regression
         env:
           HOME: /root
         timeout-minutes: 15
-        run: npm run test:validation:browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          trap 'printf "Browser regression elapsed: %s seconds\\n" "$((SECONDS-start))" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          npm run test:validation:browser
+      - name: Workflow diagnostic summary
+        if: always()
+        shell: bash
+        env:
+          JOB_RESULT: ${{ job.status }}
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+          BROWSER_SMOKE: ${{ steps.browser-smoke.outcome }}
+          BROWSER_REGRESSION: ${{ steps.browser-regression.outcome }}
+        run: |
+          {
+            printf '## Chromium / Firefox / WebKit regression\n\n'
+            printf 'Commit: `%s`\n\n' "$GITHUB_SHA"
+            printf 'Job status: **%s**\n\n' "$JOB_RESULT"
+            printf "npm download cache: %s\\n\\n" "${CACHE_HIT:-miss or not reached}"
+            printf 'browser-smoke: %s\n\n' "${BROWSER_SMOKE:-not reached}"
+            printf 'browser-regression: %s\n\n' "${BROWSER_REGRESSION:-not reached}"
+          } >> "$GITHUB_STEP_SUMMARY"

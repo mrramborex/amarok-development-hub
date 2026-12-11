@@ -23,6 +23,7 @@ jobs:
           node-version: '22'
       # Cache npm tarballs only; npm still resolves and installs dependencies each run.
       - name: Restore npm download cache
+        id: npm-cache
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/adh-npm-cache
@@ -43,7 +44,11 @@ jobs:
             assert.equal(installed.version,lock.packages['node_modules/'+name].version);
           }
           NODE
+      - name: Test artifact integrity safeguards
+        id: artifact-tests
+        run: node scripts/test-validated-build.mjs
       - name: Build and validate website
+        id: website-build
         shell: bash
         run: |
           set -euo pipefail
@@ -56,6 +61,7 @@ jobs:
           grep -q 'Amarok Development Hub' dist/index.html
           grep -q 'DEVELOPMENT PREVIEW' dist/index.html
       - name: Generate validated artifact manifest
+        id: manifest
         run: node scripts/validated-build.mjs write
       - uses: actions/upload-artifact@v4
         with:
@@ -63,3 +69,22 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 14
+      - name: Workflow diagnostic summary
+        if: always()
+        shell: bash
+        env:
+          JOB_RESULT: ${{ job.status }}
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+          ARTIFACT_TESTS: ${{ steps.artifact-tests.outcome }}
+          WEBSITE_BUILD: ${{ steps.website-build.outcome }}
+          MANIFEST: ${{ steps.manifest.outcome }}
+        run: |
+          {
+            printf '## Development validation\n\n'
+            printf 'Commit: `%s`\n\n' "$GITHUB_SHA"
+            printf 'Job status: **%s**\n\n' "$JOB_RESULT"
+            printf "npm download cache: %s\\n\\n" "${CACHE_HIT:-miss or not reached}"
+            printf 'artifact-tests: %s\n\n' "${ARTIFACT_TESTS:-not reached}"
+            printf 'website-build: %s\n\n' "${WEBSITE_BUILD:-not reached}"
+            printf 'manifest: %s\n\n' "${MANIFEST:-not reached}"
+          } >> "$GITHUB_STEP_SUMMARY"

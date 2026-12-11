@@ -7,6 +7,10 @@ import {setTimeout as delay} from 'node:timers/promises';
 const mode=process.argv[2], root='dist', manifestName='adh-build-manifest.json';
 const sha=process.env.GITHUB_SHA;
 assert.match(sha||'',/^[a-f0-9]{40}$/,'Expected full commit SHA');
+async function report(message){
+  console.log(message);
+  if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,message+'\n\n');
+}
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function inventory(dir=root){
   const files=[];
@@ -28,7 +32,7 @@ if(mode==='write'){
   assert.ok(files.some(f=>f.path==='index.html'&&f.bytes>0));
   assert.ok(files.some(f=>f.path==='terrain/chernarusplus/official-1.23.png'&&f.bytes>0));
   await writeFile(join(root,manifestName),JSON.stringify({schemaVersion:1,commit:sha,base:'/amarok-development-hub/',files},null,2)+'\n');
-  console.log('Validated artifact manifest: '+files.length+' files; commit '+sha);
+  await report('Validated artifact manifest: '+files.length+' files; commit '+sha);
 }else if(mode==='verify'){
   const m=JSON.parse(await readFile(join(root,manifestName),'utf8'));
   assert.equal(m.schemaVersion,1);assert.equal(m.commit,sha,'Artifact commit mismatch');
@@ -38,7 +42,7 @@ if(mode==='write'){
   assert.ok(actual.some(f=>f.path==='terrain/chernarusplus/official-1.23.png'&&f.bytes>0));
   assert.deepEqual(actual,m.files,'Artifact inventory or SHA-256 mismatch');
   await unlink(join(root,manifestName));
-  console.log('Verified '+actual.length+' artifact files for exact commit '+sha);
+  await report('Verified '+actual.length+' artifact files for exact commit '+sha);
 }else if(mode==='resolve'){
   assert.ok(process.env.GITHUB_TOKEN,'Missing read-only workflow token');
   assert.equal(process.env.GITHUB_REF,'refs/heads/develop');
@@ -56,7 +60,7 @@ if(mode==='write'){
       assert.equal(run.conclusion,'success','Exact-commit validation did not succeed');
       assert.ok(Number.isSafeInteger(run.id));
       await appendFile(process.env.GITHUB_OUTPUT,'run_id='+run.id+'\n');
-      console.log('Successful exact-commit validation run '+run.id);
+      await report('Successful exact-commit validation run '+run.id);
       break;
     }
     if(i===47)throw Error('Timed out awaiting exact-commit validation');

@@ -37,6 +37,7 @@ jobs:
           run-id: ${{ steps.validated.outputs.run_id }}
           github-token: ${{ github.token }}
       - name: Verify downloaded artifact inventory and commit
+        id: artifact-verify
         run: node scripts/validated-build.mjs verify
       - name: Verify preview output
         run: |
@@ -46,6 +47,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Workflow diagnostic summary
+        if: always()
+        shell: bash
+        env:
+          JOB_RESULT: ${{ job.status }}
+          ARTIFACT_VERIFY: ${{ steps.artifact-verify.outcome }}
+        run: |
+          {
+            printf '## Preview artifact preparation\n\n'
+            printf 'Commit: `%s`\n\n' "$GITHUB_SHA"
+            printf 'Job status: **%s**\n\n' "$JOB_RESULT"
+            printf 'artifact-verify: %s\n\n' "${ARTIFACT_VERIFY:-not reached}"
+          } >> "$GITHUB_STEP_SUMMARY"
   deploy:
     needs: build
     if: github.ref == 'refs/heads/develop'
@@ -60,6 +74,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Reject superseded preview before publishing
+        id: current-commit
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -70,3 +85,18 @@ jobs:
       - name: Deploy preview
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Workflow diagnostic summary
+        if: always()
+        shell: bash
+        env:
+          JOB_RESULT: ${{ job.status }}
+          CURRENT_COMMIT: ${{ steps.current-commit.outcome }}
+          DEPLOYMENT: ${{ steps.deployment.outcome }}
+        run: |
+          {
+            printf '## Preview deployment\n\n'
+            printf 'Commit: `%s`\n\n' "$GITHUB_SHA"
+            printf 'Job status: **%s**\n\n' "$JOB_RESULT"
+            printf 'current-commit: %s\n\n' "${CURRENT_COMMIT:-not reached}"
+            printf 'deployment: %s\n\n' "${DEPLOYMENT:-not reached}"
+          } >> "$GITHUB_STEP_SUMMARY"
