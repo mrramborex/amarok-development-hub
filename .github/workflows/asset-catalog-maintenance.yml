@@ -19,6 +19,10 @@ on:
       - 'scripts/resource-probe.mjs'
       - 'scripts/test-resource-probe.mjs'
       - 'scripts/audit-site-links.mjs'
+      - 'scripts/audit-dependency-health.mjs'
+      - 'scripts/test-dependency-health.mjs'
+      - 'package.json'
+      - 'package-lock.json'
 permissions:
   contents: read
 concurrency:
@@ -27,7 +31,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -98,6 +102,17 @@ jobs:
         run: |
           export GITHUB_SHA="$(git rev-parse HEAD)"
           node scripts/audit-terrain-integrity.mjs
+      - name: Test dependency health assessment
+        if: always() && !cancelled()
+        run: node scripts/test-dependency-health.mjs
+      - name: Audit dependency and workflow health
+        if: always() && !cancelled()
+        timeout-minutes: 8
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          node scripts/audit-dependency-health.mjs
       - name: Retain maintenance diagnostics
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {actionRefs,lockIssues} from './audit-dependency-health.mjs';
+const manifest={dependencies:{astro:'^5.0.0'},devDependencies:{playwright:'1.51.1'}};
+const lock={lockfileVersion:3,packages:{'':manifest,'node_modules/astro':{version:'5.18.2'},'node_modules/playwright':{version:'1.51.1'}}};
+const container='mcr.microsoft.com/playwright:v1.51.1-noble';
+assert.deepEqual(lockIssues(manifest,lock,'a','a',container),[]);
+assert.ok(lockIssues(manifest,lock,'a','b',container).includes('Lockfile checksum mismatch'));
+assert.ok(lockIssues(manifest,{...lock,lockfileVersion:2},'a','a',container).includes('Unsupported lockfile version'));
+assert.ok(lockIssues(manifest,lock,'a','a','wrong').includes('Playwright container mismatch'));
+assert.ok(lockIssues({...manifest,dependencies:{astro:'6'}},lock,'a','a',container).includes('Dependency mismatch: astro'));
+assert.deepEqual(actionRefs(['- uses: actions/checkout@v4\n  uses: ./.github/workflows/test.yml\n- uses: actions/checkout@v4']),['actions/checkout@v4']);
+assert.deepEqual(actionRefs(['  uses: actions/setup-node@v4\n  uses: actions/upload-artifact@v4']),['actions/setup-node@v4','actions/upload-artifact@v4']);
+console.log('Dependency health tests: 7/7 PASS');
