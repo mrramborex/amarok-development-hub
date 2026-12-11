@@ -54,11 +54,11 @@
     "failure": 84163924
   },
   "catalog": {
-    "source": "Conservative provisional combined JSON size ceiling derived from measured classname route; individual historical file sizes not recovered.",
+    "source": "Measured delivered JSON sizes from successful performance audit",
     "combined": {
-      "baseline": 6671744,
-      "warning": 7005331,
-      "failure": 7338918
+      "baseline": 6529075,
+      "warning": 6855528,
+      "failure": 7181982
     },
     "officialRevision": "69c98ce6d86f05aa1c19484007e450b0a4718957",
     "officialSources": 8,
@@ -66,6 +66,13 @@
     "officialNames": 3188,
     "providerRecords": 15653,
     "exactNames": 3003,
-    "uniqueImageMatches": 2997
+    "uniqueImageMatches": 2997,
+    "measurement": {
+      "commit": "033985d0818ce78c0786cbfa65691c74286e90c2",
+      "runId": 48820770764,
+      "jobId": 150109340956,
+      "vanillaBytes": 1215265,
+      "catalogBytes": 5313810
+    }
   }
 }

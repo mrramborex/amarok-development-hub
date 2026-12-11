@@ -9,7 +9,8 @@ export function validateAssetBudget(c,b){
  if(c?.schemaVersion!==1||c.mode!=='evaluation-only'||c.baselineId!==b?.id||c.baselineCommit!==b.source?.commit||c.terrainSourceCommit!==b.terrainReference?.sourceCommit)throw Error('Asset budget provenance mismatch');
  if(!Array.isArray(c.terrains)||c.terrains.length!==4||new Set(c.terrains.map(t=>t.id)).size!==4)throw Error('Invalid terrain budget inventory');
  for(const id of ids){const t=c.terrains.find(t=>t.id===id),r=b.terrainReference.terrains.find(t=>t.id===id);if(!t||!r||t.pngBytes!==r.pngBytes||!same(t.webp,limit(r.webpBytes,3,5)))throw Error('Invalid terrain budget: '+id);}
- if(!same(c.combinedWebp,limit(b.terrainReference.terrains.reduce((n,t)=>n+t.webpBytes,0),3,5))||!same(c.build,limit(b.inventory.totalBytes,5,10))||!same(c.catalog?.combined,limit(b.samples.find(s=>s.route==='/tools/classnames/').totalBytes,5,10)))throw Error('Invalid aggregate budget');
+ if(!same(c.combinedWebp,limit(b.terrainReference.terrains.reduce((n,t)=>n+t.webpBytes,0),3,5))||!same(c.build,limit(b.inventory.totalBytes,5,10))||!same(c.catalog?.combined,limit(c.catalog.measurement.vanillaBytes+c.catalog.measurement.catalogBytes,5,10)))throw Error('Invalid aggregate budget');
+ if(!same(c.catalog.measurement,{commit:'033985d0818ce78c0786cbfa65691c74286e90c2',runId:48820770764,jobId:150109340956,vanillaBytes:1215265,catalogBytes:5313810}))throw Error('Catalog measurement provenance mismatch');
  if(!/^[a-f0-9]{40}$/.test(c.catalog.officialRevision)||c.catalog.officialSources!==8||['officialRecords','officialNames','providerRecords','exactNames','uniqueImageMatches'].some(k=>!integer(c.catalog[k])||!c.catalog[k]))throw Error('Invalid catalog reference');
 }
 export function evaluateAssets(data,c,b,commit){

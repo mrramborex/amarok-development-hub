@@ -57,6 +57,9 @@ jobs:
           node scripts/evaluate-route-budgets.mjs
           node scripts/evaluate-code-budgets.mjs
           node scripts/evaluate-asset-budgets.mjs
+      - name: Consolidate performance regression results
+        if: always() && !cancelled()
+        run: node scripts/consolidate-performance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
