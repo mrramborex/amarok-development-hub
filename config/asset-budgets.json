@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "ADH-ASSET-BUDGET-01",
+  "mode": "evaluation-only",
+  "baselineId": "ADH-PERF-BASELINE-02",
+  "baselineCommit": "75c2ca2f1248cf75cd16a20c587c433b9e2de88b",
+  "terrainSourceCommit": "6e22cd488a5e3a9ae1f54ca9ae7a6e6c13e0bea1",
+  "terrains": [
+    {
+      "id": "chernarusplus",
+      "pngBytes": 6349393,
+      "webp": {
+        "baseline": 4796930,
+        "warning": 4940837,
+        "failure": 5036776
+      }
+    },
+    {
+      "id": "enoch",
+      "pngBytes": 20846240,
+      "webp": {
+        "baseline": 11989404,
+        "warning": 12349086,
+        "failure": 12588874
+      }
+    },
+    {
+      "id": "sakhal",
+      "pngBytes": 4712480,
+      "webp": {
+        "baseline": 2972778,
+        "warning": 3061961,
+        "failure": 3121416
+      }
+    },
+    {
+      "id": "nasdara",
+      "pngBytes": 8444993,
+      "webp": {
+        "baseline": 5335582,
+        "warning": 5495649,
+        "failure": 5602361
+      }
+    }
+  ],
+  "combinedWebp": {
+    "baseline": 25094694,
+    "warning": 25847534,
+    "failure": 26349428
+  },
+  "build": {
+    "baseline": 76512659,
+    "warning": 80338291,
+    "failure": 84163924
+  },
+  "catalog": {
+    "source": "Conservative provisional combined JSON size ceiling derived from measured classname route; individual historical file sizes not recovered.",
+    "combined": {
+      "baseline": 6671744,
+      "warning": 7005331,
+      "failure": 7338918
+    },
+    "officialRevision": "69c98ce6d86f05aa1c19484007e450b0a4718957",
+    "officialSources": 8,
+    "officialRecords": 11801,
+    "officialNames": 3188,
+    "providerRecords": 15653,
+    "exactNames": 3003,
+    "uniqueImageMatches": 2997
+  }
+}

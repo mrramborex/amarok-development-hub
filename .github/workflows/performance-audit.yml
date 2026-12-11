@@ -52,10 +52,11 @@ jobs:
         env:
           HOME: /root
         run: npm run performance:audit
-      - name: Evaluate route and code budgets (report only)
+      - name: Evaluate route, code and asset budgets (report only)
         run: |
           node scripts/evaluate-route-budgets.mjs
           node scripts/evaluate-code-budgets.mjs
+          node scripts/evaluate-asset-budgets.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
