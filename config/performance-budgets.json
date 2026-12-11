@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "ADH-PERF-BUDGET-01",
+  "baselineId": "ADH-PERF-BASELINE-02",
+  "baselineCommit": "75c2ca2f1248cf75cd16a20c587c433b9e2de88b",
+  "mode": "evaluation-only",
+  "auditSchemaVersion": 2,
+  "policy": {
+    "warningPercent": 5,
+    "failurePercent": 10,
+    "rounding": "floor",
+    "localHttpErrors": 0,
+    "pageErrors": 0,
+    "timing": "diagnostic-only"
+  },
+  "samples": [
+    {
+      "route": "/",
+      "viewport": 390,
+      "baselineBytes": 951359,
+      "warningBytes": 998926,
+      "failureBytes": 1046494
+    },
+    {
+      "route": "/mods/",
+      "viewport": 390,
+      "baselineBytes": 529661,
+      "warningBytes": 556144,
+      "failureBytes": 582627
+    },
+    {
+      "route": "/mods/mapping-assets/",
+      "viewport": 390,
+      "baselineBytes": 608229,
+      "warningBytes": 638640,
+      "failureBytes": 669051
+    },
+    {
+      "route": "/tools/",
+      "viewport": 390,
+      "baselineBytes": 43430,
+      "warningBytes": 45601,
+      "failureBytes": 47773
+    },
+    {
+      "route": "/tools/types-editor/",
+      "viewport": 390,
+      "baselineBytes": 110982,
+      "warningBytes": 116531,
+      "failureBytes": 122080
+    },
+    {
+      "route": "/tools/positions-editor/",
+      "viewport": 390,
+      "baselineBytes": 9753426,
+      "warningBytes": 10241097,
+      "failureBytes": 10728768
+    },
+    {
+      "route": "/tools/classnames/",
+      "viewport": 390,
+      "baselineBytes": 6671744,
+      "warningBytes": 7005331,
+      "failureBytes": 7338918
+    },
+    {
+      "route": "/tools/mapping-files/",
+      "viewport": 390,
+      "baselineBytes": 129274,
+      "warningBytes": 135737,
+      "failureBytes": 142201
+    },
+    {
+      "route": "/",
+      "viewport": 1440,
+      "baselineBytes": 951359,
+      "warningBytes": 998926,
+      "failureBytes": 1046494
+    },
+    {
+      "route": "/mods/",
+      "viewport": 1440,
+      "baselineBytes": 529661,
+      "warningBytes": 556144,
+      "failureBytes": 582627
+    },
+    {
+      "route": "/mods/mapping-assets/",
+      "viewport": 1440,
+      "baselineBytes": 608229,
+      "warningBytes": 638640,
+      "failureBytes": 669051
+    },
+    {
+      "route": "/tools/",
+      "viewport": 1440,
+      "baselineBytes": 43430,
+      "warningBytes": 45601,
+      "failureBytes": 47773
+    },
+    {
+      "route": "/tools/types-editor/",
+      "viewport": 1440,
+      "baselineBytes": 110982,
+      "warningBytes": 116531,
+      "failureBytes": 122080
+    },
+    {
+      "route": "/tools/positions-editor/",
+      "viewport": 1440,
+      "baselineBytes": 9753426,
+      "warningBytes": 10241097,
+      "failureBytes": 10728768
+    },
+    {
+      "route": "/tools/classnames/",
+      "viewport": 1440,
+      "baselineBytes": 6671744,
+      "warningBytes": 7005331,
+      "failureBytes": 7338918
+    },
+    {
+      "route": "/tools/mapping-files/",
+      "viewport": 1440,
+      "baselineBytes": 129274,
+      "warningBytes": 135737,
+      "failureBytes": 142201
+    }
+  ]
+}

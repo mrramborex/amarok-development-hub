@@ -71,6 +71,10 @@ jobs:
       - name: Test artifact integrity safeguards
         id: artifact-tests
         run: node scripts/test-validated-build.mjs
+      - name: Validate performance budget configuration
+        run: |
+          node scripts/evaluate-route-budgets.mjs --validate
+          node scripts/test-route-budgets.mjs
       - name: Build and validate website
         id: website-build
         shell: bash
