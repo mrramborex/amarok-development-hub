@@ -35,7 +35,7 @@ jobs:
                 required=false
                 while IFS= read -r -d '' path; do
                   case "$path" in
-                    scripts/audit-performance.mjs|scripts/validated-build.mjs|scripts/prepare-branding.mjs|.github/workflows/validate.yml|.github/workflows/performance-audit.yml|src/pages/*|src/components/*|src/styles/*|public/branding/*) required=true ;;
+                    config/performance-baseline.json|config/performance-budgets.json|config/code-budgets.json|scripts/evaluate-route-budgets.mjs|scripts/evaluate-code-budgets.mjs|scripts/test-code-budgets.mjs|scripts/test-route-budgets.mjs|scripts/audit-performance.mjs|scripts/validated-build.mjs|scripts/prepare-branding.mjs|.github/workflows/validate.yml|.github/workflows/performance-audit.yml|src/pages/*|src/components/*|src/styles/*|public/branding/*) required=true ;;
                   esac
                 done < "$RUNNER_TEMP/adh-changed-files"
               fi
@@ -75,6 +75,8 @@ jobs:
         run: |
           node scripts/evaluate-route-budgets.mjs --validate
           node scripts/test-route-budgets.mjs
+          node scripts/evaluate-code-budgets.mjs --validate
+          node scripts/test-code-budgets.mjs
       - name: Build and validate website
         id: website-build
         shell: bash

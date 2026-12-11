@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "id": "ADH-CODE-BUDGET-01",
+  "baselineId": "ADH-PERF-BASELINE-02",
+  "baselineCommit": "75c2ca2f1248cf75cd16a20c587c433b9e2de88b",
+  "mode": "evaluation-only",
+  "auditSchemaVersion": 2,
+  "inventory": {
+    "javascriptBytes": {
+      "baseline": 224610,
+      "warning": 235840,
+      "failure": 247071
+    },
+    "stylesheetBytes": {
+      "baseline": 39044,
+      "warning": 40996,
+      "failure": 42948
+    }
+  },
+  "samples": [
+    {
+      "route": "/",
+      "viewport": 390,
+      "javascriptBytes": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetBytes": {
+        "baseline": 12196,
+        "warning": 12805,
+        "failure": 13415
+      },
+      "javascriptCount": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetCount": {
+        "baseline": 1,
+        "warning": 1,
+        "failure": 2
+      }
+    },
+    {
+      "route": "/mods/",
+      "viewport": 390,
+      "javascriptBytes": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetBytes": {
+        "baseline": 12196,
+        "warning": 12805,
+        "failure": 13415
+      },
+      "javascriptCount": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetCount": {
+        "baseline": 1,
+        "warning": 1,
+        "failure": 2
+      }
+    },
+    {
+      "route": "/mods/mapping-assets/",
+      "viewport": 390,
+      "javascriptBytes": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetBytes": {
+        "baseline": 12196,
+        "warning": 12805,
+        "failure": 13415
+      },
+      "javascriptCount": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetCount": {
+        "baseline": 1,
+        "warning": 1,
+        "failure": 2
+      }
+    },
+    {
+      "route": "/tools/",
+      "viewport": 390,
+      "javascriptBytes": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetBytes": {
+        "baseline": 12196,
+        "warning": 12805,
+        "failure": 13415
+      },
+      "javascriptCount": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetCount": {
+        "baseline": 1,
+        "warning": 1,
+        "failure": 2
+      }
+    },
+    {
+      "route": "/tools/types-editor/",
+      "viewport": 390,
+      "javascriptBytes": {
+        "baseline": 34819,
+        "warning": 36559,
+        "failure": 38300
+      },
+      "stylesheetBytes": {
+        "baseline": 19327,
+        "warning": 20293,
+        "failure": 21259
+      },
+      "javascriptCount": {
+        "baseline": 4,
+        "warning": 4,
+        "failure": 5
+      },
+      "stylesheetCount": {
+        "baseline": 2,
+        "warning": 2,
+        "failure": 3
+      }
+    },
+    {
+      "route": "/tools/positions-editor/",
+      "viewport": 390,
+      "javascriptBytes": {
+        "baseline": 53887,
+        "warning": 56581,
+        "failure": 59275
+      },
+      "stylesheetBytes": {
+        "baseline": 33581,
+        "warning": 35260,
+        "failure": 36939
+      },
+      "javascriptCount": {
+        "baseline": 4,
+        "warning": 4,
+        "failure": 5
+      },
+      "stylesheetCount": {
+        "baseline": 3,
+        "warning": 3,
+        "failure": 4
+      }
+    },
+    {
+      "route": "/tools/classnames/",
+      "viewport": 390,
+      "javascriptBytes": {
+        "baseline": 50720,
+        "warning": 53256,
+        "failure": 55792
+      },
+      "stylesheetBytes": {
+        "baseline": 19327,
+        "warning": 20293,
+        "failure": 21259
+      },
+      "javascriptCount": {
+        "baseline": 4,
+        "warning": 4,
+        "failure": 5
+      },
+      "stylesheetCount": {
+        "baseline": 2,
+        "warning": 2,
+        "failure": 3
+      }
+    },
+    {
+      "route": "/tools/mapping-files/",
+      "viewport": 390,
+      "javascriptBytes": {
+        "baseline": 45239,
+        "warning": 47500,
+        "failure": 49762
+      },
+      "stylesheetBytes": {
+        "baseline": 24790,
+        "warning": 26029,
+        "failure": 27269
+      },
+      "javascriptCount": {
+        "baseline": 3,
+        "warning": 3,
+        "failure": 4
+      },
+      "stylesheetCount": {
+        "baseline": 3,
+        "warning": 3,
+        "failure": 4
+      }
+    },
+    {
+      "route": "/",
+      "viewport": 1440,
+      "javascriptBytes": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetBytes": {
+        "baseline": 12196,
+        "warning": 12805,
+        "failure": 13415
+      },
+      "javascriptCount": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetCount": {
+        "baseline": 1,
+        "warning": 1,
+        "failure": 2
+      }
+    },
+    {
+      "route": "/mods/",
+      "viewport": 1440,
+      "javascriptBytes": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetBytes": {
+        "baseline": 12196,
+        "warning": 12805,
+        "failure": 13415
+      },
+      "javascriptCount": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetCount": {
+        "baseline": 1,
+        "warning": 1,
+        "failure": 2
+      }
+    },
+    {
+      "route": "/mods/mapping-assets/",
+      "viewport": 1440,
+      "javascriptBytes": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetBytes": {
+        "baseline": 12196,
+        "warning": 12805,
+        "failure": 13415
+      },
+      "javascriptCount": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetCount": {
+        "baseline": 1,
+        "warning": 1,
+        "failure": 2
+      }
+    },
+    {
+      "route": "/tools/",
+      "viewport": 1440,
+      "javascriptBytes": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetBytes": {
+        "baseline": 12196,
+        "warning": 12805,
+        "failure": 13415
+      },
+      "javascriptCount": {
+        "baseline": 0,
+        "warning": 0,
+        "failure": 0
+      },
+      "stylesheetCount": {
+        "baseline": 1,
+        "warning": 1,
+        "failure": 2
+      }
+    },
+    {
+      "route": "/tools/types-editor/",
+      "viewport": 1440,
+      "javascriptBytes": {
+        "baseline": 34819,
+        "warning": 36559,
+        "failure": 38300
+      },
+      "stylesheetBytes": {
+        "baseline": 19327,
+        "warning": 20293,
+        "failure": 21259
+      },
+      "javascriptCount": {
+        "baseline": 4,
+        "warning": 4,
+        "failure": 5
+      },
+      "stylesheetCount": {
+        "baseline": 2,
+        "warning": 2,
+        "failure": 3
+      }
+    },
+    {
+      "route": "/tools/positions-editor/",
+      "viewport": 1440,
+      "javascriptBytes": {
+        "baseline": 53887,
+        "warning": 56581,
+        "failure": 59275
+      },
+      "stylesheetBytes": {
+        "baseline": 33581,
+        "warning": 35260,
+        "failure": 36939
+      },
+      "javascriptCount": {
+        "baseline": 4,
+        "warning": 4,
+        "failure": 5
+      },
+      "stylesheetCount": {
+        "baseline": 3,
+        "warning": 3,
+        "failure": 4
+      }
+    },
+    {
+      "route": "/tools/classnames/",
+      "viewport": 1440,
+      "javascriptBytes": {
+        "baseline": 50720,
+        "warning": 53256,
+        "failure": 55792
+      },
+      "stylesheetBytes": {
+        "baseline": 19327,
+        "warning": 20293,
+        "failure": 21259
+      },
+      "javascriptCount": {
+        "baseline": 4,
+        "warning": 4,
+        "failure": 5
+      },
+      "stylesheetCount": {
+        "baseline": 2,
+        "warning": 2,
+        "failure": 3
+      }
+    },
+    {
+      "route": "/tools/mapping-files/",
+      "viewport": 1440,
+      "javascriptBytes": {
+        "baseline": 45239,
+        "warning": 47500,
+        "failure": 49762
+      },
+      "stylesheetBytes": {
+        "baseline": 24790,
+        "warning": 26029,
+        "failure": 27269
+      },
+      "javascriptCount": {
+        "baseline": 3,
+        "warning": 3,
+        "failure": 4
+      },
+      "stylesheetCount": {
+        "baseline": 3,
+        "warning": 3,
+        "failure": 4
+      }
+    }
+  ]
+}
