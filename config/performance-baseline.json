@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "id": "ADH-PERF-BASELINE-02",
+  "status": "engineering-reference",
+  "source": {
+    "commit": "75c2ca2f1248cf75cd16a20c587c433b9e2de88b",
+    "runId": 48801919406,
+    "jobId": 150042490935,
+    "artifactId": 16531360697,
+    "auditSchemaVersion": 2
+  },
+  "method": {
+    "browser": "Chromium",
+    "coldContext": true,
+    "externalRequestsBlocked": true,
+    "httpCompression": false,
+    "networkThrottling": false,
+    "cpuThrottling": false,
+    "base": "/amarok-development-hub/",
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "resourceMetric": "documentBytes + resourceBytes (encoded body bytes)",
+    "codeMetric": "External JS/CSS only; inline code remains in document bytes",
+    "timingPolicy": "diagnostic-only",
+    "scope": "initial page load, eight representative routes; not field Core Web Vitals or full interaction coverage"
+  },
+  "inventory": {
+    "fileCount": 109,
+    "totalBytes": 76512659,
+    "javascriptBytes": 224610,
+    "stylesheetBytes": 39044
+  },
+  "samples": [
+    {
+      "viewport": 390,
+      "route": "/",
+      "totalBytes": 951359,
+      "javascriptBytes": 0,
+      "stylesheetBytes": 12196,
+      "javascriptCount": 0,
+      "stylesheetCount": 1,
+      "loadMs": 69.1,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 390,
+      "route": "/mods/",
+      "totalBytes": 529661,
+      "javascriptBytes": 0,
+      "stylesheetBytes": 12196,
+      "javascriptCount": 0,
+      "stylesheetCount": 1,
+      "loadMs": 28.9,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 390,
+      "route": "/mods/mapping-assets/",
+      "totalBytes": 608229,
+      "javascriptBytes": 0,
+      "stylesheetBytes": 12196,
+      "javascriptCount": 0,
+      "stylesheetCount": 1,
+      "loadMs": 31,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 390,
+      "route": "/tools/",
+      "totalBytes": 43430,
+      "javascriptBytes": 0,
+      "stylesheetBytes": 12196,
+      "javascriptCount": 0,
+      "stylesheetCount": 1,
+      "loadMs": 21.2,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 390,
+      "route": "/tools/types-editor/",
+      "totalBytes": 110982,
+      "javascriptBytes": 34819,
+      "stylesheetBytes": 19327,
+      "javascriptCount": 4,
+      "stylesheetCount": 2,
+      "loadMs": 47.3,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 390,
+      "route": "/tools/positions-editor/",
+      "totalBytes": 9753426,
+      "javascriptBytes": 53887,
+      "stylesheetBytes": 33581,
+      "javascriptCount": 4,
+      "stylesheetCount": 3,
+      "loadMs": 65.9,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 390,
+      "route": "/tools/classnames/",
+      "totalBytes": 6671744,
+      "javascriptBytes": 50720,
+      "stylesheetBytes": 19327,
+      "javascriptCount": 4,
+      "stylesheetCount": 2,
+      "loadMs": 46.2,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 390,
+      "route": "/tools/mapping-files/",
+      "totalBytes": 129274,
+      "javascriptBytes": 45239,
+      "stylesheetBytes": 24790,
+      "javascriptCount": 3,
+      "stylesheetCount": 3,
+      "loadMs": 41.6,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 1440,
+      "route": "/",
+      "totalBytes": 951359,
+      "javascriptBytes": 0,
+      "stylesheetBytes": 12196,
+      "javascriptCount": 0,
+      "stylesheetCount": 1,
+      "loadMs": 29.1,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 1440,
+      "route": "/mods/",
+      "totalBytes": 529661,
+      "javascriptBytes": 0,
+      "stylesheetBytes": 12196,
+      "javascriptCount": 0,
+      "stylesheetCount": 1,
+      "loadMs": 24.6,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 1440,
+      "route": "/mods/mapping-assets/",
+      "totalBytes": 608229,
+      "javascriptBytes": 0,
+      "stylesheetBytes": 12196,
+      "javascriptCount": 0,
+      "stylesheetCount": 1,
+      "loadMs": 35.5,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 1440,
+      "route": "/tools/",
+      "totalBytes": 43430,
+      "javascriptBytes": 0,
+      "stylesheetBytes": 12196,
+      "javascriptCount": 0,
+      "stylesheetCount": 1,
+      "loadMs": 23.9,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 1440,
+      "route": "/tools/types-editor/",
+      "totalBytes": 110982,
+      "javascriptBytes": 34819,
+      "stylesheetBytes": 19327,
+      "javascriptCount": 4,
+      "stylesheetCount": 2,
+      "loadMs": 52.7,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 1440,
+      "route": "/tools/positions-editor/",
+      "totalBytes": 9753426,
+      "javascriptBytes": 53887,
+      "stylesheetBytes": 33581,
+      "javascriptCount": 4,
+      "stylesheetCount": 3,
+      "loadMs": 53.4,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 1440,
+      "route": "/tools/classnames/",
+      "totalBytes": 6671744,
+      "javascriptBytes": 50720,
+      "stylesheetBytes": 19327,
+      "javascriptCount": 4,
+      "stylesheetCount": 2,
+      "loadMs": 62.1,
+      "localHttpErrors": 0
+    },
+    {
+      "viewport": 1440,
+      "route": "/tools/mapping-files/",
+      "totalBytes": 129274,
+      "javascriptBytes": 45239,
+      "stylesheetBytes": 24790,
+      "javascriptCount": 3,
+      "stylesheetCount": 3,
+      "loadMs": 51.5,
+      "localHttpErrors": 0
+    }
+  ],
+  "terrainReference": {
+    "sourceRunId": 48811354164,
+    "sourceCommit": "6e22cd488a5e3a9ae1f54ca9ae7a6e6c13e0bea1",
+    "terrains": [
+      {
+        "id": "chernarusplus",
+        "pngBytes": 6349393,
+        "webpBytes": 4796930
+      },
+      {
+        "id": "enoch",
+        "pngBytes": 20846240,
+        "webpBytes": 11989404
+      },
+      {
+        "id": "sakhal",
+        "pngBytes": 4712480,
+        "webpBytes": 2972778
+      },
+      {
+        "id": "nasdara",
+        "pngBytes": 8444993,
+        "webpBytes": 5335582
+      }
+    ],
+    "verification": "decoded pixel equivalence verified by maintenance workflow; separate from performance audit"
+  },
+  "limitations": [
+    "Reference is a single successful lab audit, not a multi-run statistical baseline.",
+    "No page-error counts recovered from summary logs; not inferred as zero.",
+    "No budget limits or enforcement activated by this file.",
+    "Build inventory includes PNG fallback and optimized assets.",
+    "Later commits are not represented by this audit; remeasure before final budget acceptance."
+  ]
+}
