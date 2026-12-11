@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {consolidate,sections} from './consolidate-maintenance.mjs';
+const commit='a'.repeat(40);
+const fixture=()=>Object.fromEntries(sections.map(([id,,allowed])=>[id,{schemaVersion:1,commit,status:allowed[0]}]));
+assert.equal(consolidate(fixture(),commit).status,'passed');
+let r=fixture();delete r.links;assert.equal(consolidate(r,commit).status,'failed');
+r=fixture();r.assets.status='bogus';assert.equal(consolidate(r,commit).status,'failed');
+r=fixture();r.classnames.commit='other';assert.equal(consolidate(r,commit).status,'failed');
+r=fixture();r.terrain.status='failed';assert.equal(consolidate(r,commit).status,'failed');
+r=fixture();r.workshop.status='review-required';assert.equal(consolidate(r,commit).status,'review-required');
+r=fixture();r.assets.status='warning';assert.equal(consolidate(r,commit).status,'review-required');
+r=fixture();r.dependencies.vulnerabilities={data:{metadata:{vulnerabilities:{total:9}}}};assert.equal(consolidate(r,commit).metrics.vulnerabilities.total,9);
+assert.equal(consolidate(r,commit).status,'review-required');
+assert.equal(consolidate(fixture(),commit,{tests:'failure'}).status,'failed');
+assert.equal(consolidate(fixture(),commit).metrics.localIssues,null);
+assert.equal(consolidate(fixture(),commit).results.length,6);
+console.log('Consolidated maintenance tests: 12/12 PASS');

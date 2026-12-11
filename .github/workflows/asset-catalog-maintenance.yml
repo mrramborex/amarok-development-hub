@@ -19,6 +19,8 @@ on:
       - 'scripts/resource-probe.mjs'
       - 'scripts/test-resource-probe.mjs'
       - 'scripts/audit-site-links.mjs'
+      - 'scripts/consolidate-maintenance.mjs'
+      - 'scripts/test-consolidate-maintenance.mjs'
       - 'scripts/audit-dependency-health.mjs'
       - 'scripts/test-dependency-health.mjs'
       - 'scripts/workshop-health.mjs'
@@ -37,7 +39,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,7 +88,9 @@ jobs:
         timeout-minutes: 10
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/monitor-classnames.mjs
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          node scripts/monitor-classnames.mjs
       - name: Test terrain integrity assessment
         if: always() && !cancelled()
         run: node scripts/test-audit-terrain-integrity.mjs
@@ -128,6 +132,33 @@ jobs:
         run: |
           export GITHUB_SHA="$(git rev-parse HEAD)"
           node scripts/audit-workshop.mjs
+      - name: Test consolidated reporting
+        id: summary-tests
+        if: always() && !cancelled()
+        run: node scripts/test-consolidate-maintenance.mjs
+      - name: Build isolated maintenance website
+        id: maintenance-build
+        if: always() && !cancelled() && steps.terrain-deps.outcome == 'success'
+        timeout-minutes: 8
+        env:
+          ADH_BASE: /amarok-development-hub/
+        run: npm run build
+      - name: Audit maintenance website links
+        id: maintenance-links
+        if: always() && steps.maintenance-build.outcome == 'success'
+        timeout-minutes: 4
+        env:
+          ADH_EXTERNAL_LINK_AUDIT: 'true'
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          node scripts/audit-site-links.mjs
+      - name: Consolidate maintenance reports
+        if: always() && !cancelled()
+        env:
+          ADH_MAINTENANCE_STEPS: '{"summary-tests":"${{ steps.summary-tests.outcome }}","website-build":"${{ steps.maintenance-build.outcome }}","website-links":"${{ steps.maintenance-links.outcome }}"}'
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          node scripts/consolidate-maintenance.mjs
       - name: Retain maintenance diagnostics
         if: always()
         uses: actions/upload-artifact@v4

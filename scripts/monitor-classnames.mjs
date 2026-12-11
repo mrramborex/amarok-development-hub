@@ -34,7 +34,7 @@ async function request(url,max,json=false){
 }
 async function main(){
  const dir='maintenance-report';await mkdir(dir,{recursive:true});
- const report={schemaVersion:1,generatedAt:new Date().toISOString(),status:'failed',acceptedRevision:null,candidateRevision:null,sources:[],issues:[]};
+ const report={schemaVersion:1,commit:process.env.GITHUB_SHA??null,generatedAt:new Date().toISOString(),status:'failed',acceptedRevision:null,candidateRevision:null,sources:[],issues:[]};
  try{
  const baseline=JSON.parse(await readFile('public/classnames/vanilla.json','utf8'));
  if(!/^[a-f0-9]{40}$/.test(baseline.revision)||baseline.report.length!==8||baseline.report.some(s=>s.status!=='verified')||new Set(baseline.report.map(s=>s.sourceId)).size!==8)throw Error('Accepted source acquisition incomplete');
