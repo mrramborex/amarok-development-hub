@@ -3,18 +3,65 @@ on:
   schedule:
     - cron: '17 10 * * 1'
   workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - '.github/workflows/asset-catalog-maintenance.yml'
+      - 'scripts/asset-maintenance-report.mjs'
+      - 'scripts/test-asset-maintenance-report.mjs'
 permissions:
   contents: read
+concurrency:
+  group: adh-asset-maintenance
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: develop
+          ref: ${{ github.event_name == 'push' && github.sha || 'develop' }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/prepare-classnames.mjs
-      - run: node scripts/prepare-asset-catalog.mjs
-      - run: node scripts/audit-asset-images.mjs
+      - name: Test maintenance assessment
+        run: node scripts/test-asset-maintenance-report.mjs
+      - name: Initialize report workspace
+        run: |
+          mkdir -p maintenance-report
+          rm -f public/classnames/vanilla.json public/classnames/asset-candidates.json
+      - name: Acquire official classname sources
+        id: classnames
+        timeout-minutes: 10
+        run: node scripts/prepare-classnames.mjs
+      - name: Acquire asset catalog
+        id: catalog
+        timeout-minutes: 5
+        run: node scripts/prepare-asset-catalog.mjs
+      - name: Sample approved asset images
+        id: images
+        timeout-minutes: 7
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/audit-asset-images.mjs | tee maintenance-report/image-sample.json
+      - name: Assess maintenance coverage
+        if: always()
+        env:
+          CLASSNAMES_RESULT: ${{ steps.classnames.outcome }}
+          CATALOG_RESULT: ${{ steps.catalog.outcome }}
+          IMAGES_RESULT: ${{ steps.images.outcome }}
+        shell: bash
+        run: |
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          node scripts/asset-maintenance-report.mjs
+      - name: Retain maintenance diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adh-asset-maintenance
+          path: maintenance-report/
+          if-no-files-found: error
+          retention-days: 30
