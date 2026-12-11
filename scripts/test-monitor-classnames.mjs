@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {compareNames,parseNames} from './monitor-classnames.mjs';
+assert.deepEqual(compareNames(['A'],['A']).added,[]);
+assert.deepEqual(compareNames(['A'],['A','B']).added,['B']);
+assert.deepEqual(compareNames(['A','B'],['A']).removed,['B']);
+assert.deepEqual(compareNames(['Apple'],['apple']).caseChanges,[{before:'Apple',after:['apple']}]);
+assert.equal(compareNames([],['A','A']).duplicates,1);
+assert.deepEqual(parseNames(Buffer.from('<types><type name="Apple"/></types>'),'types.xml').names,['Apple']);
+assert.deepEqual(parseNames(Buffer.from('<prototype><group name="Land_House"/></prototype>'),'mapgroupproto.xml').names,['Land_House']);
+assert.throws(()=>parseNames(Buffer.from('<wrong/>'),'types.xml'),/root/);
+assert.throws(()=>parseNames(Buffer.from('<!DOCTYPE types><types><type name="A"/></types>'),'types.xml'),/declaration/);
+assert.throws(()=>parseNames(Buffer.from('<types></types>'),'types.xml'),/No valid/);
+console.log('Classname monitor tests: 10/10 PASS');
