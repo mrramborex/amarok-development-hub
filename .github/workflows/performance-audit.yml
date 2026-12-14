@@ -33,14 +33,14 @@ jobs:
         timeout-minutes: 5
         run: npm ci --no-audit --no-fund --cache "${{ runner.temp }}/adh-npm-cache" --prefer-offline
       - name: Download exact-commit validated preview
-        if: github.event_name == 'push'
+        if: github.event_name != 'workflow_dispatch'
         uses: actions/download-artifact@v4
         with:
           name: adh-validated-preview
           path: dist
       - name: Verify downloaded artifact inventory and commit
         id: artifact-verify
-        if: github.event_name == 'push'
+        if: github.event_name != 'workflow_dispatch'
         run: node scripts/validated-build.mjs verify
       - name: Build preview for manual audit
         if: github.event_name == 'workflow_dispatch'
@@ -60,12 +60,15 @@ jobs:
       - name: Consolidate performance regression results
         if: always() && !cancelled()
         run: node scripts/consolidate-performance.mjs
+      - name: Enforce performance deployment gate
+        if: always() && !cancelled()
+        run: node scripts/performance-deployment-gate.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: adh-performance-audit
           path: performance-report/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30
       - name: Workflow diagnostic summary
         if: always()

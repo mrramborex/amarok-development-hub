@@ -49,7 +49,7 @@ async function main(){
  const r=consolidate(reports,process.env.GITHUB_SHA,baseline);
  await mkdir('performance-report',{recursive:true});
  await writeFile('performance-report/performance-summary.json',JSON.stringify(r,null,2)+'\n');
- const md=['# Consolidated performance assessment','','Status: **'+r.status+'** (evaluation only)','Commit: '+r.commit,'Regular budget checks: '+r.regularChecks+'/89','Passed: '+r.counts.passed+'; warnings: '+r.counts.warning+'; failed: '+r.counts.failed,'','| Section | Status | Regular checks |','|---|---|---:|',...r.sections.map(s=>'| '+s.id+' | '+s.status+' | '+s.count+' |'),'','## Regression details',...r.checks.filter(c=>c.status!=='passed').map(c=>'- '+c.section+': '+c.label+' — '+c.status),...r.issues.map(x=>'- '+x.replace(/[\r\n<>]/g,' ')),'','No deployment gate enabled yet.',''].join('\n');
+ const md=['# Consolidated performance assessment','','Status: **'+r.status+'** (evaluation only)','Commit: '+r.commit,'Regular budget checks: '+r.regularChecks+'/89','Passed: '+r.counts.passed+'; warnings: '+r.counts.warning+'; failed: '+r.counts.failed,'','| Section | Status | Regular checks |','|---|---|---:|',...r.sections.map(s=>'| '+s.id+' | '+s.status+' | '+s.count+' |'),'','## Regression details',...r.checks.filter(c=>c.status!=='passed').map(c=>'- '+c.section+': '+c.label+' — '+c.status),...r.issues.map(x=>'- '+x.replace(/[\r\n<>]/g,' ')),'','Assessment feeds a separate mandatory deployment gate.',''].join('\n');
  await writeFile('performance-report/performance-summary.md',md);if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,md);console.log(md);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();

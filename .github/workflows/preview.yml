@@ -24,6 +24,13 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/configure-pages@v5
+      - name: Download same-run performance acceptance
+        uses: actions/download-artifact@v4
+        with:
+          name: adh-performance-audit
+          path: performance-report
+      - name: Independently verify performance acceptance
+        run: node scripts/performance-deployment-gate.mjs
       - name: Download exact-commit validated preview
         uses: actions/download-artifact@v4
         with:
