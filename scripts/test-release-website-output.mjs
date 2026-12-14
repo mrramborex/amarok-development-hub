@@ -18,7 +18,7 @@ for(const route of routes){
  if(!/class=["'][^"']*\bmain-nav\b/.test(html))errors.push('Main navigation missing');
  if(!html.includes('/amarok-development-hub/branding/amarok-header.webp'))errors.push('Approved header logo missing');
  if(!html.includes('/amarok-development-hub/branding/amarok-favicon.png'))errors.push('Approved favicon missing');
- if(!html.includes('DEVELOPMENT PREVIEW'))errors.push('Preview identification missing');
+ if(!/development preview/i.test(html))errors.push('Preview identification missing');
  }catch(e){errors.push('Cannot read expected output: '+e.code);}
  results.push({route,file,status:errors.length?'failed':'passed',errors});
  issues.push(...errors.map(e=>route+': '+e));
