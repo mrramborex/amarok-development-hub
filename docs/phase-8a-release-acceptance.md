@@ -1,0 +1,24 @@
+# Phase 8A — V1.0.0 website acceptance
+
+Feature freeze recommendation: no new major features; fix verified defects only.
+Previous reference: 514933c6a2688e1cc35f539ef26ead501ad036b9. Production branch and public release settings remain untouched.
+
+## Acceptance gates
+
+- Existing build, content, XML, classname, mapping and terrain regression suites pass.
+- All expected generated pages match the project, announcement, community and tools registries.
+- Static output retains Glacier Blue, approved branding, language, title, navigation and development-preview identification.
+- Browser regression passes Chromium, Firefox and WebKit at the configured viewports.
+- Manual review: homepage, mod library, project pages, documentation, updates, community and resources.
+- Manual review: configuration workshop, workspace, validator, economy, types, events, spawnable, positions, globals, classnames and mapping toolkit. Check import, edits, validation, export and invalid input where applicable.
+- Terrain: all four maps, selector placement, coordinate controls and fallback behavior.
+- Classnames: compact list default, selected details, gallery, favorites, collections and replacement.
+- Mapping: validator, dependencies, duplicates, comparison, deletions, conversion; preserve original input.
+- Mobile: no clipping, navigation usable, controls readable; desktop equivalents.
+- Mandatory performance gate accepted and preview deployment verified.
+
+## Release carryover (not waived by Phase 8A)
+
+Nine previously reported dependency vulnerabilities require current triage; GitHub Actions runtime and npm cache compatibility; external link/image warnings; Workshop initial snapshot/manual refresh; default-branch scheduling; custom domain and HTTPS; actual failed GitHub deployment job skip test remains unverified (isolated process rejection verified). Overall runner savings not demonstrated. No production release until separate release approval.
+
+Automated output checks do not replace manual functional or visual acceptance.
