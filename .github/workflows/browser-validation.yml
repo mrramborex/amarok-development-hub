@@ -70,12 +70,18 @@ jobs:
           HOME: /root
         timeout-minutes: 6
         run: node scripts/test-public-website.mjs
-      - name: Retain public acceptance diagnostics
+      - name: Verify XML editor and configuration utility interfaces
+        if: success() || failure()
+        env:
+          HOME: /root
+        timeout-minutes: 6
+        run: node scripts/test-xml-utilities-acceptance.mjs
+      - name: Retain release acceptance diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: adh-public-website-acceptance
-          path: acceptance-report/public-website.json
+          name: adh-release-acceptance
+          path: acceptance-report/
           if-no-files-found: warn
           retention-days: 30
       - name: Workflow diagnostic summary

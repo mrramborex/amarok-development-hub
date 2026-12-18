@@ -22,3 +22,7 @@ Previous reference: 514933c6a2688e1cc35f539ef26ead501ad036b9. Production branch 
 Nine previously reported dependency vulnerabilities require current triage; GitHub Actions runtime and npm cache compatibility; external link/image warnings; Workshop initial snapshot/manual refresh; default-branch scheduling; custom domain and HTTPS; actual failed GitHub deployment job skip test remains unverified (isolated process rejection verified). Overall runner savings not demonstrated. No production release until separate release approval.
 
 Automated output checks do not replace manual functional or visual acceptance.
+
+## Phase 8A.3 — XML editors and configuration utility interfaces
+
+Run `node scripts/test-xml-utilities-acceptance.mjs` after dependencies and Playwright browsers are installed. Eight scenarios per engine (24 total) exercise the actual local UI and downloads, with artificial fixtures only. Covers workspace, workshop, validator, economy, types, events, spawnable and positions. Globals remains covered by `test-globals-interface.mjs`. The browser workflow retains both public and XML acceptance JSON reports. Phase 8A.2 reported 40/45: search oracle assumed phrase matching instead of token matching and Firefox matched Astro dev-toolbar headings; both test expectations corrected, pending rerun. No website content or behavior changes. These checks are not DayZ server compatibility certification.
