@@ -29,7 +29,7 @@ try{
    await test('Configuration workshop formatting, baseline, validation and export',async()=>{
     await go('configuration-workshop');const src='{"value":1234567890123456789,"label":"a b"}';
     await l('tool-text').fill(src);await l('config-mode').selectOption('json');await l('config-baseline').click();await l('config-format').click();
-    const formatted=await l('tool-text').inputValue();assert.ok(formatted.includes('1234567890123456789'));assert.ok(formatted.includes('"a b"'));assert.notEqual(formatted,src);await check('config-diff',/First differing line/);
+    const formatted=await l('tool-text').inputValue();assert.ok(formatted.includes('1234567890123456789'));assert.ok(formatted.includes('"a b"'));assert.notEqual(formatted,src);await page.getByText('Compare with original',{exact:true}).click();await l('config-diff').waitFor({state:'visible'});await check('config-diff',/First differing line/);
     await l('validate-now').click();await check('validation-output',/Syntax valid/);assert.equal(JSON.parse(await getDownload('validate-export','amarok-validation-report.json')).status,'valid');
     await l('tool-text').fill('{"broken":');assert.ok(await l('validate-export').isDisabled());await l('config-format').click();assert.equal(await l('tool-text').inputValue(),'{"broken":');await check('config-result',/Formatting refused/);
     await l('tool-restore').click();assert.equal(await l('tool-text').inputValue(),src);

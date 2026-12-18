@@ -26,3 +26,7 @@ Automated output checks do not replace manual functional or visual acceptance.
 ## Phase 8A.3 — XML editors and configuration utility interfaces
 
 Run `node scripts/test-xml-utilities-acceptance.mjs` after dependencies and Playwright browsers are installed. Eight scenarios per engine (24 total) exercise the actual local UI and downloads, with artificial fixtures only. Covers workspace, workshop, validator, economy, types, events, spawnable and positions. Globals remains covered by `test-globals-interface.mjs`. The browser workflow retains both public and XML acceptance JSON reports. Phase 8A.2 reported 40/45: search oracle assumed phrase matching instead of token matching and Firefox matched Astro dev-toolbar headings; both test expectations corrected, pending rerun. No website content or behavior changes. These checks are not DayZ server compatibility certification.
+
+## OPT-01 continuity checkpoint (2026-12-18)
+
+Commit `47a8a95e8feefce22c4c299f04c74ddcc113eefd`: build run 189 succeeded; browser run 158 completed with public 45/45 and XML utilities 21/24. All three XML failures were caused by reading the hidden comparison panel before opening it. The test now opens that panel and verifies the visible result. Re-verification required. Resume 8A.4 only after both suites and other gates pass. OPT-01 adds compact reports in the existing browser workflow, not a new job or a reduced test suite. See `docs/productivity-optimization.md`.
