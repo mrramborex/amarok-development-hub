@@ -4,7 +4,8 @@ import {pathToFileURL} from 'node:url';
 
 export const suites=[
  {name:'Public website',file:'public-website.json',expected:45},
- {name:'XML utilities',file:'xml-utilities.json',expected:24}
+ {name:'XML utilities',file:'xml-utilities.json',expected:24},
+ {name:'Terrain interface',file:'terrain-interface.json',expected:21}
 ];
 const engines=['chromium','firefox','webkit'];
 const compact=s=>String(s??'Unspecified failure').replace(/\s+/g,' ').trim().slice(0,240);

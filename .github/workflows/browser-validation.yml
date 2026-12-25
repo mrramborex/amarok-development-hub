@@ -77,6 +77,17 @@ jobs:
           HOME: /root
         timeout-minutes: 6
         run: node scripts/test-xml-utilities-acceptance.mjs
+      - name: Prepare verified terrain imagery for browser acceptance
+        id: terrain-prepare
+        if: ${{ !cancelled() && steps.browser-smoke.outcome == 'success' }}
+        timeout-minutes: 8
+        run: node scripts/prepare-terrain.mjs
+      - name: Verify terrain interface
+        if: ${{ !cancelled() && steps.terrain-prepare.outcome == 'success' }}
+        env:
+          HOME: /root
+        timeout-minutes: 8
+        run: node scripts/test-terrain-interface-acceptance.mjs
       - name: Produce compact release acceptance summary
         if: always() && !cancelled()
         run: node scripts/summarize-release-acceptance.mjs
