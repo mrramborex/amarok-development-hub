@@ -51,6 +51,7 @@ jobs:
         env:
           HOME: /home/runner
         run: |
+          node scripts/test-fetch-pinned-bytes.mjs
           npm run test:validation:browser
           node scripts/test-public-website.mjs
           node scripts/test-xml-utilities-acceptance.mjs

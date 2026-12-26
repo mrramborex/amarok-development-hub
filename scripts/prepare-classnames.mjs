@@ -1,3 +1,4 @@
+import {fetchPinnedBytes} from './fetch-pinned-bytes.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {checkClassname} from '../src/lib/classname-registry.mjs';
@@ -8,9 +9,7 @@ for(const [terrain,file,size,sha] of manifest){
  const path='dayzOffline.'+terrain+'/'+(file==='types.xml'?'db/':'')+file;
  const sourceId=terrain+':'+file;
  try{
-  const res=await fetch('https://raw.githubusercontent.com/BohemiaInteractive/DayZ-Central-Economy/'+revision+'/'+path,{signal:AbortSignal.timeout(60000)});
-  if(!res.ok)throw Error('HTTP '+res.status);
-  const bytes=Buffer.from(await res.arrayBuffer());
+  const bytes=await fetchPinnedBytes('https://raw.githubusercontent.com/BohemiaInteractive/DayZ-Central-Economy/'+revision+'/'+path,sourceId);
   if(bytes.length!==size||createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!==sha)throw Error('Pinned source integrity mismatch');
   const xml=new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/<!--[\s\S]*?-->/g,'');
   if(/<!DOCTYPE\b|<!ENTITY\b/i.test(xml))throw Error('Unsupported declaration');
