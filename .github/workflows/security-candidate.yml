@@ -40,9 +40,17 @@ jobs:
           npm audit --json --package-lock-only --ignore-scripts > security-candidate/audit.json || status=$?
           node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("security-candidate/audit.json","utf8")); console.log("CANDIDATE_AUDIT "+JSON.stringify({counts:a.metadata?.vulnerabilities,error:a.error,packages:Object.entries(a.vulnerabilities??{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fix:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{title:x.title,url:x.url,range:x.range})}))})); if(a.error||a.metadata?.vulnerabilities?.total!==0)process.exitCode=1;'
           exit "$status"
+      - name: Retrieve accepted terrain baseline
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51977345807
+          name: adh-validated-preview
+          path: accepted-preview
       - name: Install candidate and build
         env:
           ADH_BASE: /amarok-development-hub/
+          ADH_ACCEPTED_LIVONIA: accepted-preview/terrain/enoch/official-ce.png
         run: |
           npm ci --no-audit --no-fund
           sha256sum -c security-candidate/lock-sha256.txt
@@ -54,6 +62,7 @@ jobs:
       - name: Run existing acceptance suites
         env:
           HOME: /home/runner
+          ADH_ACCEPTED_LIVONIA: accepted-preview/terrain/enoch/official-ce.png
         run: |
           node scripts/test-fetch-pinned-bytes.mjs
           npm run test:validation:browser

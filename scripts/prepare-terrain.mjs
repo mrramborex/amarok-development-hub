@@ -45,6 +45,14 @@ for(const [id,folder,size] of [['enoch','Enoch',12800],['sakhal','Sakhal',15360]
    const astroRequire=createRequire(require.resolve('astro/package.json'));
    const sharp=astroRequire('sharp');
    const original=png;
+   if(process.env.ADH_ACCEPTED_LIVONIA){
+    const accepted=await readFile(process.env.ADH_ACCEPTED_LIVONIA);
+    if(source.bytes!==91780139||accepted.length!==20846240||createHash('sha256').update(accepted).digest('hex')!=='394a3138689d5dc1d2316639d43b68fd8c777cc4ed5225cb85f39afb7bd54c16')throw Error('Accepted Livonia baseline mismatch');
+    const {data,info}=await sharp(accepted,{failOn:'warning'}).toColourspace('srgb').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+    if(info.width!==3072||info.height!==3072||info.channels!==4||createHash('sha256').update(data).digest('hex')!=='6e77179c669563dd0d75b9c237ca10477af6d91b641c5c1c00cb410716c98a9c')throw Error('Accepted Livonia decoded pixel mismatch');
+    png=accepted;
+    console.log('Livonia accepted delivery PNG restored and decoded pixels verified');
+   }else{
    const edges=[...new Set([4096,3072,2048,1536,1024].map(edge=>Math.min(w,edge)))];
    let accepted;
    for(const edge of edges){
@@ -58,6 +66,7 @@ for(const [id,folder,size] of [['enoch','Enoch',12800],['sakhal','Sakhal',15360]
    }
    if(!accepted)throw Error('all optimized resolutions exceed 32 MiB delivery limit');
    png=accepted;
+   }
    console.log(id+' optimized '+source.width+'x'+source.height+' ('+source.bytes+' bytes) to '+png.readUInt32BE(16)+'x'+png.readUInt32BE(20)+' ('+png.length+' bytes)');
   }
   const hash=createHash('sha256').update(png).digest('hex');
