@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
+import {mkdir,writeFile} from 'node:fs/promises';
+const report={schemaVersion:1,commit:process.env.GITHUB_SHA??null,results:[]};
 import {readFileSync} from 'node:fs';
 import {chromium,firefox,webkit} from 'playwright';
 import {relatedTools} from '../src/lib/related-tools.mjs';
@@ -24,6 +26,7 @@ try{
     try{
      for(const path of paths){
       const label=name+' '+viewport.width+' '+path;
+      const scenario=viewport.width+'px '+path;
       try{
        const response=await page.goto(origin+base+path,{waitUntil:'domcontentloaded',timeout:20000});
        assert.ok(response?.ok(),'Page response');
@@ -72,7 +75,8 @@ try{
        }
        const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+2);
        if(overflow)throw Error('Page horizontal overflow');
-      }catch(e){failures.push(label+': '+e.message);console.error('FAIL '+failures.at(-1));}
+       report.results.push({browser:name,label:scenario,status:'passed'});
+      }catch(e){report.results.push({browser:name,label:scenario,status:'failed',reason:e.message});failures.push(label+': '+e.message);console.error('FAIL '+failures.at(-1));}
      }
     }finally{await page.close();}
     console.log(name+' '+viewport.width+': reviewed '+paths.length+' routes');
@@ -81,4 +85,4 @@ try{
  }
  assert.equal(failures.length,0,failures.join('\n'));
  console.log('Responsive site review passed: '+paths.length*dimensions.length*3+' route/viewport/browser combinations');
-}finally{server.kill();}
+}finally{server.kill();report.status=report.results.length===paths.length*dimensions.length*3&&report.results.every(x=>x.status==='passed')?'passed':'failed';await mkdir('acceptance-report',{recursive:true});await writeFile('acceptance-report/responsive.json',JSON.stringify(report,null,2)+'\n');}

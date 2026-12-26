@@ -6,7 +6,8 @@ export const suites=[
  {name:'Public website',file:'public-website.json',expected:45},
  {name:'XML utilities',file:'xml-utilities.json',expected:24},
  {name:'Terrain interface',file:'terrain-interface.json',expected:21},
- {name:'Mapping toolkit',file:'mapping-toolkit.json',expected:3}
+ {name:'Mapping toolkit',file:'mapping-toolkit.json',expected:3},
+ {name:'Responsive website',file:'responsive.json',expected:459}
 ];
 const engines=['chromium','firefox','webkit'];
 const compact=s=>String(s??'Unspecified failure').replace(/\s+/g,' ').trim().slice(0,240);

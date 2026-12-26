@@ -38,3 +38,7 @@ OPT-01 verified: commit `6c86faca35a03761baa1d544ae498bfe34edb8ac`, build #190 a
 ## Phase 8A.5 — Mapping Toolkit Acceptance
 
 8A.4 accepted: build #191 and browser #160 rerun succeeded, 90/90 compact scenarios. The existing full mapping UI regression now emits commit-bound acceptance evidence for each of three engines, with failures retained and nonzero exit on any failure. No duplicate browser job or reduced assertions. Covers validation, dependencies, duplicates, comparison, DZE deletion and conversion, confirmation, shared input, responsive layout and routing. Existing tests verify download filenames, not full exported payloads; in-game equivalence remains unverified. Next: 8A.6 after CI acceptance.
+
+## Phase 8A.6 — Responsive and cross-browser final acceptance
+
+8A.5 accepted: build run 51954170896 and browser run 51954170859 succeeded (93/93 compact results). Reuse the existing responsive suite without reducing assertions or adding a browser job. Record each of 459 route/viewport/browser combinations (51 routes, three viewport sizes, three engines) in the commit-bound compact report. The expected count is a release inventory gate and must be deliberately updated if routes change. Existing keyboard, navigation, branding, theme, overflow and related-tool assertions remain mandatory. This is emulated viewport testing, not physical device certification or a complete accessibility audit. Next: 8A.7 after CI passes.
