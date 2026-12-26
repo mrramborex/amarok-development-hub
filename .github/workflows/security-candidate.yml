@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   qualify:
     runs-on: ubuntu-24.04
@@ -18,20 +19,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Generate isolated candidate lockfile
+      - name: Download HF5 accepted candidate evidence
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51972931571
+          name: adh-security-candidate
+          path: hf5-evidence
+      - name: Restore exact HF5 candidate lockfile
         run: |
-          npm pkg set dependencies.astro=7.5.3 devDependencies.playwright=1.66.1
-          # Prefer a patched upstream chain; never downgrade Astro.
           mkdir -p security-candidate
-          for pkg in svgo css-select css-what domutils; do
-            npm view "$pkg@latest" version dependencies engines --json > "security-candidate/$pkg-registry.json"
-            echo "REGISTRY $pkg $(cat "security-candidate/$pkg-registry.json" | tr '\n' ' ')"
-          done
-          node --input-type=module -e 'import fs from "node:fs"; const read=n=>JSON.parse(fs.readFileSync("security-candidate/"+n+"-registry.json","utf8")); const p=JSON.parse(fs.readFileSync("package.json","utf8")); const v=n=>read(n).version; const atLeast=(a,b)=>{const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++){if(x[i]>y[i])return true;if(x[i]<y[i])return false;}return true;}; if(!atLeast(v("css-what"),"8.1.0")||!atLeast(v("domutils"),"4.0.3"))throw Error("Patched upstream versions unavailable"); p.overrides={...p.overrides,svgo:{".":v("svgo"),"css-what":v("css-what"),"css-select":{".":v("css-select"),"css-what":v("css-what"),"domutils":v("domutils")}}};fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");'
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          mkdir -p security-candidate
+          cp hf5-evidence/security-candidate/package.json hf5-evidence/security-candidate/package-lock.json .
+          echo "704b9bef2905e2ec6c0710e71a51dc998a7a59974adb70d774a92456520145f0  package-lock.json" | sha256sum -c -
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package.json")); const l=JSON.parse(fs.readFileSync("package-lock.json")); if(p.dependencies.astro!=="7.5.3"||p.devDependencies.playwright!=="1.66.1"||JSON.stringify(p.dependencies)!==JSON.stringify(l.packages[""].dependencies)||JSON.stringify(p.devDependencies)!==JSON.stringify(l.packages[""].devDependencies))throw Error("Candidate manifest mismatch");'
           cp package.json package-lock.json security-candidate/
-          sha256sum package-lock.json | tee security-candidate/lock-sha256.txt
+          sha256sum package-lock.json > security-candidate/lock-sha256.txt
       - name: Audit candidate
         run: |
           status=0
@@ -43,6 +45,8 @@ jobs:
           ADH_BASE: /amarok-development-hub/
         run: |
           npm ci --no-audit --no-fund
+          sha256sum -c security-candidate/lock-sha256.txt
+          cmp package.json security-candidate/package.json
           npm run build
           node scripts/test-release-website-output.mjs
       - name: Install matching browsers
@@ -58,6 +62,22 @@ jobs:
           node scripts/prepare-terrain.mjs
           node scripts/test-terrain-interface-acceptance.mjs
           node scripts/summarize-release-acceptance.mjs
+      - name: Measure isolated candidate performance
+        env:
+          ADH_BASE: /amarok-development-hub/
+          HOME: /home/runner
+        run: npm run performance:audit
+      - name: Evaluate existing performance budgets
+        run: |
+          node scripts/evaluate-route-budgets.mjs
+          node scripts/evaluate-code-budgets.mjs
+          node scripts/evaluate-asset-budgets.mjs
+      - name: Consolidate candidate performance
+        if: always() && !cancelled()
+        run: node scripts/consolidate-performance.mjs
+      - name: Enforce unchanged performance gate
+        if: always() && !cancelled()
+        run: node scripts/performance-deployment-gate.mjs
       - name: Retain candidate evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -66,4 +86,5 @@ jobs:
           path: |
             security-candidate/
             acceptance-report/
+            performance-report/
           retention-days: 30
