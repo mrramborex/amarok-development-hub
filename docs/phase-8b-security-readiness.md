@@ -5,3 +5,5 @@
 ## 8B.2 isolated remediation
 
 Audit run 51964525547 reported 10 affected packages (1 critical, 6 high, 2 moderate, 1 low), nine omit-dev. npm proposes Astro 7.5.3 and Playwright 1.66.1. Qualify both in an ephemeral read-only checkout using Node 24, actual npm-generated lockfile, zero-advisory audit, existing build and browser acceptance. Candidate artifacts only; no deployment or dependency promotion. Performance and workflow/container compatibility must be verified before promotion, including deliberate lock checksum update. Eight action references require separate review. Static hosting reduces server-side exposure but does not establish exploitability or absence of risk.
+
+HF1 run 51965094281: candidate 5 affected packages (2 high, 3 moderate, zero critical). Remaining chain Astro > SVGO > css-select > css-what/domutils. Reject npm downgrade suggestion because older Astro has known advisories. HF2 queries actual registry versions, requires patched css-what >=8.1.0 and domutils >=4.0.3, and tests scoped overrides in isolated candidate only. Registry availability and compatibility unverified; zero audit and existing acceptance gates unchanged. No promotion.
