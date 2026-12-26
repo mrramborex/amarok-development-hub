@@ -1,0 +1,56 @@
+name: Isolated dependency remediation candidate
+on:
+  push:
+    branches: [develop]
+    paths:
+      - '.github/workflows/security-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Generate isolated candidate lockfile
+        run: |
+          npm pkg set dependencies.astro=7.5.3 devDependencies.playwright=1.66.1
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          mkdir -p security-candidate
+          cp package.json package-lock.json security-candidate/
+          sha256sum package-lock.json | tee security-candidate/lock-sha256.txt
+      - name: Audit candidate
+        run: |
+          npm audit --json --package-lock-only --ignore-scripts > security-candidate/audit.json
+      - name: Install candidate and build
+        env:
+          ADH_BASE: /amarok-development-hub/
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node scripts/test-release-website-output.mjs
+      - name: Install matching browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Run existing acceptance suites
+        run: |
+          npm run test:validation:browser
+          node scripts/test-public-website.mjs
+          node scripts/test-xml-utilities-acceptance.mjs
+          node scripts/prepare-terrain.mjs
+          node scripts/test-terrain-interface-acceptance.mjs
+          node scripts/summarize-release-acceptance.mjs
+      - name: Retain candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adh-security-candidate
+          path: |
+            security-candidate/
+            acceptance-report/
+          retention-days: 30
