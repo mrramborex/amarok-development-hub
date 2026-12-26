@@ -1,0 +1,3 @@
+# Phase 8B — Security and release readiness
+
+8B.1 reuses the existing dependency audit and maintenance workflow. Collect current full and omit-dev npm audit reports, advisory IDs/URLs, affected ranges, direct/transitive relationships, proposed fixes and action runtimes. Compact evidence is emitted to logs and retained as security-triage.json. Missing audit evidence fails the dependency step. No automatic upgrades. npm omit-dev is a dependency classification, not proof of browser exposure or exploitability. Review actual usage and compatible fixes before 8B.2. Prior nine advisories are historical only. Production remains unauthorized.

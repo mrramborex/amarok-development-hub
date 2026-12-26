@@ -40,6 +40,7 @@ async function main(){
  const actual=createHash('sha256').update(raw).digest('hex');
  const issues=lockIssues(manifest,lock,expected,actual,browser).concat(lockIssues(manifest,lock,expected,actual,audit));
  const vulnerabilities=npmReport(['audit','--json','--package-lock-only','--ignore-scripts']);
+ const productionVulnerabilities=npmReport(['audit','--json','--package-lock-only','--ignore-scripts','--omit=dev']);
  const outdated=npmReport(['outdated','--json','--ignore-scripts']);
  const actions=[];for(const ref of actionRefs(files))actions.push(await actionInfo(ref));
  const counts=vulnerabilities.data?.metadata?.vulnerabilities;
@@ -47,9 +48,15 @@ async function main(){
  if(!counts)warnings.push('Vulnerability audit unavailable or incomplete');else if(counts.total>0)warnings.push('Dependency advisories require review: '+counts.total);
  if(outdated.status!=='available')warnings.push('Outdated dependency query unavailable');else if(Object.keys(outdated.data).length)warnings.push('Dependency upgrade candidates detected');
  if(actions.some(a=>a.reviewRequired||a.status==='unverified'))warnings.push('Action runtime or release candidates require review');
- const report={schemaVersion:1,commit:process.env.GITHUB_SHA,generatedAt:new Date().toISOString(),status:issues.length?'failed':warnings.length?'warning':'passed',lockfile:{expected,actual,entries:Object.keys(lock.packages).length-1},dependencies:Object.fromEntries(Object.keys({...manifest.dependencies,...manifest.devDependencies}).map(n=>[n,lock.packages?.['node_modules/'+n]?.version])),vulnerabilities,outdated,actions,issues:[...new Set(issues)],warnings};
+ const report={schemaVersion:1,commit:process.env.GITHUB_SHA,generatedAt:new Date().toISOString(),status:issues.length?'failed':warnings.length?'warning':'passed',lockfile:{expected,actual,entries:Object.keys(lock.packages).length-1},dependencies:Object.fromEntries(Object.keys({...manifest.dependencies,...manifest.devDependencies}).map(n=>[n,lock.packages?.['node_modules/'+n]?.version])),vulnerabilities,productionVulnerabilities,outdated,actions,issues:[...new Set(issues)],warnings};
  await writeFile(dir+'/dependency-health.json',JSON.stringify(report,null,2)+'\n');
+ const triage=(audit)=>{const data=audit.data;return data?.metadata?.vulnerabilities&&data.vulnerabilities?Object.entries(data.vulnerabilities).map(([name,v])=>({name,severity:v.severity,direct:v.isDirect,range:v.range,fix:v.fixAvailable,advisories:v.via.filter(x=>typeof x==='object').map(x=>({title:x.title,url:x.url,range:x.range})),via:v.via.filter(x=>typeof x==='string')})):null;};
+ const full=triage(vulnerabilities),production=triage(productionVulnerabilities);
+ const security={schemaVersion:1,commit:report.commit,fullCounts:counts??null,productionCounts:productionVulnerabilities.data?.metadata?.vulnerabilities??null,full,production,actions,status:full&&production?'review-required':'unavailable'};
+ await writeFile(dir+'/security-triage.json',JSON.stringify(security,null,2)+'\n');
+ const compact=JSON.stringify(security);
+ console.log('SECURITY_TRIAGE '+compact);
  const md=['## Dependency and workflow health','','Status: **'+report.status+'**','Lockfile checksum: '+(expected===actual?'verified':'mismatch'),'Action references: '+actions.length,'Vulnerability count: '+(counts?.total??'unavailable'),'',...report.issues.map(x=>'- Error: '+x),...warnings.map(x=>'- Warning: '+x),'','No automatic upgrades performed.',''].join('\n');
- await writeFile(dir+'/dependency-health.md',md);if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,md);console.log(md);if(issues.length)process.exitCode=1;
+ await writeFile(dir+'/dependency-health.md',md);if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,md);console.log(md);if(issues.length||!full||!production)process.exitCode=1;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();
