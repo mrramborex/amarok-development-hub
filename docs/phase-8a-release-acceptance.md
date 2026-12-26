@@ -42,3 +42,7 @@ OPT-01 verified: commit `6c86faca35a03761baa1d544ae498bfe34edb8ac`, build #190 a
 ## Phase 8A.6 — Responsive and cross-browser final acceptance
 
 8A.5 accepted: build run 51954170896 and browser run 51954170859 succeeded (93/93 compact results). Reuse the existing responsive suite without reducing assertions or adding a browser job. Record each of 459 route/viewport/browser combinations (51 routes, three viewport sizes, three engines) in the commit-bound compact report. The expected count is a release inventory gate and must be deliberately updated if routes change. Existing keyboard, navigation, branding, theme, overflow and related-tool assertions remain mandatory. This is emulated viewport testing, not physical device certification or a complete accessibility audit. Next: 8A.7 after CI passes.
+
+## Phase 8A.7 — Final website acceptance baseline
+
+8A.6 accepted at `2164b97cb48c50b0f7e991c479821f41e4278bc0`: build run 51957491468 (build, performance audit, preview build and deploy all successful), browser run 51957491450 (552/552 mandatory compact scenarios). Freeze this tested commit as the automated website acceptance baseline. See `docs/phase-8a-acceptance-baseline.json` for machine-readable evidence. This closes automated Phase 8A acceptance, not final manual release-candidate review, security triage, physical device certification, or production authorization. Existing CI remains mandatory. Next: 8B security and release readiness; carryover issues above remain open. No production or website code changes.

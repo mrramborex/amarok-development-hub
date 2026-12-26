@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "phase": "8A.7",
+  "acceptedBaseline": "2164b97cb48c50b0f7e991c479821f41e4278bc0",
+  "automatedAcceptance": {
+    "status": "passed",
+    "buildRun": 51957491468,
+    "browserRun": 51957491450,
+    "suites": {
+      "Public website": 45,
+      "XML utilities": 24,
+      "Terrain interface": 21,
+      "Mapping toolkit": 3,
+      "Responsive website": 459
+    },
+    "total": 552,
+    "staticPages": 51,
+    "performanceChecks": 89
+  },
+  "manualAcceptance": {
+    "status": "pending",
+    "note": "Prior manual acceptance is retained; final release candidate review remains required."
+  },
+  "productionAuthorized": false,
+  "remaining": [
+    "8B security and readiness",
+    "8C release candidate and final manual acceptance",
+    "8D domain DNS HTTPS and production configuration",
+    "8E explicit public release approval"
+  ]
+}
