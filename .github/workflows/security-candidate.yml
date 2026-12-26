@@ -27,7 +27,10 @@ jobs:
           sha256sum package-lock.json | tee security-candidate/lock-sha256.txt
       - name: Audit candidate
         run: |
-          npm audit --json --package-lock-only --ignore-scripts > security-candidate/audit.json
+          status=0
+          npm audit --json --package-lock-only --ignore-scripts > security-candidate/audit.json || status=$?
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("security-candidate/audit.json","utf8")); console.log("CANDIDATE_AUDIT "+JSON.stringify({counts:a.metadata?.vulnerabilities,error:a.error,packages:Object.entries(a.vulnerabilities??{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fix:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{title:x.title,url:x.url,range:x.range})}))})); if(a.error||a.metadata?.vulnerabilities?.total!==0)process.exitCode=1;'
+          exit "$status"
       - name: Install candidate and build
         env:
           ADH_BASE: /amarok-development-hub/
