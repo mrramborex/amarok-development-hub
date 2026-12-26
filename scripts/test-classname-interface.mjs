@@ -1,8 +1,9 @@
+import { astroCli } from './astro-cli.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {chromium,firefox,webkit} from 'playwright';
 import {readFile} from 'node:fs/promises';
-const server=spawn(process.execPath,['node_modules/astro/astro.js','dev','--host','127.0.0.1','--port','4328'],{env:{...process.env,ADH_BASE:'/'},stdio:'inherit'});
+const server=spawn(process.execPath,[astroCli,'dev','--host','127.0.0.1','--port','4328'],{env:{...process.env,ADH_BASE:'/'},stdio:'inherit'});
 try{
  const url='http://127.0.0.1:4328/tools/classnames/';
  let ready=false;for(let i=0;i<90;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(ready,'Astro server ready');

@@ -1,3 +1,4 @@
+import { astroCli } from './astro-cli.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -9,7 +10,7 @@ const data=name=>JSON.parse(readFileSync(new URL('../src/data/'+name+'.json',imp
 const base='/amarok-development-hub';
 const origin='http://127.0.0.1:4330';
 const paths=['/','/mods/','/roadmap/','/community/','/resources/','/docs/','/changelog/','/updates/','/tools/',...Object.keys(relatedTools).map(id=>'/tools/'+id+'/'),...data('projects').map(p=>'/mods/'+p.slug+'/'),...data('community-resources').map(p=>'/community/'+p.slug+'/'),...data('announcements').map(p=>'/updates/'+p.slug+'/')];
-const server=spawn(process.execPath,['node_modules/astro/astro.js','dev','--host','127.0.0.1','--port','4330'],{env:{...process.env,ADH_BASE:base},stdio:'inherit'});
+const server=spawn(process.execPath,[astroCli,'dev','--host','127.0.0.1','--port','4330'],{env:{...process.env,ADH_BASE:base},stdio:'inherit'});
 const failures=[];
 const dimensions=[{width:390,height:844},{width:768,height:1024},{width:1440,height:900}];
 try{

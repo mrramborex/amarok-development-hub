@@ -48,6 +48,8 @@ jobs:
       - name: Install matching browsers
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Run existing acceptance suites
+        env:
+          HOME: /home/runner
         run: |
           npm run test:validation:browser
           node scripts/test-public-website.mjs

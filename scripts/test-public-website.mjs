@@ -1,3 +1,4 @@
+import { astroCli } from './astro-cli.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -5,7 +6,7 @@ import {chromium,firefox,webkit} from 'playwright';
 const load=async n=>JSON.parse(await readFile('src/data/'+n+'.json','utf8'));
 const projects=await load('projects'),news=await load('announcements'),audiences=await load('community-resources');
 const base='/amarok-development-hub',origin='http://127.0.0.1:4334';
-const server=spawn(process.execPath,['node_modules/astro/astro.js','dev','--host','127.0.0.1','--port','4334'],{env:{...process.env,ADH_BASE:base},stdio:'inherit'});
+const server=spawn(process.execPath,[astroCli,'dev','--host','127.0.0.1','--port','4334'],{env:{...process.env,ADH_BASE:base},stdio:'inherit'});
 const report={schemaVersion:1,commit:process.env.GITHUB_SHA??null,results:[]};
 try{
  let ready=false;for(let i=0;i<60;i++){try{if((await fetch(origin+base+'/')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(ready,'Public acceptance server ready');

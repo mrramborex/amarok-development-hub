@@ -1,9 +1,10 @@
+import { astroCli } from './astro-cli.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {chromium,firefox,webkit} from 'playwright';
 const base='/amarok-development-hub',origin='http://127.0.0.1:4335';
-const server=spawn(process.execPath,['node_modules/astro/astro.js','dev','--host','127.0.0.1','--port','4335'],{env:{...process.env,ADH_BASE:base},stdio:'inherit'});
+const server=spawn(process.execPath,[astroCli,'dev','--host','127.0.0.1','--port','4335'],{env:{...process.env,ADH_BASE:base},stdio:'inherit'});
 const report={schemaVersion:1,commit:process.env.GITHUB_SHA??null,results:[]};
 const fixtures={
  types:'<types><type name="Apple"><nominal>10</nominal><min>5</min><custom>keep</custom></type><type name="Pear"><nominal>8</nominal></type></types>',
