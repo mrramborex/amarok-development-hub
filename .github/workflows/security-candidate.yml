@@ -2,14 +2,58 @@ name: Isolated dependency remediation candidate
 on:
   push:
     branches: [develop]
-    paths:
-      - '.github/workflows/security-candidate.yml'
+    paths: ['.github/workflows/security-candidate.yml']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
+  retain:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check retained release
+        id: retained
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view adh-terrain-baseline-v1 >/dev/null 2>&1; then echo 'exists=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.retained.outputs.exists != 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51977345807
+          name: adh-validated-preview
+          path: accepted-preview
+      - name: Verify and retain immutable-by-policy terrain archive
+        if: steps.retained.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd accepted-preview/terrain
+          sha256sum -c ../../config/terrain-baseline.sha256
+          tar -czf ../../terrain-baseline.tar.gz chernarusplus/official-1.23.png chernarusplus/official-1.23.webp enoch/official-ce.png enoch/official-ce.webp sakhal/official-ce.png sakhal/official-ce.webp nasdara/official-ce.png nasdara/official-ce.webp acquisition-report.json optimization-report.json
+          cd ../..
+          if ! gh release view adh-terrain-baseline-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create adh-terrain-baseline-v1 terrain-baseline.tar.gz --target 331ea7392d0ad1825858f1759f78c268fbc279d7 --title "ADH retained terrain baseline v1" --notes "Checksum-pinned accepted terrain delivery assets; internal qualification baseline, not a website release." --draft
+          fi
+      - name: Retrieve durable archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f terrain-baseline.tar.gz
+          gh release download adh-terrain-baseline-v1 --pattern terrain-baseline.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retained-terrain-archive
+          path: terrain-baseline.tar.gz
   qualify:
+    needs: retain
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -40,17 +84,18 @@ jobs:
           npm audit --json --package-lock-only --ignore-scripts > security-candidate/audit.json || status=$?
           node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("security-candidate/audit.json","utf8")); console.log("CANDIDATE_AUDIT "+JSON.stringify({counts:a.metadata?.vulnerabilities,error:a.error,packages:Object.entries(a.vulnerabilities??{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fix:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{title:x.title,url:x.url,range:x.range})}))})); if(a.error||a.metadata?.vulnerabilities?.total!==0)process.exitCode=1;'
           exit "$status"
-      - name: Retrieve accepted terrain baseline
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          github-token: ${{ github.token }}
-          run-id: 51977345807
-          name: adh-validated-preview
-          path: accepted-preview
+          name: retained-terrain-archive
+      - name: Retrieve accepted terrain baseline
+        run: |
+          mkdir retained-terrain
+          tar -xzf terrain-baseline.tar.gz -C retained-terrain
+          (cd retained-terrain && sha256sum -c ../config/terrain-baseline.sha256)
       - name: Install candidate and build
         env:
           ADH_BASE: /amarok-development-hub/
-          ADH_ACCEPTED_LIVONIA: accepted-preview/terrain/enoch/official-ce.png
+          ADH_RETAINED_TERRAIN: retained-terrain
         run: |
           npm ci --no-audit --no-fund
           sha256sum -c security-candidate/lock-sha256.txt
@@ -62,7 +107,7 @@ jobs:
       - name: Run existing acceptance suites
         env:
           HOME: /home/runner
-          ADH_ACCEPTED_LIVONIA: accepted-preview/terrain/enoch/official-ce.png
+          ADH_RETAINED_TERRAIN: retained-terrain
         run: |
           node scripts/test-fetch-pinned-bytes.mjs
           npm run test:validation:browser
