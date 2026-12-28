@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "7c1afbebd1a637e7d90cc5379d648a6cefe23f1f",
+  "status": "static-prequalification-pass-runtime-pending",
+  "checks": "6/6 workflows parsed; triggers, permissions, guards, jobs, steps and test commands preserved (except recorded runtime/pin adaptations); git apply --check and staged hashes verified",
+  "workflows": [
+    {
+      "workflow": "browser-validation.yml",
+      "originalSha256": "2776afff685fc04ff5bcdd6c1a2cb9167a2e4c544125437483168a8d249e2427",
+      "stagedSha256": "2e7c78972a771cffc255c2dd42768b2723e30c991fd0fb263f976a4f1f8c87b8"
+    },
+    {
+      "workflow": "performance-audit.yml",
+      "originalSha256": "e23c8b5bcc25bb6e5bd45f58a7f70e5e6d2be678358d5d6f6e1c0e699e808549",
+      "stagedSha256": "5ad7431c67ea03cc1a86099c4de0a8f38133963515a846179e63393cb4ef9be7"
+    },
+    {
+      "workflow": "validate.yml",
+      "originalSha256": "b9b6f558bfb3f00e84fe456ce5aaa4d8af0ae7b926748e879b0257ea7f2f74ba",
+      "stagedSha256": "7ea6ccc91aac88015822a85a608729fa421f30e9c41c6f3bd9fa0604aab1be47"
+    },
+    {
+      "workflow": "preview.yml",
+      "originalSha256": "5d818a674867abbcbb32a12aaba141486c01368e61a7d6eea43d18f6065d138f",
+      "stagedSha256": "c4617efd4552d2ac5333e21c0a87a534c52e18d7adea9888c7916a0438d70ea8"
+    },
+    {
+      "workflow": "asset-catalog-maintenance.yml",
+      "originalSha256": "ddfff9b791743dbda4f85593e55c0997495a7f138b5d5dd0d33d5dd983ae1d87",
+      "stagedSha256": "b99269d35cc88e8553cb9dbd3cf870c92d794e690433e3a1ca20e5cf7bf677c6"
+    },
+    {
+      "workflow": "workshop-refresh.yml",
+      "originalSha256": "5240975dda96f0bd956554cd39d82d83fcdc27dbce583fd457b6f218bcf6539d",
+      "stagedSha256": "40a50668c26c03d7042734cdb56d8c19a864349134463efc748eea3d660fb5f0"
+    }
+  ],
+  "promotionBlocked": true
+}
