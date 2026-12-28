@@ -1,0 +1,66 @@
+name: Dependency promotion readiness
+on:
+  push:
+    branches: [develop]
+    paths:
+      - '.github/workflows/security-promotion-preflight.yml'
+      - 'scripts/security-promotion-preflight.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify qualified artifact identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18073398147" > candidate-artifact.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18071349513" > terrain-artifact.json
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          for(const [file,id,name,digest] of [
+            ['candidate-artifact.json',18073398147,'adh-security-candidate','sha256:8a5edc7cad48c1f0fa59b2e5af674e965ea3cc89d14b7a1cd192fc6767b1d3ca'],
+            ['terrain-artifact.json',18071349513,'retained-terrain-archive','sha256:15228863330fc8038d75e62ac9bcce36df0002211f3f2972ec1d631e5d104518']
+          ]){
+            const a=JSON.parse(fs.readFileSync(file));
+            assert.equal(a.id,id);assert.equal(a.name,name);assert.equal(a.digest,digest);assert.equal(a.expired,false);assert.ok(Date.parse(a.expires_at)>Date.now());
+          }
+          NODE
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52350895948
+          name: adh-security-candidate
+          path: promotion-bundle/candidate
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52350895948
+          name: retained-terrain-archive
+          path: promotion-bundle/terrain
+      - name: Verify promotion materials and inventory active workflow constraints
+        run: |
+          mkdir archive-check
+          tar -xzf promotion-bundle/terrain/terrain-baseline.tar.gz -C archive-check
+          (cd archive-check && sha256sum -c ../config/terrain-baseline.sha256)
+          cp config/terrain-baseline.sha256 candidate-artifact.json terrain-artifact.json promotion-bundle/
+          node scripts/security-promotion-preflight.mjs
+          (cd promotion-bundle && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain portable, verified promotion bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: adh-security-promotion-bundle
+          path: promotion-bundle/
+          if-no-files-found: error
+          retention-days: 30
